@@ -8,7 +8,6 @@
   "baseIris": [
    "http://owl2vowl.de",
    "http://qudt.org/schema/qudt",
-   "http://w3id.org/mlso",
    "http://www.w3.org/2001/XMLSchema",
    "http://www.w3.org/2004/02/skos/core",
    "http://www.w3.org/2006/time",
@@ -213,127 +212,79 @@
   },
   {
    "id": "44",
-   "type": "owl:Thing"
+   "type": "owl:Class"
   },
   {
    "id": "45",
-   "type": "owl:Thing"
+   "type": "owl:Class"
+  },
+  {
+   "id": "46",
+   "type": "owl:Class"
   },
   {
    "id": "47",
-   "type": "owl:Thing"
+   "type": "owl:Class"
   },
   {
    "id": "48",
-   "type": "owl:Thing"
+   "type": "owl:Class"
   },
   {
-   "id": "50",
-   "type": "owl:Thing"
+   "id": "49",
+   "type": "owl:Class"
   },
   {
-   "id": "51",
-   "type": "owl:Thing"
-  },
-  {
-   "id": "53",
-   "type": "owl:Thing"
+   "id": "52",
+   "type": "rdfs:Datatype"
   },
   {
    "id": "54",
    "type": "owl:Thing"
   },
   {
-   "id": "56",
-   "type": "owl:Thing"
-  },
-  {
    "id": "57",
-   "type": "owl:Thing"
+   "type": "rdfs:Datatype"
   },
   {
    "id": "59",
-   "type": "owl:Thing"
+   "type": "rdfs:Datatype"
   },
   {
-   "id": "60",
-   "type": "owl:Thing"
+   "id": "61",
+   "type": "owl:unionOf"
+  },
+  {
+   "id": "63",
+   "type": "owl:unionOf"
   },
   {
    "id": "64",
-   "type": "rdfs:Datatype"
+   "type": "rdfs:Literal"
   },
   {
    "id": "66",
-   "type": "owl:Thing"
-  },
-  {
-   "id": "69",
    "type": "rdfs:Datatype"
   },
   {
-   "id": "71",
-   "type": "rdfs:Datatype"
-  },
-  {
-   "id": "73",
+   "id": "74",
    "type": "owl:unionOf"
   },
   {
    "id": "75",
-   "type": "owl:unionOf"
-  },
-  {
-   "id": "76",
-   "type": "rdfs:Literal"
-  },
-  {
-   "id": "78",
-   "type": "rdfs:Datatype"
-  },
-  {
-   "id": "86",
-   "type": "owl:unionOf"
-  },
-  {
-   "id": "87",
    "type": "owl:Thing"
   },
   {
-   "id": "90",
+   "id": "78",
    "type": "owl:unionOf"
   },
   {
-   "id": "112",
-   "type": "owl:Class"
-  },
-  {
-   "id": "117",
+   "id": "104",
    "type": "rdfs:Literal"
   },
   {
-   "id": "121",
-   "type": "owl:Class"
-  },
-  {
-   "id": "123",
+   "id": "109",
    "type": "rdfs:Datatype"
-  },
-  {
-   "id": "142",
-   "type": "owl:Class"
-  },
-  {
-   "id": "146",
-   "type": "owl:Class"
-  },
-  {
-   "id": "169",
-   "type": "owl:Class"
-  },
-  {
-   "id": "179",
-   "type": "owl:Class"
   }
  ],
  "classAttribute": [
@@ -402,8 +353,8 @@
    },
    "superClasses": [],
    "subClasses": [
-    "23",
-    "35"
+    "29",
+    "41"
    ],
    "comment": {
     "en": "An idea or notion used to support knowledge organization, the fundamental unit of SKOS."
@@ -414,6 +365,82 @@
   },
   {
    "id": "4",
+   "iri": "http://www.w3.org/2006/time#Interval",
+   "baseIri": "http://www.w3.org/2006/time",
+   "instances": 0,
+   "label": {
+    "IRI-based": "Interval",
+    "en": "OWL-Time Interval"
+   },
+   "superClasses": [],
+   "subClasses": [],
+   "comment": {
+    "en": "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "5",
+   "iri": "http://www.w3.org/2006/time#TemporalEntity",
+   "baseIri": "http://www.w3.org/2006/time",
+   "instances": 0,
+   "label": {
+    "IRI-based": "TemporalEntity",
+    "en": "OWL-Time Temporal Entity"
+   },
+   "superClasses": [],
+   "subClasses": [],
+   "comment": {
+    "en": "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "6",
+   "iri": "http://www.w3.org/ns/dcat#Dataset",
+   "baseIri": "http://www.w3.org/ns/dcat",
+   "instances": 0,
+   "label": {
+    "IRI-based": "Dataset",
+    "en": "DCAT Dataset"
+   },
+   "superClasses": [],
+   "subClasses": [
+    "47"
+   ],
+   "comment": {
+    "en": "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "7",
+   "iri": "http://www.w3.org/ns/dcat#Resource",
+   "baseIri": "http://www.w3.org/ns/dcat",
+   "instances": 0,
+   "label": {
+    "IRI-based": "Resource",
+    "en": "DCAT Resource"
+   },
+   "superClasses": [],
+   "subClasses": [
+    "42"
+   ],
+   "comment": {
+    "en": "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "8",
    "iri": "http://www.w3.org/ns/mls#Algorithm",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -423,7 +450,7 @@
    },
    "superClasses": [],
    "subClasses": [
-    "12"
+    "18"
    ],
    "comment": {
     "en": "An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation."
@@ -433,7 +460,7 @@
    ]
   },
   {
-   "id": "5",
+   "id": "9",
    "iri": "http://www.w3.org/ns/mls#HyperParameter",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -451,7 +478,7 @@
    ]
   },
   {
-   "id": "6",
+   "id": "10",
    "iri": "http://www.w3.org/ns/mls#HyperParameterSetting",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -461,7 +488,7 @@
    },
    "superClasses": [],
    "subClasses": [
-    "19"
+    "25"
    ],
    "comment": {
     "en": "An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution."
@@ -471,7 +498,7 @@
    ]
   },
   {
-   "id": "7",
+   "id": "11",
    "iri": "http://www.w3.org/ns/mls#Implementation",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -489,7 +516,7 @@
    ]
   },
   {
-   "id": "8",
+   "id": "12",
    "iri": "http://www.w3.org/ns/mls#Model",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -499,7 +526,7 @@
    },
    "superClasses": [],
    "subClasses": [
-    "34"
+    "40"
    ],
    "comment": {
     "en": "A learned or specified model representing the result of training or configuration."
@@ -509,7 +536,7 @@
    ]
   },
   {
-   "id": "9",
+   "id": "13",
    "iri": "http://www.w3.org/ns/mls#ModelEvaluation",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -519,7 +546,7 @@
    },
    "superClasses": [],
    "subClasses": [
-    "30"
+    "36"
    ],
    "comment": {
     "en": "A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept."
@@ -529,7 +556,7 @@
    ]
   },
   {
-   "id": "10",
+   "id": "14",
    "iri": "http://www.w3.org/ns/mls#Run",
    "baseIri": "http://www.w3.org/ns/mls",
    "instances": 0,
@@ -539,7 +566,7 @@
    },
    "superClasses": [],
    "subClasses": [
-    "27"
+    "33"
    ],
    "comment": {
     "en": "An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema."
@@ -549,7 +576,48 @@
    ]
   },
   {
-   "id": "11",
+   "id": "15",
+   "iri": "http://www.w3.org/ns/prov#Activity",
+   "baseIri": "http://www.w3.org/ns/prov",
+   "instances": 0,
+   "label": {
+    "IRI-based": "Activity",
+    "en": "PROV Activity"
+   },
+   "superClasses": [],
+   "subClasses": [
+    "30"
+   ],
+   "comment": {
+    "en": "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "16",
+   "iri": "http://www.w3.org/ns/prov#Entity",
+   "baseIri": "http://www.w3.org/ns/prov",
+   "instances": 0,
+   "label": {
+    "IRI-based": "Entity",
+    "en": "PROV Entity"
+   },
+   "superClasses": [],
+   "subClasses": [
+    "26",
+    "31"
+   ],
+   "comment": {
+    "en": "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity."
+   },
+   "attributes": [
+    "external"
+   ]
+  },
+  {
+   "id": "17",
    "iri": "http://xmlns.com/foaf/0.1/Person",
    "baseIri": "http://xmlns.com/foaf/0.1",
    "instances": 0,
@@ -564,7 +632,7 @@
    ]
   },
   {
-   "id": "12",
+   "id": "18",
    "iri": "https://w3id.org/semts/ontology#Algorithm",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -573,8 +641,8 @@
     "en": "Algorithm"
    },
    "superClasses": [
-    "4",
-    "33"
+    "8",
+    "39"
    ],
    "subClasses": [],
    "comment": {
@@ -582,7 +650,7 @@
    }
   },
   {
-   "id": "13",
+   "id": "19",
    "iri": "https://w3id.org/semts/ontology#ArtificialTimeSeriesSegment",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -591,7 +659,7 @@
     "en": "Artificial Time Series Segment"
    },
    "superClasses": [
-    "41"
+    "47"
    ],
    "subClasses": [],
    "comment": {
@@ -599,7 +667,7 @@
    }
   },
   {
-   "id": "14",
+   "id": "20",
    "iri": "https://w3id.org/semts/ontology#CommonContextKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -608,7 +676,7 @@
     "en": "Common Context Knowledge"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [],
    "comment": {
@@ -616,7 +684,7 @@
    }
   },
   {
-   "id": "15",
+   "id": "21",
    "iri": "https://w3id.org/semts/ontology#DataDimension",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -631,7 +699,7 @@
    }
   },
   {
-   "id": "16",
+   "id": "22",
    "iri": "https://w3id.org/semts/ontology#DataKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -640,20 +708,20 @@
     "en": "Data Knowledge"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [
-    "34",
-    "38",
-    "39",
-    "40"
+    "40",
+    "44",
+    "45",
+    "46"
    ],
    "comment": {
     "en": "Defines knowledge derived from data. This includes statistics, signal characteristics, and knowledge generated through data-analysis methods, such as predictions, anomalies, or cluster memberships."
    }
   },
   {
-   "id": "17",
+   "id": "23",
    "iri": "https://w3id.org/semts/ontology#DirectedKnowledgeRelation",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -662,7 +730,7 @@
     "en": "Directed Knowledge Relation"
    },
    "superClasses": [
-    "32"
+    "38"
    ],
    "subClasses": [],
    "comment": {
@@ -670,7 +738,7 @@
    }
   },
   {
-   "id": "18",
+   "id": "24",
    "iri": "https://w3id.org/semts/ontology#EmbeddedValue",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -679,7 +747,7 @@
     "en": "Embedded Value"
    },
    "superClasses": [
-    "43"
+    "49"
    ],
    "subClasses": [],
    "comment": {
@@ -687,7 +755,7 @@
    }
   },
   {
-   "id": "19",
+   "id": "25",
    "iri": "https://w3id.org/semts/ontology#Hyperparameter",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -696,8 +764,8 @@
     "en": "Hyperparameter"
    },
    "superClasses": [
-    "6",
-    "33"
+    "10",
+    "39"
    ],
    "subClasses": [],
    "comment": {
@@ -705,7 +773,7 @@
    }
   },
   {
-   "id": "20",
+   "id": "26",
    "iri": "https://w3id.org/semts/ontology#Knowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -714,22 +782,22 @@
     "en": "Knowledge"
    },
    "superClasses": [
-    "142"
+    "16"
    ],
    "subClasses": [
-    "14",
-    "16",
-    "29",
-    "32",
-    "33",
-    "37"
+    "20",
+    "22",
+    "35",
+    "38",
+    "39",
+    "43"
    ],
    "comment": {
     "en": "Represents the highest level of any knowledge associated with time series data. Knowledge can be made more specific via subclasses or associated concepts. Knowledge is a prov:Entity generated by its knowledge generation entity, so PROV tools can follow how it was produced. Knowledge is never changed or deleted: later activities add assessments, such as directed relations that validate, reject or supersede it."
    }
   },
   {
-   "id": "21",
+   "id": "27",
    "iri": "https://w3id.org/semts/ontology#KnowledgeComparisonMeasure",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -738,7 +806,7 @@
     "en": "Knowledge Comparison Measure"
    },
    "superClasses": [
-    "24"
+    "30"
    ],
    "subClasses": [],
    "comment": {
@@ -746,7 +814,7 @@
    }
   },
   {
-   "id": "22",
+   "id": "28",
    "iri": "https://w3id.org/semts/ontology#KnowledgeConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -761,7 +829,7 @@
    }
   },
   {
-   "id": "23",
+   "id": "29",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -778,7 +846,7 @@
    }
   },
   {
-   "id": "24",
+   "id": "30",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationEntity",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -787,19 +855,19 @@
     "en": "Knowledge Generation Entity"
    },
    "superClasses": [
-    "146"
+    "15"
    ],
    "subClasses": [
-    "21",
     "27",
-    "31"
+    "33",
+    "37"
    ],
    "comment": {
     "en": "Represents the highest entity to define the process of knowledge generation. A more specific description can be provided by subclasses or assigned concepts. This class inherits from prov:Activity and thus allows for provenance during knowledge propagation. Each entity is one concrete activity: it names the agent responsible for it with prov:wasAssociatedWith and, ideally, when it ended with prov:endedAtTime."
    }
   },
   {
-   "id": "25",
+   "id": "31",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationIO",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -808,18 +876,18 @@
     "en": "Knowledge Generation IO"
    },
    "superClasses": [
-    "142"
+    "16"
    ],
    "subClasses": [
-    "26",
-    "28"
+    "32",
+    "34"
    ],
    "comment": {
     "en": "Defines any input and output of a knowledge generation entity. It inherits from prov:Entity to define instances that are used by or generated by a prov:Activity, which in turn is the parental class of a knowledge generation entity."
    }
   },
   {
-   "id": "26",
+   "id": "32",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationInput",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -828,7 +896,7 @@
     "en": "Knowledge Generation Input"
    },
    "superClasses": [
-    "25"
+    "31"
    ],
    "subClasses": [],
    "comment": {
@@ -836,7 +904,7 @@
    }
   },
   {
-   "id": "27",
+   "id": "33",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationMethod",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -845,8 +913,8 @@
     "en": "Knowledge Generation Method"
    },
    "superClasses": [
-    "10",
-    "24"
+    "14",
+    "30"
    ],
    "subClasses": [],
    "comment": {
@@ -854,7 +922,7 @@
    }
   },
   {
-   "id": "28",
+   "id": "34",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGenerationOutput",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -863,7 +931,7 @@
     "en": "Knowledge Generation Output"
    },
    "superClasses": [
-    "25"
+    "31"
    ],
    "subClasses": [],
    "comment": {
@@ -871,7 +939,7 @@
    }
   },
   {
-   "id": "29",
+   "id": "35",
    "iri": "https://w3id.org/semts/ontology#KnowledgeGroup",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -880,7 +948,7 @@
     "en": "Knowledge Group"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [],
    "comment": {
@@ -888,7 +956,7 @@
    }
   },
   {
-   "id": "30",
+   "id": "36",
    "iri": "https://w3id.org/semts/ontology#KnowledgeQualityMeasure",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -897,7 +965,7 @@
     "en": "Knowledge Quality Measure"
    },
    "superClasses": [
-    "9"
+    "13"
    ],
    "subClasses": [],
    "comment": {
@@ -905,7 +973,7 @@
    }
   },
   {
-   "id": "31",
+   "id": "37",
    "iri": "https://w3id.org/semts/ontology#KnowledgeReasoning",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -914,7 +982,7 @@
     "en": "Knowledge Reasoning"
    },
    "superClasses": [
-    "24"
+    "30"
    ],
    "subClasses": [],
    "comment": {
@@ -922,7 +990,7 @@
    }
   },
   {
-   "id": "32",
+   "id": "38",
    "iri": "https://w3id.org/semts/ontology#KnowledgeRelation",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -931,18 +999,18 @@
     "en": "Knowledge Relation"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [
-    "17",
-    "42"
+    "23",
+    "48"
    ],
    "comment": {
     "en": "Abstract Knowledge superclass for a semantic relationship among Knowledge instances. It is not intended for direct instantiation: every relation individual is directed or undirected. Relation meanings are expressed by a KnowledgeConcept from any suitable vocabulary. The core ontology imposes no fixed relation concept scheme."
    }
   },
   {
-   "id": "33",
+   "id": "39",
    "iri": "https://w3id.org/semts/ontology#MethodKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -951,18 +1019,18 @@
     "en": "Method Knowledge"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [
-    "12",
-    "19"
+    "18",
+    "25"
    ],
    "comment": {
     "en": "Any knowledge that defines an appropriate setting, regarding a particular method that is beneficial or even optimal when analyzing a segment given a particular task."
    }
   },
   {
-   "id": "34",
+   "id": "40",
    "iri": "https://w3id.org/semts/ontology#ModelInstance",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -971,8 +1039,8 @@
     "en": "Model Instance"
    },
    "superClasses": [
-    "8",
-    "16"
+    "12",
+    "22"
    ],
    "subClasses": [],
    "comment": {
@@ -980,7 +1048,7 @@
    }
   },
   {
-   "id": "35",
+   "id": "41",
    "iri": "https://w3id.org/semts/ontology#QualityMeasureConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -997,7 +1065,7 @@
    }
   },
   {
-   "id": "36",
+   "id": "42",
    "iri": "https://w3id.org/semts/ontology#ReferencedValue",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1006,8 +1074,8 @@
     "en": "Referenced Value"
    },
    "superClasses": [
-    "169",
-    "43"
+    "7",
+    "49"
    ],
    "subClasses": [],
    "comment": {
@@ -1015,7 +1083,7 @@
    }
   },
   {
-   "id": "37",
+   "id": "43",
    "iri": "https://w3id.org/semts/ontology#ScenarioKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1024,7 +1092,7 @@
     "en": "Scenario Knowledge"
    },
    "superClasses": [
-    "20"
+    "26"
    ],
    "subClasses": [],
    "comment": {
@@ -1032,7 +1100,7 @@
    }
   },
   {
-   "id": "38",
+   "id": "44",
    "iri": "https://w3id.org/semts/ontology#SegmentDataCharacteristic",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1041,7 +1109,7 @@
     "en": "Segment Data Characteristic"
    },
    "superClasses": [
-    "16"
+    "22"
    ],
    "subClasses": [],
    "comment": {
@@ -1049,7 +1117,7 @@
    }
   },
   {
-   "id": "39",
+   "id": "45",
    "iri": "https://w3id.org/semts/ontology#SegmentPrediction",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1058,7 +1126,7 @@
     "en": "Segment Prediction"
    },
    "superClasses": [
-    "16"
+    "22"
    ],
    "subClasses": [],
    "comment": {
@@ -1066,7 +1134,7 @@
    }
   },
   {
-   "id": "40",
+   "id": "46",
    "iri": "https://w3id.org/semts/ontology#SegmentRelation",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1075,7 +1143,7 @@
     "en": "Segment Relation"
    },
    "superClasses": [
-    "16"
+    "22"
    ],
    "subClasses": [],
    "comment": {
@@ -1083,7 +1151,7 @@
    }
   },
   {
-   "id": "41",
+   "id": "47",
    "iri": "https://w3id.org/semts/ontology#TimeSeriesSegment",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1092,17 +1160,17 @@
     "en": "Time Series Segment"
    },
    "superClasses": [
-    "179"
+    "6"
    ],
    "subClasses": [
-    "13"
+    "19"
    ],
    "comment": {
     "en": "Represents a segment, also referred to as a slice, of a univariate or multivariate time series. A segment may cover the complete time series, a subinterval restricted to selected dimensions, or a single data point. The class inherits from dcat:Dataset and identifies its temporal index, represented data dimensions, distributions, and associated knowledge. Every segment except an artificial one has at least one distribution that points to the data."
    }
   },
   {
-   "id": "42",
+   "id": "48",
    "iri": "https://w3id.org/semts/ontology#UndirectedKnowledgeRelation",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1111,7 +1179,7 @@
     "en": "Undirected Knowledge Relation"
    },
    "superClasses": [
-    "32"
+    "38"
    ],
    "subClasses": [],
    "comment": {
@@ -1119,7 +1187,7 @@
    }
   },
   {
-   "id": "43",
+   "id": "49",
    "iri": "https://w3id.org/semts/ontology#Value",
    "baseIri": "https://w3id.org/semts/ontology",
    "instances": 0,
@@ -1129,67 +1197,19 @@
    },
    "superClasses": [],
    "subClasses": [
-    "18",
-    "36"
+    "24",
+    "42"
    ],
    "comment": {
     "en": "This abstract class serves as parental class of EmbeddedValue and ReferencedValue."
    }
   },
   {
-   "id": "44",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
+   "id": "52",
+   "iri": "http://www.w3.org/2001/XMLSchema#string",
+   "baseIri": "http://www.w3.org/2001/XMLSchema",
    "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "45",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "47",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "48",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "50",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "51",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "53",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
+    "IRI-based": "string"
    }
   },
   {
@@ -1201,55 +1221,60 @@
    }
   },
   {
-   "id": "56",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
    "id": "57",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
+   "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+   "baseIri": "http://www.w3.org/2001/XMLSchema",
    "label": {
-    "undefined": "Thing"
+    "IRI-based": "nonNegativeInteger"
    }
   },
   {
    "id": "59",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
+   "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+   "baseIri": "http://www.w3.org/2001/XMLSchema",
    "label": {
-    "undefined": "Thing"
+    "IRI-based": "nonNegativeInteger"
    }
   },
   {
-   "id": "60",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
+   "id": "61",
+   "instances": 0,
+   "union": [
+    "26",
+    "47"
+   ],
+   "attributes": [
+    "union",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "63",
+   "instances": 0,
+   "union": [
+    "21",
+    "26",
+    "30",
+    "31",
+    "36",
+    "47",
+    "49"
+   ],
+   "attributes": [
+    "union",
+    "anonymous"
+   ]
   },
   {
    "id": "64",
-   "iri": "http://www.w3.org/2001/XMLSchema#string",
-   "baseIri": "http://www.w3.org/2001/XMLSchema",
+   "iri": "http://www.w3.org/2000/01/rdf-schema#Literal",
    "label": {
-    "IRI-based": "string"
+    "IRI-based": "Literal",
+    "undefined": "Literal"
    }
   },
   {
    "id": "66",
-   "iri": "http://www.w3.org/2002/07/owl#Thing",
-   "baseIri": "http://owl2vowl.de",
-   "label": {
-    "undefined": "Thing"
-   }
-  },
-  {
-   "id": "69",
    "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
    "baseIri": "http://www.w3.org/2001/XMLSchema",
    "label": {
@@ -1257,19 +1282,12 @@
    }
   },
   {
-   "id": "71",
-   "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-   "baseIri": "http://www.w3.org/2001/XMLSchema",
-   "label": {
-    "IRI-based": "nonNegativeInteger"
-   }
-  },
-  {
-   "id": "73",
+   "id": "74",
    "instances": 0,
    "union": [
-    "20",
-    "41"
+    "21",
+    "24",
+    "42"
    ],
    "attributes": [
     "union",
@@ -1278,52 +1296,6 @@
   },
   {
    "id": "75",
-   "instances": 0,
-   "union": [
-    "15",
-    "20",
-    "24",
-    "25",
-    "30",
-    "41",
-    "43"
-   ],
-   "attributes": [
-    "union",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "76",
-   "iri": "http://www.w3.org/2000/01/rdf-schema#Literal",
-   "label": {
-    "IRI-based": "Literal",
-    "undefined": "Literal"
-   }
-  },
-  {
-   "id": "78",
-   "iri": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
-   "baseIri": "http://www.w3.org/2001/XMLSchema",
-   "label": {
-    "IRI-based": "nonNegativeInteger"
-   }
-  },
-  {
-   "id": "86",
-   "instances": 0,
-   "union": [
-    "15",
-    "18",
-    "36"
-   ],
-   "attributes": [
-    "union",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "87",
    "iri": "http://www.w3.org/2002/07/owl#Thing",
    "baseIri": "http://owl2vowl.de",
    "label": {
@@ -1331,11 +1303,11 @@
    }
   },
   {
-   "id": "90",
+   "id": "78",
    "instances": 0,
    "union": [
-    "20",
-    "30"
+    "26",
+    "36"
    ],
    "attributes": [
     "union",
@@ -1343,21 +1315,7 @@
    ]
   },
   {
-   "id": "112",
-   "iri": "http://www.w3.org/2006/time#TemporalEntity",
-   "baseIri": "http://www.w3.org/2006/time",
-   "instances": 0,
-   "label": {
-    "IRI-based": "TemporalEntity"
-   },
-   "superClasses": [],
-   "subClasses": [],
-   "attributes": [
-    "external"
-   ]
-  },
-  {
-   "id": "117",
+   "id": "104",
    "iri": "http://www.w3.org/2000/01/rdf-schema#Literal",
    "label": {
     "IRI-based": "Literal",
@@ -1365,124 +1323,45 @@
    }
   },
   {
-   "id": "121",
-   "iri": "http://www.w3.org/2006/time#Interval",
-   "baseIri": "http://www.w3.org/2006/time",
-   "instances": 0,
-   "label": {
-    "IRI-based": "Interval"
-   },
-   "superClasses": [],
-   "subClasses": [],
-   "attributes": [
-    "external"
-   ]
-  },
-  {
-   "id": "123",
+   "id": "109",
    "iri": "http://www.w3.org/2001/XMLSchema#string",
    "baseIri": "http://www.w3.org/2001/XMLSchema",
    "label": {
     "IRI-based": "string"
    }
-  },
-  {
-   "id": "142",
-   "iri": "http://www.w3.org/ns/prov#Entity",
-   "baseIri": "http://www.w3.org/ns/prov",
-   "instances": 0,
-   "label": {
-    "IRI-based": "Entity"
-   },
-   "superClasses": [],
-   "subClasses": [
-    "20",
-    "25"
-   ],
-   "attributes": [
-    "external"
-   ]
-  },
-  {
-   "id": "146",
-   "iri": "http://www.w3.org/ns/prov#Activity",
-   "baseIri": "http://www.w3.org/ns/prov",
-   "instances": 0,
-   "label": {
-    "IRI-based": "Activity"
-   },
-   "superClasses": [],
-   "subClasses": [
-    "24"
-   ],
-   "attributes": [
-    "external"
-   ]
-  },
-  {
-   "id": "169",
-   "iri": "http://www.w3.org/ns/dcat#Resource",
-   "baseIri": "http://www.w3.org/ns/dcat",
-   "instances": 0,
-   "label": {
-    "IRI-based": "Resource"
-   },
-   "superClasses": [],
-   "subClasses": [
-    "36"
-   ],
-   "attributes": [
-    "external"
-   ]
-  },
-  {
-   "id": "179",
-   "iri": "http://www.w3.org/ns/dcat#Dataset",
-   "baseIri": "http://www.w3.org/ns/dcat",
-   "instances": 0,
-   "label": {
-    "IRI-based": "Dataset"
-   },
-   "superClasses": [],
-   "subClasses": [
-    "41"
-   ],
-   "attributes": [
-    "external"
-   ]
   }
  ],
  "property": [
   {
-   "id": "46",
+   "id": "50",
    "type": "owl:objectProperty"
   },
   {
-   "id": "49",
+   "id": "51",
    "type": "owl:objectProperty"
   },
   {
-   "id": "52",
-   "type": "owl:objectProperty"
+   "id": "53",
+   "type": "owl:datatypeProperty"
   },
   {
    "id": "55",
    "type": "owl:objectProperty"
   },
   {
-   "id": "58",
+   "id": "56",
    "type": "owl:objectProperty"
   },
   {
-   "id": "61",
-   "type": "owl:objectProperty"
+   "id": "58",
+   "type": "owl:datatypeProperty"
+  },
+  {
+   "id": "60",
+   "type": "owl:datatypeProperty"
   },
   {
    "id": "62",
-   "type": "owl:objectProperty"
-  },
-  {
-   "id": "63",
    "type": "owl:objectProperty"
   },
   {
@@ -1491,31 +1370,43 @@
   },
   {
    "id": "67",
-   "type": "owl:objectProperty"
+   "type": "owl:datatypeProperty"
   },
   {
    "id": "68",
    "type": "owl:objectProperty"
   },
   {
+   "id": "69",
+   "type": "owl:objectProperty"
+  },
+  {
    "id": "70",
-   "type": "owl:datatypeProperty"
+   "type": "owl:objectProperty"
+  },
+  {
+   "id": "71",
+   "type": "owl:objectProperty"
   },
   {
    "id": "72",
-   "type": "owl:datatypeProperty"
+   "type": "owl:objectProperty"
   },
   {
-   "id": "74",
+   "id": "73",
+   "type": "owl:objectProperty"
+  },
+  {
+   "id": "76",
    "type": "owl:objectProperty"
   },
   {
    "id": "77",
-   "type": "owl:datatypeProperty"
+   "type": "owl:objectProperty"
   },
   {
    "id": "79",
-   "type": "owl:datatypeProperty"
+   "type": "owl:objectProperty"
   },
   {
    "id": "80",
@@ -1542,11 +1433,23 @@
    "type": "owl:objectProperty"
   },
   {
+   "id": "86",
+   "type": "owl:objectProperty"
+  },
+  {
+   "id": "87",
+   "type": "owl:objectProperty"
+  },
+  {
    "id": "88",
    "type": "owl:objectProperty"
   },
   {
    "id": "89",
+   "type": "owl:objectProperty"
+  },
+  {
+   "id": "90",
    "type": "owl:objectProperty"
   },
   {
@@ -1602,12 +1505,8 @@
    "type": "owl:objectProperty"
   },
   {
-   "id": "104",
-   "type": "owl:objectProperty"
-  },
-  {
    "id": "105",
-   "type": "owl:objectProperty"
+   "type": "owl:datatypeProperty"
   },
   {
    "id": "106",
@@ -1622,56 +1521,68 @@
    "type": "owl:objectProperty"
   },
   {
-   "id": "109",
-   "type": "owl:objectProperty"
-  },
-  {
    "id": "110",
-   "type": "owl:objectProperty"
+   "type": "owl:datatypeProperty"
   },
   {
    "id": "111",
    "type": "owl:objectProperty"
   },
   {
+   "id": "112",
+   "type": "rdfs:SubClassOf"
+  },
+  {
    "id": "113",
-   "type": "owl:objectProperty"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "114",
-   "type": "owl:objectProperty"
+   "type": "owl:disjointWith"
   },
   {
    "id": "115",
-   "type": "owl:objectProperty"
+   "type": "owl:allValuesFrom"
   },
   {
    "id": "116",
-   "type": "owl:objectProperty"
+   "type": "rdfs:SubClassOf"
+  },
+  {
+   "id": "117",
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "118",
-   "type": "owl:datatypeProperty"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "119",
-   "type": "owl:objectProperty"
+   "type": "owl:disjointWith"
   },
   {
    "id": "120",
-   "type": "owl:objectProperty"
+   "type": "owl:disjointWith"
+  },
+  {
+   "id": "121",
+   "type": "owl:disjointWith"
   },
   {
    "id": "122",
-   "type": "owl:objectProperty"
+   "type": "rdfs:SubClassOf"
+  },
+  {
+   "id": "123",
+   "type": "owl:disjointWith"
   },
   {
    "id": "124",
-   "type": "owl:datatypeProperty"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "125",
-   "type": "owl:objectProperty"
+   "type": "owl:disjointWith"
   },
   {
    "id": "126",
@@ -1683,11 +1594,11 @@
   },
   {
    "id": "128",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "129",
-   "type": "owl:allValuesFrom"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "130",
@@ -1703,7 +1614,7 @@
   },
   {
    "id": "133",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "134",
@@ -1711,7 +1622,7 @@
   },
   {
    "id": "135",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "136",
@@ -1719,7 +1630,7 @@
   },
   {
    "id": "137",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "138",
@@ -1731,10 +1642,14 @@
   },
   {
    "id": "140",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "141",
+   "type": "rdfs:SubClassOf"
+  },
+  {
+   "id": "142",
    "type": "rdfs:SubClassOf"
   },
   {
@@ -1747,7 +1662,11 @@
   },
   {
    "id": "145",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
+  },
+  {
+   "id": "146",
+   "type": "owl:allValuesFrom"
   },
   {
    "id": "147",
@@ -1759,7 +1678,7 @@
   },
   {
    "id": "149",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "150",
@@ -1767,7 +1686,7 @@
   },
   {
    "id": "151",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "152",
@@ -1783,19 +1702,19 @@
   },
   {
    "id": "155",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "156",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "157",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "158",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "159",
@@ -1803,198 +1722,26 @@
   },
   {
    "id": "160",
-   "type": "rdfs:SubClassOf"
+   "type": "owl:disjointWith"
   },
   {
    "id": "161",
-   "type": "owl:disjointWith"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "162",
-   "type": "owl:allValuesFrom"
+   "type": "rdfs:SubClassOf"
   },
   {
    "id": "163",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "164",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "165",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "166",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "167",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "168",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "170",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "171",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "172",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "173",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "174",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "175",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "176",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "177",
-   "type": "owl:disjointWith"
-  },
-  {
-   "id": "178",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "180",
-   "type": "rdfs:SubClassOf"
-  },
-  {
-   "id": "181",
    "type": "rdfs:SubClassOf"
   }
  ],
  "propertyAttribute": [
   {
-   "id": "46",
-   "domain": "44",
-   "range": "45",
-   "iri": "http://w3id.org/mlso/hasAlgorithmType",
-   "baseIri": "http://w3id.org/mlso",
-   "label": {
-    "IRI-based": "hasAlgorithmType",
-    "en": "MLSO has algorithm type"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates an algorithm to the category of algorithms it belongs to, a concept of the MLSO algorithm taxonomy such as http://w3id.org/mlso/vocab/ml_algorithm/XGBoost. Every semts:Algorithm suggestion names its algorithm with this property."
-   }
-  },
-  {
-   "id": "49",
+   "id": "50",
    "domain": "47",
-   "range": "48",
-   "iri": "http://www.w3.org/ns/mls#executes",
-   "baseIri": "http://www.w3.org/ns/mls",
-   "label": {
-    "IRI-based": "executes",
-    "en": "MLS executes"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates a run to the implementation executed in it."
-   }
-  },
-  {
-   "id": "52",
-   "domain": "50",
-   "range": "51",
-   "iri": "http://www.w3.org/ns/mls#hasHyperParameter",
-   "baseIri": "http://www.w3.org/ns/mls",
-   "label": {
-    "IRI-based": "hasHyperParameter",
-    "en": "MLS has hyper parameter"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates an implementation to one of its hyperparameters."
-   }
-  },
-  {
-   "id": "55",
-   "domain": "53",
-   "range": "54",
-   "iri": "http://www.w3.org/ns/mls#implements",
-   "baseIri": "http://www.w3.org/ns/mls",
-   "label": {
-    "IRI-based": "implements",
-    "en": "MLS implements"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm."
-   }
-  },
-  {
-   "id": "58",
-   "domain": "56",
-   "range": "57",
-   "iri": "http://www.w3.org/ns/mls#realizes",
-   "baseIri": "http://www.w3.org/ns/mls",
-   "label": {
-    "IRI-based": "realizes",
-    "en": "MLS realizes"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates a run to the algorithm whose specification it realizes."
-   }
-  },
-  {
-   "id": "61",
-   "domain": "59",
-   "range": "60",
-   "iri": "http://www.w3.org/ns/mls#specifiedBy",
-   "baseIri": "http://www.w3.org/ns/mls",
-   "label": {
-    "IRI-based": "specifiedBy",
-    "en": "MLS specified by"
-   },
-   "attributes": [
-    "object",
-    "external"
-   ],
-   "comment": {
-    "en": "Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter."
-   }
-  },
-  {
-   "id": "62",
-   "domain": "41",
-   "range": "41",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#after",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2007,12 +1754,12 @@
    "comment": {
     "en": "Allen relation 'after' between two segments A and B: A starts after B ends. Inverse of before. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:after, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "63"
+   "inverse": "51"
   },
   {
-   "id": "63",
-   "domain": "41",
-   "range": "41",
+   "id": "51",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#before",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2025,12 +1772,12 @@
    "comment": {
     "en": "Allen relation 'before' between two segments A and B: A ends before B starts. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:before, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "62"
+   "inverse": "50"
   },
   {
-   "id": "65",
-   "domain": "15",
-   "range": "64",
+   "id": "53",
+   "domain": "21",
+   "range": "52",
    "iri": "https://w3id.org/semts/ontology#columnName",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2045,9 +1792,9 @@
    }
   },
   {
-   "id": "67",
-   "domain": "66",
-   "range": "14",
+   "id": "55",
+   "domain": "54",
+   "range": "20",
    "iri": "https://w3id.org/semts/ontology#commonContextKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2062,9 +1809,9 @@
    }
   },
   {
-   "id": "68",
-   "domain": "41",
-   "range": "41",
+   "id": "56",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#contains",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2077,12 +1824,12 @@
    "comment": {
     "en": "Allen relation 'contains' between two segments A and B: B lies strictly within A. Inverse of during. A reasoner infers it when the matching OWL-Time relation, time:intervalContains, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "80"
+   "inverse": "68"
   },
   {
-   "id": "70",
-   "domain": "41",
-   "range": "69",
+   "id": "58",
+   "domain": "47",
+   "range": "57",
    "iri": "https://w3id.org/semts/ontology#datasetColumnIndex",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2097,9 +1844,9 @@
    }
   },
   {
-   "id": "72",
-   "domain": "41",
-   "range": "71",
+   "id": "60",
+   "domain": "47",
+   "range": "59",
    "iri": "https://w3id.org/semts/ontology#datasetRowIndex",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2114,9 +1861,9 @@
    }
   },
   {
-   "id": "74",
-   "domain": "20",
-   "range": "73",
+   "id": "62",
+   "domain": "26",
+   "range": "61",
    "iri": "https://w3id.org/semts/ontology#derivedFromInput",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2131,9 +1878,9 @@
    }
   },
   {
-   "id": "77",
-   "domain": "75",
-   "range": "76",
+   "id": "65",
+   "domain": "63",
+   "range": "64",
    "iri": "https://w3id.org/semts/ontology#description",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2148,9 +1895,9 @@
    }
   },
   {
-   "id": "79",
-   "domain": "15",
-   "range": "78",
+   "id": "67",
+   "domain": "21",
+   "range": "66",
    "iri": "https://w3id.org/semts/ontology#dimensionPosition",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2166,9 +1913,9 @@
    }
   },
   {
-   "id": "80",
-   "domain": "41",
-   "range": "41",
+   "id": "68",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#during",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2181,12 +1928,12 @@
    "comment": {
     "en": "Allen relation 'during' between two segments A and B: A lies strictly within B. A reasoner infers it when the matching OWL-Time relation, time:intervalDuring, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "68"
+   "inverse": "56"
   },
   {
-   "id": "81",
-   "domain": "41",
-   "range": "41",
+   "id": "69",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#equals",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2202,9 +1949,9 @@
    }
   },
   {
-   "id": "82",
-   "domain": "41",
-   "range": "41",
+   "id": "70",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#finishedBy",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2217,12 +1964,12 @@
    "comment": {
     "en": "Allen relation 'finished by' between two segments A and B: A and B end together, and B starts after A. Inverse of finishes. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "83"
+   "inverse": "71"
   },
   {
-   "id": "83",
-   "domain": "41",
-   "range": "41",
+   "id": "71",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#finishes",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2235,12 +1982,12 @@
    "comment": {
     "en": "Allen relation 'finishes' between two segments A and B: A and B end together, and A starts after B. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishes, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "82"
+   "inverse": "70"
   },
   {
-   "id": "84",
-   "domain": "24",
-   "range": "28",
+   "id": "72",
+   "domain": "30",
+   "range": "34",
    "iri": "https://w3id.org/semts/ontology#generated",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2256,9 +2003,9 @@
    "minCardinality": "1"
   },
   {
-   "id": "85",
-   "domain": "29",
-   "range": "20",
+   "id": "73",
+   "domain": "35",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#groupKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2274,9 +2021,9 @@
    "minCardinality": "1"
   },
   {
-   "id": "88",
-   "domain": "86",
-   "range": "87",
+   "id": "76",
+   "domain": "74",
+   "range": "75",
    "iri": "https://w3id.org/semts/ontology#hasDatatype",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2291,8 +2038,8 @@
    }
   },
   {
-   "id": "89",
-   "domain": "86",
+   "id": "77",
+   "domain": "74",
    "range": "1",
    "iri": "https://w3id.org/semts/ontology#hasUnit",
    "baseIri": "https://w3id.org/semts/ontology",
@@ -2308,9 +2055,9 @@
    }
   },
   {
-   "id": "91",
-   "domain": "90",
-   "range": "43",
+   "id": "79",
+   "domain": "78",
+   "range": "49",
    "iri": "https://w3id.org/semts/ontology#hasValue",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2326,9 +2073,9 @@
    }
   },
   {
-   "id": "92",
-   "domain": "26",
-   "range": "41",
+   "id": "80",
+   "domain": "32",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#inputDataReference",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2344,9 +2091,9 @@
    }
   },
   {
-   "id": "93",
-   "domain": "26",
-   "range": "20",
+   "id": "81",
+   "domain": "32",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#inputKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2361,8 +2108,8 @@
    }
   },
   {
-   "id": "94",
-   "domain": "26",
+   "id": "82",
+   "domain": "32",
    "range": "3",
    "iri": "https://w3id.org/semts/ontology#inputRole",
    "baseIri": "https://w3id.org/semts/ontology",
@@ -2378,9 +2125,9 @@
    }
   },
   {
-   "id": "95",
-   "domain": "41",
-   "range": "41",
+   "id": "83",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#inside",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2395,9 +2142,9 @@
    }
   },
   {
-   "id": "96",
-   "domain": "41",
-   "range": "41",
+   "id": "84",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#isPartOf",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2413,9 +2160,9 @@
    }
   },
   {
-   "id": "97",
-   "domain": "20",
-   "range": "22",
+   "id": "85",
+   "domain": "26",
+   "range": "28",
    "iri": "https://w3id.org/semts/ontology#knowledgeConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2432,9 +2179,9 @@
    "cardinality": "1"
   },
   {
-   "id": "98",
-   "domain": "24",
-   "range": "23",
+   "id": "86",
+   "domain": "30",
+   "range": "29",
    "iri": "https://w3id.org/semts/ontology#knowledgeGenerationConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2451,9 +2198,9 @@
    "cardinality": "1"
   },
   {
-   "id": "99",
-   "domain": "20",
-   "range": "24",
+   "id": "87",
+   "domain": "26",
+   "range": "30",
    "iri": "https://w3id.org/semts/ontology#knowledgeGenerationEntity",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2470,9 +2217,9 @@
    "cardinality": "1"
   },
   {
-   "id": "100",
-   "domain": "20",
-   "range": "30",
+   "id": "88",
+   "domain": "26",
+   "range": "36",
    "iri": "https://w3id.org/semts/ontology#knowledgeQualityMeasure",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2487,9 +2234,9 @@
    }
   },
   {
-   "id": "101",
-   "domain": "32",
-   "range": "20",
+   "id": "89",
+   "domain": "38",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#knowledgeRelationParticipant",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2503,14 +2250,14 @@
     "en": "Relates a KnowledgeRelation to a participating Knowledge instance. It is used directly for undirected relations and is the superproperty of the directed source and target roles."
    },
    "subproperty": [
-    "102",
-    "103"
+    "90",
+    "91"
    ]
   },
   {
-   "id": "102",
-   "domain": "17",
-   "range": "20",
+   "id": "90",
+   "domain": "23",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#knowledgeRelationSource",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2524,14 +2271,14 @@
     "en": "Relates a DirectedKnowledgeRelation to a Knowledge instance in the source-side role defined by the relation concept."
    },
    "superproperty": [
-    "101"
+    "89"
    ],
    "minCardinality": "1"
   },
   {
-   "id": "103",
-   "domain": "17",
-   "range": "20",
+   "id": "91",
+   "domain": "23",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#knowledgeRelationTarget",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2545,14 +2292,14 @@
     "en": "Relates a DirectedKnowledgeRelation to a Knowledge instance in the target-side role defined by the relation concept."
    },
    "superproperty": [
-    "101"
+    "89"
    ],
    "minCardinality": "1"
   },
   {
-   "id": "104",
-   "domain": "41",
-   "range": "41",
+   "id": "92",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#meets",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2565,12 +2312,12 @@
    "comment": {
     "en": "Allen relation 'meets' between two segments A and B: A ends exactly when B starts. Inverse of metBy. A reasoner infers it when the matching OWL-Time relation, time:intervalMeets, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "105"
+   "inverse": "93"
   },
   {
-   "id": "105",
-   "domain": "41",
-   "range": "41",
+   "id": "93",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#metBy",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2583,12 +2330,12 @@
    "comment": {
     "en": "Allen relation 'met by' between two segments A and B: A starts exactly when B ends. A reasoner infers it when the matching OWL-Time relation, time:intervalMetBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "104"
+   "inverse": "92"
   },
   {
-   "id": "106",
-   "domain": "41",
-   "range": "20",
+   "id": "94",
+   "domain": "47",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#multiSegmentKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2603,9 +2350,9 @@
    }
   },
   {
-   "id": "107",
-   "domain": "28",
-   "range": "20",
+   "id": "95",
+   "domain": "34",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#outputKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2621,9 +2368,9 @@
    "minCardinality": "1"
   },
   {
-   "id": "108",
-   "domain": "41",
-   "range": "41",
+   "id": "96",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#overlappedBy",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2636,12 +2383,12 @@
    "comment": {
     "en": "Allen relation 'overlapped by' between two segments A and B: B starts before A and ends while A is going on. Inverse of overlaps. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlappedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "109"
+   "inverse": "97"
   },
   {
-   "id": "109",
-   "domain": "41",
-   "range": "41",
+   "id": "97",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#overlaps",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2654,12 +2401,12 @@
    "comment": {
     "en": "Allen relation 'overlaps' between two segments A and B: A starts before B and ends while B is going on. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlaps, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "108"
+   "inverse": "96"
   },
   {
-   "id": "110",
-   "domain": "30",
-   "range": "35",
+   "id": "98",
+   "domain": "36",
+   "range": "41",
    "iri": "https://w3id.org/semts/ontology#qualityMeasureConcept",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2676,9 +2423,9 @@
    "cardinality": "1"
   },
   {
-   "id": "111",
-   "domain": "41",
-   "range": "15",
+   "id": "99",
+   "domain": "47",
+   "range": "21",
    "iri": "https://w3id.org/semts/ontology#segmentDimension",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2693,9 +2440,9 @@
    }
   },
   {
-   "id": "113",
-   "domain": "41",
-   "range": "112",
+   "id": "100",
+   "domain": "47",
+   "range": "5",
    "iri": "https://w3id.org/semts/ontology#segmentIndex",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2712,9 +2459,9 @@
    "cardinality": "1"
   },
   {
-   "id": "114",
-   "domain": "41",
-   "range": "20",
+   "id": "101",
+   "domain": "47",
+   "range": "26",
    "iri": "https://w3id.org/semts/ontology#segmentKnowledge",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2729,9 +2476,9 @@
    }
   },
   {
-   "id": "115",
-   "domain": "41",
-   "range": "41",
+   "id": "102",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#startedBy",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2744,12 +2491,12 @@
    "comment": {
     "en": "Allen relation 'started by' between two segments A and B: A and B start together, and B ends before A. Inverse of starts. A reasoner infers it when the matching OWL-Time relation, time:intervalStartedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "116"
+   "inverse": "103"
   },
   {
-   "id": "116",
-   "domain": "41",
-   "range": "41",
+   "id": "103",
+   "domain": "47",
+   "range": "47",
    "iri": "https://w3id.org/semts/ontology#starts",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2762,12 +2509,12 @@
    "comment": {
     "en": "Allen relation 'starts' between two segments A and B: A and B start together, and A ends before B. A reasoner infers it when the matching OWL-Time relation, time:intervalStarts, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."
    },
-   "inverse": "115"
+   "inverse": "102"
   },
   {
-   "id": "118",
-   "domain": "75",
-   "range": "117",
+   "id": "105",
+   "domain": "63",
+   "range": "104",
    "iri": "https://w3id.org/semts/ontology#title",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2782,9 +2529,9 @@
    }
   },
   {
-   "id": "119",
-   "domain": "24",
-   "range": "26",
+   "id": "106",
+   "domain": "30",
+   "range": "32",
    "iri": "https://w3id.org/semts/ontology#used",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2799,9 +2546,9 @@
    }
   },
   {
-   "id": "120",
-   "domain": "24",
-   "range": "73",
+   "id": "107",
+   "domain": "30",
+   "range": "61",
    "iri": "https://w3id.org/semts/ontology#usedInput",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2816,9 +2563,9 @@
    }
   },
   {
-   "id": "122",
-   "domain": "20",
-   "range": "121",
+   "id": "108",
+   "domain": "26",
+   "range": "4",
    "iri": "https://w3id.org/semts/ontology#validDuring",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2833,9 +2580,9 @@
    }
   },
   {
-   "id": "124",
-   "domain": "18",
-   "range": "123",
+   "id": "110",
+   "domain": "24",
+   "range": "109",
    "iri": "https://w3id.org/semts/ontology#valueString",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2852,9 +2599,9 @@
    "cardinality": "1"
   },
   {
-   "id": "125",
-   "domain": "28",
-   "range": "26",
+   "id": "111",
+   "domain": "34",
+   "range": "32",
    "iri": "https://w3id.org/semts/ontology#wasDerivedFrom",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2869,36 +2616,36 @@
    }
   },
   {
-   "id": "126",
-   "domain": "12",
-   "range": "4",
+   "id": "112",
+   "domain": "18",
+   "range": "8",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "127",
-   "domain": "12",
-   "range": "33",
+   "id": "113",
+   "domain": "18",
+   "range": "39",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "128",
-   "domain": "12",
+   "id": "114",
+   "domain": "18",
+   "range": "25",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "115",
+   "domain": "19",
    "range": "19",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "129",
-   "domain": "13",
-   "range": "13",
    "iri": "https://w3id.org/semts/ontology#isPartOf",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -2911,80 +2658,53 @@
    ]
   },
   {
-   "id": "130",
-   "domain": "13",
-   "range": "41",
+   "id": "116",
+   "domain": "19",
+   "range": "47",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "131",
-   "domain": "14",
-   "range": "20",
+   "id": "117",
+   "domain": "20",
+   "range": "26",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "132",
-   "domain": "16",
-   "range": "20",
+   "id": "118",
+   "domain": "22",
+   "range": "26",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "133",
-   "domain": "16",
-   "range": "29",
+   "id": "119",
+   "domain": "22",
+   "range": "35",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "134",
-   "domain": "16",
-   "range": "33",
+   "id": "120",
+   "domain": "22",
+   "range": "39",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "135",
-   "domain": "16",
-   "range": "37",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "136",
-   "domain": "17",
-   "range": "32",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "137",
-   "domain": "17",
-   "range": "42",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "138",
-   "domain": "18",
+   "id": "121",
+   "domain": "22",
    "range": "43",
    "attributes": [
     "object",
@@ -2992,98 +2712,44 @@
    ]
   },
   {
-   "id": "139",
-   "domain": "18",
-   "range": "36",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "140",
-   "domain": "19",
-   "range": "6",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "141",
-   "domain": "19",
-   "range": "33",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "143",
-   "domain": "20",
-   "range": "142",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "144",
-   "domain": "21",
-   "range": "24",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "145",
+   "id": "122",
    "domain": "23",
-   "range": "3",
+   "range": "38",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "147",
+   "id": "123",
+   "domain": "23",
+   "range": "48",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "124",
    "domain": "24",
-   "range": "146",
+   "range": "49",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "148",
+   "id": "125",
+   "domain": "24",
+   "range": "42",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "126",
    "domain": "25",
-   "range": "142",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "149",
-   "domain": "26",
-   "range": "25",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "150",
-   "domain": "26",
-   "range": "28",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "151",
-   "domain": "27",
    "range": "10",
    "attributes": [
     "object",
@@ -3091,99 +2757,180 @@
    ]
   },
   {
-   "id": "152",
+   "id": "127",
+   "domain": "25",
+   "range": "39",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "128",
+   "domain": "26",
+   "range": "16",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "129",
    "domain": "27",
-   "range": "24",
+   "range": "30",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "153",
-   "domain": "28",
-   "range": "25",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "154",
+   "id": "130",
    "domain": "29",
-   "range": "20",
+   "range": "3",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "155",
-   "domain": "29",
-   "range": "33",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "156",
-   "domain": "29",
-   "range": "37",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "157",
+   "id": "131",
    "domain": "30",
-   "range": "9",
+   "range": "15",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "158",
+   "id": "132",
    "domain": "31",
-   "range": "24",
+   "range": "16",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "159",
+   "id": "133",
    "domain": "32",
-   "range": "20",
+   "range": "31",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "160",
+   "id": "134",
+   "domain": "32",
+   "range": "34",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "135",
    "domain": "33",
-   "range": "20",
+   "range": "14",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "161",
+   "id": "136",
    "domain": "33",
-   "range": "37",
+   "range": "30",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "162",
+   "id": "137",
    "domain": "34",
-   "range": "27",
+   "range": "31",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "138",
+   "domain": "35",
+   "range": "26",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "139",
+   "domain": "35",
+   "range": "39",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "140",
+   "domain": "35",
+   "range": "43",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "141",
+   "domain": "36",
+   "range": "13",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "142",
+   "domain": "37",
+   "range": "30",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "143",
+   "domain": "38",
+   "range": "26",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "144",
+   "domain": "39",
+   "range": "26",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "145",
+   "domain": "39",
+   "range": "43",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "146",
+   "domain": "40",
+   "range": "33",
    "iri": "https://w3id.org/semts/ontology#knowledgeGenerationEntity",
    "baseIri": "https://w3id.org/semts/ontology",
    "label": {
@@ -3196,53 +2943,53 @@
    ]
   },
   {
-   "id": "163",
-   "domain": "34",
-   "range": "8",
+   "id": "147",
+   "domain": "40",
+   "range": "12",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "164",
-   "domain": "34",
-   "range": "16",
+   "id": "148",
+   "domain": "40",
+   "range": "22",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "165",
-   "domain": "34",
-   "range": "38",
+   "id": "149",
+   "domain": "40",
+   "range": "44",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "166",
-   "domain": "34",
-   "range": "39",
+   "id": "150",
+   "domain": "40",
+   "range": "45",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "167",
-   "domain": "34",
-   "range": "40",
+   "id": "151",
+   "domain": "40",
+   "range": "46",
    "attributes": [
     "object",
     "anonymous"
    ]
   },
   {
-   "id": "168",
-   "domain": "35",
+   "id": "152",
+   "domain": "41",
    "range": "3",
    "attributes": [
     "object",
@@ -3250,99 +2997,99 @@
    ]
   },
   {
-   "id": "170",
-   "domain": "36",
-   "range": "169",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "171",
-   "domain": "36",
-   "range": "43",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "172",
-   "domain": "37",
-   "range": "20",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "173",
-   "domain": "38",
-   "range": "16",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "174",
-   "domain": "38",
-   "range": "39",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "175",
-   "domain": "38",
-   "range": "40",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "176",
-   "domain": "39",
-   "range": "16",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "177",
-   "domain": "39",
-   "range": "40",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "178",
-   "domain": "40",
-   "range": "16",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "180",
-   "domain": "41",
-   "range": "179",
-   "attributes": [
-    "object",
-    "anonymous"
-   ]
-  },
-  {
-   "id": "181",
+   "id": "153",
    "domain": "42",
-   "range": "32",
+   "range": "7",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "154",
+   "domain": "42",
+   "range": "49",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "155",
+   "domain": "43",
+   "range": "26",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "156",
+   "domain": "44",
+   "range": "22",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "157",
+   "domain": "44",
+   "range": "45",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "158",
+   "domain": "44",
+   "range": "46",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "159",
+   "domain": "45",
+   "range": "22",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "160",
+   "domain": "45",
+   "range": "46",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "161",
+   "domain": "46",
+   "range": "22",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "162",
+   "domain": "47",
+   "range": "6",
+   "attributes": [
+    "object",
+    "anonymous"
+   ]
+  },
+  {
+   "id": "163",
+   "domain": "48",
+   "range": "38",
    "attributes": [
     "object",
     "anonymous"

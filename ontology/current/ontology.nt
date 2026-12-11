@@ -39,66 +39,191 @@
 <http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
 <http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#label> "SKOS Concept"@en .
 <http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/skos-reference/#concepts> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#comment> "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open."@en .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time Interval"@en .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity."@en .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time Temporal Entity"@en .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#after> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#after> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before."@en .
+<http://www.w3.org/2006/time#after> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#after> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time after"@en .
+<http://www.w3.org/2006/time#after> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#before> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#before> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals."@en .
+<http://www.w3.org/2006/time#before> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#before> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time before"@en .
+<http://www.w3.org/2006/time#before> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#inside> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#inside> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end."@en .
+<http://www.w3.org/2006/time#inside> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#inside> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time inside"@en .
+<http://www.w3.org/2006/time#inside> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalContains> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalContains> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends."@en .
+<http://www.w3.org/2006/time#intervalContains> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalContains> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval contains"@en .
+<http://www.w3.org/2006/time#intervalContains> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalDuring> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalDuring> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends."@en .
+<http://www.w3.org/2006/time#intervalDuring> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalDuring> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval during"@en .
+<http://www.w3.org/2006/time#intervalDuring> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalEquals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalEquals> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: both have the same beginning and the same end."@en .
+<http://www.w3.org/2006/time#intervalEquals> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalEquals> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval equals"@en .
+<http://www.w3.org/2006/time#intervalEquals> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalFinishedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalFinishedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: both end together, and the second begins after the first."@en .
+<http://www.w3.org/2006/time#intervalFinishedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalFinishedBy> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval finished by"@en .
+<http://www.w3.org/2006/time#intervalFinishedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalFinishes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalFinishes> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: both end together, and the first begins after the second."@en .
+<http://www.w3.org/2006/time#intervalFinishes> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalFinishes> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval finishes"@en .
+<http://www.w3.org/2006/time#intervalFinishes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalMeets> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalMeets> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the first ends exactly where the second begins."@en .
+<http://www.w3.org/2006/time#intervalMeets> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalMeets> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval meets"@en .
+<http://www.w3.org/2006/time#intervalMeets> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalMetBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalMetBy> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the first begins exactly where the second ends."@en .
+<http://www.w3.org/2006/time#intervalMetBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalMetBy> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval met by"@en .
+<http://www.w3.org/2006/time#intervalMetBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalOverlappedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running."@en .
+<http://www.w3.org/2006/time#intervalOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval overlapped by"@en .
+<http://www.w3.org/2006/time#intervalOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalOverlaps> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalOverlaps> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running."@en .
+<http://www.w3.org/2006/time#intervalOverlaps> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalOverlaps> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval overlaps"@en .
+<http://www.w3.org/2006/time#intervalOverlaps> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalStartedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalStartedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: both begin together, and the second ends before the first."@en .
+<http://www.w3.org/2006/time#intervalStartedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalStartedBy> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval started by"@en .
+<http://www.w3.org/2006/time#intervalStartedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/2006/time#intervalStarts> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#intervalStarts> <http://www.w3.org/2000/01/rdf-schema#comment> "OWL-Time relation between proper intervals: both begin together, and the first ends before the second."@en .
+<http://www.w3.org/2006/time#intervalStarts> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#intervalStarts> <http://www.w3.org/2000/01/rdf-schema#label> "OWL-Time interval starts"@en .
+<http://www.w3.org/2006/time#intervalStarts> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/owl-time/> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#comment> "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions."@en .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/dcat> .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#label> "DCAT Dataset"@en .
+<http://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/vocab-dcat-3/> .
+<http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/2000/01/rdf-schema#comment> "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from."@en .
+<http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/dcat> .
+<http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/2000/01/rdf-schema#label> "DCAT Resource"@en .
+<http://www.w3.org/ns/dcat#Resource> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/vocab-dcat-3/> .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution."@en .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/dcat> .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#label> "DCAT distribution"@en .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/vocab-dcat-3/> .
 <http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/2000/01/rdf-schema#comment> "An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation."@en .
 <http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Algorithm"@en .
-<http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#Algorithm> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "A prior parameter of an implementation, set before its execution, for example the maximum tree depth of a gradient boosting implementation."@en .
 <http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Hyper Parameter"@en .
-<http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#HyperParameter> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution."@en .
 <http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Hyper Parameter Setting"@en .
-<http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#HyperParameterSetting> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/2000/01/rdf-schema#comment> "An executable implementation of an algorithm, a script or a workflow, with a version, described in the Machine Learning Schema."@en .
 <http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Implementation"@en .
-<http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#Implementation> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#Model> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#Model> <http://www.w3.org/2000/01/rdf-schema#comment> "A learned or specified model representing the result of training or configuration."@en .
 <http://www.w3.org/ns/mls#Model> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#Model> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Model"@en .
-<http://www.w3.org/ns/mls#Model> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#Model> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/2000/01/rdf-schema#comment> "A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept."@en .
 <http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Model Evaluation"@en .
-<http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#ModelEvaluation> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#Run> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/mls#Run> <http://www.w3.org/2000/01/rdf-schema#comment> "An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema."@en .
 <http://www.w3.org/ns/mls#Run> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#Run> <http://www.w3.org/2000/01/rdf-schema#label> "MLS Run"@en .
-<http://www.w3.org/ns/mls#Run> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#Run> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#executes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/mls#executes> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a run to the implementation executed in it."@en .
 <http://www.w3.org/ns/mls#executes> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#executes> <http://www.w3.org/2000/01/rdf-schema#label> "MLS executes"@en .
-<http://www.w3.org/ns/mls#executes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#executes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an implementation to one of its hyperparameters."@en .
 <http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/2000/01/rdf-schema#label> "MLS has hyper parameter"@en .
-<http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#hasHyperParameter> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#implements> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/mls#implements> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm."@en .
 <http://www.w3.org/ns/mls#implements> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#implements> <http://www.w3.org/2000/01/rdf-schema#label> "MLS implements"@en .
-<http://www.w3.org/ns/mls#implements> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#implements> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#realizes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/mls#realizes> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a run to the algorithm whose specification it realizes."@en .
 <http://www.w3.org/ns/mls#realizes> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#realizes> <http://www.w3.org/2000/01/rdf-schema#label> "MLS realizes"@en .
-<http://www.w3.org/ns/mls#realizes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#realizes> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
 <http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter."@en .
 <http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/mls> .
 <http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/2000/01/rdf-schema#label> "MLS specified by"@en .
-<http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/2016/10/mls/> .
+<http://www.w3.org/ns/mls#specifiedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://ml-schema.github.io/documentation/> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#comment> "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities."@en .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#label> "PROV Activity"@en .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity."@en .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "PROV Entity"@en .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy."@en .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#label> "PROV generated"@en .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an activity to an entity that it made use of (PROV-O)."@en .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#label> "PROV used"@en .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O)."@en .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#label> "PROV was derived from"@en .
+<http://www.w3.org/ns/prov#wasDerivedFrom> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates an entity to the activity that produced it (PROV-O)."@en .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#label> "PROV was generated by"@en .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/TR/prov-o/> .
 <http://xmlns.com/foaf/0.1/Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://xmlns.com/foaf/0.1/Person> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://xmlns.com/foaf/0.1/> .
 <http://xmlns.com/foaf/0.1/Person> <http://www.w3.org/2000/01/rdf-schema#label> "Person"@en .

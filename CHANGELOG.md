@@ -19,7 +19,8 @@ All notable changes to the SemTS ontology, shapes, vocabularies and documentatio
 - Source checks (E01, E14, E16): every reused IRI exists in its source vocabulary (term lists in `tools/reused_terms/`), labels follow local names, and instance IRIs in examples, scenarios, sample data and tests avoid the namespaces of reused vocabularies.
 - Competency questions (E04, E05, F06, F09): algorithms and settings suggested for a segment, lineage of a knowledge item, agents and end times, current status, training and test inputs.
 - Website: a Modelling patterns page, an Application profiles page (SOSA/SSN, DCAT-AP, ML-Schema/MLSO, and further candidates), a tenth example, updated pictures and architecture diagram (`assets/images/semts_architecture_1.4.0.svg`).
-- CI: optional reasoner job (ROBOT, OWL 2 DL profile and HermiT consistency) and link-check job.
+- Declarations of the 25 OWL-Time, DCAT and PROV-O terms that SemTS axioms use, so that the ontology is an OWL 2 DL document on its own, as the vocabulary modules already are. Its imports closure is not OWL 2 DL, because DCAT 3 and PROV-O as published are not (they use Dublin Core terms and some PROV properties both as annotation and as data or object properties); this was already the case in 1.3.0.
+- CI: optional reasoner job (ROBOT: OWL 2 DL profile of the ontology without its imports and of each vocabulary module, HermiT consistency and satisfiability) and link-check job.
 
 ### Changed
 - ML-Schema alignment (E01 to E04): `semts:Hyperparameter` ⊑ `mls:HyperParameterSetting` (the superclass `mls:Hyperparameter` of 1.3.0 does not exist in ML-Schema), `semts:KnowledgeQualityMeasure` ⊑ `mls:ModelEvaluation` (was `mls:EvaluationMeasure`), and `semts:KnowledgeGenerationMethod` ⊑ `mls:Run` (was `mls:Implementation`). Queries for the algorithm of a run follow `(mls:realizes|mls:executes/mls:implements)`.

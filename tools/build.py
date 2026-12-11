@@ -516,6 +516,9 @@ def webvowl_json(path):
              'SymmetricProperty': 'symmetric', 'AsymmetricProperty': 'asymmetric', 'ReflexiveProperty': 'reflexive', 'IrreflexiveProperty': 'irreflexive'}
     pid = {}
     plist = sorted(s for s in g.subjects() if s[0] == 'iri' and any(('iri', OWL + k) in g.objs(s, RDF + 'type') for k in ('ObjectProperty', 'DatatypeProperty')))
+    # Reused properties that SemTS only declares (no domain or range here) would be edges between
+    # two owl:Thing nodes; they stay in the ontology and the reference but not in the graph
+    plist = [s for s in plist if s[1].startswith(SEMTS) or g.objs(s, RDFS + 'domain') or g.objs(s, RDFS + 'range')]
     for s in plist:
         types = [o[1] for o in g.objs(s, RDF + 'type')]
         is_obj = OWL + 'ObjectProperty' in types
@@ -780,7 +783,7 @@ def main():
         log += [f'ontology/versioned/{vdir.name}/index.html (+ data, assets)']
 
     print('built:\n  ' + '\n  '.join(log))
-    print(f"{len([c for c in onto['classes'].values() if not c['external']])} classes, {len(onto['props'])} properties, "
+    print(f"{len([c for c in onto['classes'].values() if not c['external']])} classes, {len([p for p in onto['props'].values() if not p['external']])} properties, "
           f"{len(vocab['concepts'])} concepts in {len(vocab['schemes'])} modules, {len(onto['shapes'])} shapes, "
           f"{len(examples)} examples")
     if vocab['dangling']:

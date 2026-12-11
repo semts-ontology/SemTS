@@ -521,79 +521,229 @@ mls:Algorithm a owl:Class ;
     rdfs:label "MLS Algorithm"@en ;
     rdfs:comment "An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:HyperParameter a owl:Class ;
     rdfs:label "MLS Hyper Parameter"@en ;
     rdfs:comment "A prior parameter of an implementation, set before its execution, for example the maximum tree depth of a gradient boosting implementation."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:HyperParameterSetting a owl:Class ;
     rdfs:label "MLS Hyper Parameter Setting"@en ;
     rdfs:comment "An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:Implementation a owl:Class ;
     rdfs:label "MLS Implementation"@en ;
     rdfs:comment "An executable implementation of an algorithm, a script or a workflow, with a version, described in the Machine Learning Schema."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:Model a owl:Class ;
     rdfs:label "MLS Model"@en ;
     rdfs:comment "A learned or specified model representing the result of training or configuration."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:ModelEvaluation a owl:Class ;
     rdfs:label "MLS Model Evaluation"@en ;
     rdfs:comment "A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:Run a owl:Class ;
     rdfs:label "MLS Run"@en ;
     rdfs:comment "An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:executes a owl:ObjectProperty ;
     rdfs:label "MLS executes"@en ;
     rdfs:comment "Relates a run to the implementation executed in it."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:hasHyperParameter a owl:ObjectProperty ;
     rdfs:label "MLS has hyper parameter"@en ;
     rdfs:comment "Relates an implementation to one of its hyperparameters."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:implements a owl:ObjectProperty ;
     rdfs:label "MLS implements"@en ;
     rdfs:comment "Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:realizes a owl:ObjectProperty ;
     rdfs:label "MLS realizes"@en ;
     rdfs:comment "Relates a run to the algorithm whose specification it realizes."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mls:specifiedBy a owl:ObjectProperty ;
     rdfs:label "MLS specified by"@en ;
     rdfs:comment "Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
-    rdfs:seeAlso <https://www.w3.org/2016/10/mls/> .
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
 
 mlso:hasAlgorithmType a owl:ObjectProperty ;
     rdfs:label "MLSO has algorithm type"@en ;
     rdfs:comment "Relates an algorithm to the category of algorithms it belongs to, a concept of the MLSO algorithm taxonomy such as http://w3id.org/mlso/vocab/ml_algorithm/XGBoost. Every semts:Algorithm suggestion names its algorithm with this property."@en ;
     rdfs:isDefinedBy <http://w3id.org/mlso> ;
     rdfs:seeAlso <https://github.com/dtai-kg/MLSO> .
+
+time:TemporalEntity a owl:Class ;
+    rdfs:label "OWL-Time Temporal Entity"@en ;
+    rdfs:comment "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:Interval a owl:Class ;
+    rdfs:label "OWL-Time Interval"@en ;
+    rdfs:comment "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:before a owl:ObjectProperty ;
+    rdfs:label "OWL-Time before"@en ;
+    rdfs:comment "OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:after a owl:ObjectProperty ;
+    rdfs:label "OWL-Time after"@en ;
+    rdfs:comment "OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:inside a owl:ObjectProperty ;
+    rdfs:label "OWL-Time inside"@en ;
+    rdfs:comment "OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalEquals a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval equals"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both have the same beginning and the same end."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalMeets a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval meets"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first ends exactly where the second begins."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalMetBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval met by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins exactly where the second ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalOverlaps a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval overlaps"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalOverlappedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval overlapped by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalStarts a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval starts"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both begin together, and the first ends before the second."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalStartedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval started by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both begin together, and the second ends before the first."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalDuring a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval during"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalContains a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval contains"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalFinishes a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval finishes"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both end together, and the first begins after the second."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalFinishedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval finished by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both end together, and the second begins after the first."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+dcat:Resource a owl:Class ;
+    rdfs:label "DCAT Resource"@en ;
+    rdfs:comment "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+dcat:Dataset a owl:Class ;
+    rdfs:label "DCAT Dataset"@en ;
+    rdfs:comment "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+dcat:distribution a owl:ObjectProperty ;
+    rdfs:label "DCAT distribution"@en ;
+    rdfs:comment "Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+prov:Entity a owl:Class ;
+    rdfs:label "PROV Entity"@en ;
+    rdfs:comment "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:Activity a owl:Class ;
+    rdfs:label "PROV Activity"@en ;
+    rdfs:comment "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "PROV used"@en ;
+    rdfs:comment "Relates an activity to an entity that it made use of (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:generated a owl:ObjectProperty ;
+    rdfs:label "PROV generated"@en ;
+    rdfs:comment "Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "PROV was generated by"@en ;
+    rdfs:comment "Relates an entity to the activity that produced it (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "PROV was derived from"@en ;
+    rdfs:comment "Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
 
 semts:KnowledgeGenerationMethod a owl:Class ;
     rdfs:label "Knowledge Generation Method"@en ;

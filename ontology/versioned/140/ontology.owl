@@ -101,89 +101,264 @@
     <rdfs:label xml:lang="en">SKOS Concept</rdfs:label>
     <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/skos-reference/#concepts"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#Interval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time Interval</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#TemporalEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time Temporal Entity</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#after">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time after</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#before">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time before</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#inside">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time inside</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalContains">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval contains</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalDuring">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval during</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalEquals">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: both have the same beginning and the same end.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval equals</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalFinishedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: both end together, and the second begins after the first.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval finished by</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalFinishes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: both end together, and the first begins after the second.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval finishes</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalMeets">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the first ends exactly where the second begins.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval meets</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalMetBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the first begins exactly where the second ends.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval met by</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalOverlappedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval overlapped by</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalOverlaps">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval overlaps</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalStartedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: both begin together, and the second ends before the first.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval started by</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalStarts">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">OWL-Time relation between proper intervals: both begin together, and the first ends before the second.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/time"/>
+    <rdfs:label xml:lang="en">OWL-Time interval starts</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/owl-time/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Dataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/dcat"/>
+    <rdfs:label xml:lang="en">DCAT Dataset</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Resource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/dcat"/>
+    <rdfs:label xml:lang="en">DCAT Resource</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/dcat#distribution">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/dcat"/>
+    <rdfs:label xml:lang="en">DCAT distribution</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#Algorithm">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Algorithm</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#HyperParameter">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">A prior parameter of an implementation, set before its execution, for example the maximum tree depth of a gradient boosting implementation.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Hyper Parameter</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#HyperParameterSetting">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Hyper Parameter Setting</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#Implementation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">An executable implementation of an algorithm, a script or a workflow, with a version, described in the Machine Learning Schema.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Implementation</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#Model">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">A learned or specified model representing the result of training or configuration.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Model</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#ModelEvaluation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Model Evaluation</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#Run">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:comment xml:lang="en">An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS Run</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#executes">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:comment xml:lang="en">Relates a run to the implementation executed in it.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS executes</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#hasHyperParameter">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:comment xml:lang="en">Relates an implementation to one of its hyperparameters.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS has hyper parameter</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#implements">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:comment xml:lang="en">Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS implements</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#realizes">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:comment xml:lang="en">Relates a run to the algorithm whose specification it realizes.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS realizes</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.w3.org/ns/mls#specifiedBy">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:comment xml:lang="en">Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/mls"/>
     <rdfs:label xml:lang="en">MLS specified by</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://www.w3.org/2016/10/mls/"/>
+    <rdfs:seeAlso rdf:resource="https://ml-schema.github.io/documentation/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#Activity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV Activity</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#Entity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV Entity</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#generated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV generated</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#used">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Relates an activity to an entity that it made use of (PROV-O).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV used</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV was derived from</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/prov#wasGeneratedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Relates an entity to the activity that produced it (PROV-O).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <rdfs:label xml:lang="en">PROV was generated by</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://www.w3.org/TR/prov-o/"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Person">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>

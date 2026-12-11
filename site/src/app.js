@@ -782,7 +782,7 @@ function initArch() {
   $('#arch-copy').addEventListener('click', () => copyText(standaloneSVG()));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && archSel) { selectArch(null); history.replaceState(null, '', '#ontology'); } });
   const allen = Object.values(ONTO.props).filter(p => p.owlTime.length).length;
-  $('#arch-summary').innerHTML = `<span><strong>${Object.values(ONTO.classes).filter(c => !c.external).length}</strong> SemTS classes, plus classes reused from DCAT, OWL-Time, PROV-O, QUDT, ML-Schema and SKOS</span><span><strong>${Object.keys(ONTO.props).length}</strong> properties, ${allen} of them Allen interval relations</span><span><strong>${ONTO.shapes.length}</strong> SHACL node shapes</span>`;
+  $('#arch-summary').innerHTML = `<span><strong>${Object.values(ONTO.classes).filter(c => !c.external).length}</strong> SemTS classes, plus classes reused from DCAT, OWL-Time, PROV-O, QUDT, ML-Schema and SKOS</span><span><strong>${Object.values(ONTO.props).filter(p => !p.external).length}</strong> SemTS properties, ${allen} of them Allen interval relations</span><span><strong>${ONTO.shapes.length}</strong> SHACL node shapes</span>`;
   selectArch(null);
 }
 function standaloneSVG() {
@@ -1172,8 +1172,8 @@ function renderSpec() {
   const m = ONTO.meta;
   const byLabel = (a, b) => (a.label || a.id).localeCompare(b.label || b.id);
   const cls = Object.values(ONTO.classes).sort((a, b) => (a.external - b.external) || byLabel(a, b));
-  const ops = Object.values(ONTO.props).filter(p => p.kind === 'ObjectProperty').sort(byLabel);
-  const dps = Object.values(ONTO.props).filter(p => p.kind === 'DatatypeProperty').sort(byLabel);
+  const ops = Object.values(ONTO.props).filter(p => p.kind === 'ObjectProperty').sort((a, b) => (a.external - b.external) || byLabel(a, b));
+  const dps = Object.values(ONTO.props).filter(p => p.kind === 'DatatypeProperty').sort((a, b) => (a.external - b.external) || byLabel(a, b));
   const aps = Object.values(ONTO.annotations).sort((a, b) => (a.external - b.external) || byLabel(a, b));
   const inds = Object.values(ONTO.individuals).sort(byLabel);
   const link = (u, t) => `<a href="${esc(u)}">${esc(t || u)}</a>`;
@@ -1354,7 +1354,7 @@ function boot() {
   const vt = $('.version'); if (vt && ONTO.meta.version) vt.textContent = 'Ontology ' + ONTO.meta.version;
   buildNav(); renderDocsNav(); renderTermLists(); renderApps(); renderCite(); renderSnippets();
   $$('[data-count="classes"]').forEach(e => { e.textContent = Object.values(ONTO.classes).filter(c => !c.external).length; });
-  $$('[data-count="props"]').forEach(e => { e.textContent = Object.keys(ONTO.props).length; });
+  $$('[data-count="props"]').forEach(e => { e.textContent = Object.values(ONTO.props).filter(p => !p.external).length; });
   window.addEventListener('hashchange', route);
   route();
   fetch('data/vocab.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(v => {

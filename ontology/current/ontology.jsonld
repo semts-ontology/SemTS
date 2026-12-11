@@ -256,6 +256,538 @@
       ]
     },
     {
+      "@id": "time:Interval",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time Interval",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:TemporalEntity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time Temporal Entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:after",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time after",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:before",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time before",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:inside",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time inside",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalContains",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval contains",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalDuring",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval during",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalEquals",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both have the same beginning and the same end.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval equals",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalFinishedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both end together, and the second begins after the first.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval finished by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalFinishes",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both end together, and the first begins after the second.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval finishes",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalMeets",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first ends exactly where the second begins.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval meets",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalMetBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins exactly where the second ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval met by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalOverlappedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval overlapped by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalOverlaps",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval overlaps",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalStartedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both begin together, and the second ends before the first.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval started by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalStarts",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both begin together, and the first ends before the second.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval starts",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:Dataset",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT Dataset",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:Resource",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT Resource",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:distribution",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT distribution",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
       "@id": "mls:Algorithm",
       "@type": [
         "owl:Class"
@@ -279,7 +811,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -307,7 +839,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -335,7 +867,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -363,7 +895,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -391,7 +923,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -419,7 +951,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -447,7 +979,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -475,7 +1007,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -503,7 +1035,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -531,7 +1063,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -559,7 +1091,7 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
         }
       ]
     },
@@ -587,7 +1119,175 @@
       ],
       "rdfs:seeAlso": [
         {
-          "@id": "https://www.w3.org/2016/10/mls/"
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:Activity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV Activity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:Entity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV Entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:generated",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV generated",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:used",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an activity to an entity that it made use of (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV used",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:wasDerivedFrom",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV was derived from",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:wasGeneratedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an entity to the activity that produced it (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV was generated by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
         }
       ]
     },
