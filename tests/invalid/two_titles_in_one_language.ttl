@@ -1,0 +1,7 @@
+# Negative test (E08): two English titles on one node.
+# expect: semts-sh:TitleShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:spindleTemp a semts:DataDimension ;
+    semts:title "spindle temperature"@en, "temperature of the spindle"@en, "Spindeltemperatur"@de .

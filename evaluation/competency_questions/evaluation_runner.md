@@ -4,6 +4,8 @@
 
 The runner loads the SemTS ontology (`ontology/current/ontology.ttl`) and all vocabularies (`vocabularies/vocab_*.ttl`) together with the instance graph, so that queries can follow `rdfs:subClassOf` and `skos:broader`.
 
+No reasoner runs. The questions therefore follow class and concept hierarchies with property paths, and do not rely on inferred triples such as `prov:wasDerivedFrom` from the property chains of 1.4.0: the lineage question follows the input and output nodes, and the status question compares `prov:endedAtTime` of the assessing activities. Values are read with the datatype they declare, for example `xsd:decimal(?valueString)`.
+
 ---
 
 ## Prerequisites

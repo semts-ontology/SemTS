@@ -15,9 +15,9 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r tools/requirements.txt
-      - name: Check the Turtle sources (syntax, OWL declarations, SKOS integrity)
+      - name: Check the Turtle sources (syntax, OWL declarations, SKOS integrity, labels, reused terms, instance IRIs)
         run: python tools/check_sources.py
-      - name: Validate examples, scenarios and sample data with the SHACL shapes
+      - name: Validate examples, scenarios and sample data with the SHACL shapes, and run the negative tests
         run: python tools/validate.py --repository
       - name: Run the competency questions
         run: python evaluation/competency_questions/evaluation_runner.py --all --require-results
@@ -25,3 +25,60 @@ jobs:
         run: |
           python tools/build.py
           git diff --exit-code || { echo "Generated files are out of date: run python tools/build.py and commit the result."; exit 1; }
+
+  # The two jobs below need the network (imported ontologies, external links). They report
+  # problems without failing the workflow; drop continue-on-error once they have run green.
+  reasoner:
+    # Checks the SemTS axioms without their owl:imports. The imports closure cannot be
+    # OWL 2 DL because DCAT 3 and PROV-O, as published, are not (Dublin Core terms and some
+    # PROV properties are used both as annotation and as data or object properties). SemTS
+    # declares every reused term it uses, so it is an OWL 2 DL document on its own.
+    name: OWL 2 DL profile and consistency (ROBOT, HermiT)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install
+        run: |
+          pip install -r tools/requirements.txt
+          curl -sSfL -o robot.jar https://github.com/ontodev/robot/releases/latest/download/robot.jar
+      - name: Remove the owl:imports statements from a copy of the ontology
+        run: |
+          python - <<'EOF'
+          from rdflib import Graph
+          from rdflib.namespace import OWL
+          g = Graph().parse("ontology/current/ontology.ttl")
+          g.remove((None, OWL.imports, None))
+          g.serialize("semts-only.ttl", format="turtle")
+          EOF
+      - name: OWL 2 DL profile of the ontology and each vocabulary module
+        run: |
+          status=0
+          for f in semts-only.ttl vocabularies/vocab_*.ttl; do
+            echo "== $f"
+            java -jar robot.jar validate-profile --input "$f" --profile DL --output profile.txt || { cat profile.txt; status=1; }
+          done
+          exit $status
+      - name: Consistency and satisfiable classes with HermiT
+        run: java -jar robot.jar reason --input semts-only.ttl --reasoner HermiT --output reasoned.owl
+
+  links:
+    name: Links in the ontology, vocabularies and documentation
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r tools/requirements.txt
+      - name: Check that rdfs:seeAlso, dcterms:references and Markdown links resolve
+        run: python tools/check_links.py

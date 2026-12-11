@@ -1,30 +1,50 @@
 @prefix semts:    <https://w3id.org/semts/ontology#> .
 @prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time:     <http://www.w3.org/2006/time#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/line2/> .
 
-# Context that is relevant to segments but not a statement about them
+# Context that is relevant to segments but not a statement about them.
+# It holds from 1 March 2025 onwards and names the handbook section it was taken from.
 ex:defaultTemp a semts:CommonContextKnowledge, semts:ScenarioKnowledge ;
     semts:knowledgeConcept semts-sv:Baseline ;
     semts:title "Default machine temperature" ;
     semts:hasValue [ a semts:EmbeddedValue ;
         semts:valueString "80" ;
+        semts:hasDatatype xsd:decimal ;
         semts:hasUnit unit:DEG_C ] ;
+    semts:validDuring [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2025-03-01T00:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    prov:wasDerivedFrom ex:handbookL2-s4-2 ;
     semts:knowledgeGenerationEntity ex:handbook .
 
 # Attached with commonContextKnowledge, never with segmentKnowledge
 ex:S1 semts:commonContextKnowledge ex:defaultTemp .
 ex:S2 semts:commonContextKnowledge ex:defaultTemp .
 
+# The source document: a section of the operating handbook
+ex:handbookL2-s4-2 a dcat:Resource ;
+    dcterms:title "Operating handbook line 2, section 4.2" ;
+    dcterms:isPartOf ex:handbookL2 .
+ex:handbookL2 a dcat:Resource ;
+    dcterms:title "Operating handbook line 2" .
+
 #region provenance
+# Knowledge known beforehand: the reasoning activity has no inputs
 ex:handbook a semts:KnowledgeReasoning ;
     semts:knowledgeGenerationConcept semts-gv:ExpertAnnotation ;
     semts:description "Taken from the machine handbook by the line engineer" ;
-    semts:used ex:handbook-in ;
+    prov:wasAssociatedWith ex:lineEngineer ;
+    prov:endedAtTime "2026-02-20T09:00:00Z"^^xsd:dateTime ;
     semts:generated ex:handbook-out .
-ex:handbook-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:run42 .
 ex:handbook-out a semts:KnowledgeGenerationOutput ;
-    semts:outputKnowledge ex:defaultTemp ;
-    semts:wasDerivedFrom ex:handbook-in .
+    semts:outputKnowledge ex:defaultTemp .
+
+ex:lineEngineer a prov:Person ; rdfs:label "line engineer, line 2" .
 #endregion

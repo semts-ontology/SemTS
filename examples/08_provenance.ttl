@@ -3,7 +3,9 @@
 @prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
 @prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/line2/> .
 
 ex:S2 semts:segmentKnowledge ex:noisePeak, ex:bearingWear, ex:wearOut .
@@ -12,11 +14,13 @@ ex:S2 semts:segmentKnowledge ex:noisePeak, ex:bearingWear, ex:wearOut .
 ex:noisePeak a semts:SegmentDataCharacteristic ;
     semts:knowledgeConcept semts-dv:AbsoluteMaximumValue ;
     semts:title "noise peak" ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "85" ; semts:hasUnit unit:DeciB ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "85" ; semts:hasDatatype xsd:decimal ; semts:hasUnit unit:DeciB ] ;
     semts:knowledgeGenerationEntity ex:run1 .
 
 ex:run1 a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:StatisticalFeatureExtraction ;
+    prov:wasAssociatedWith ex:featurePipeline ;
+    prov:endedAtTime "2026-03-02T09:25:00Z"^^xsd:dateTime ;
     semts:used ex:run1-in ;
     semts:generated ex:run1-out .
 ex:run1-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S2 .
@@ -27,11 +31,13 @@ ex:run1-out a semts:KnowledgeGenerationOutput ;
 # Step 2: classification uses the features of run 1
 ex:bearingWear a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:Classification ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "bearing wear" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "bearing wear" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:run2 .
 
 ex:run2 a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:Classification ;
+    prov:wasAssociatedWith ex:classifierService ;
+    prov:endedAtTime "2026-03-02T09:26:00Z"^^xsd:dateTime ;
     semts:used ex:run2-in ;
     semts:generated ex:run2-out .
 ex:run2-in a semts:KnowledgeGenerationInput ; semts:inputKnowledge ex:noisePeak .
@@ -39,10 +45,11 @@ ex:run2-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:bearingWear ;
     semts:wasDerivedFrom ex:run2-in .
 
-# Step 3: expert validation uses the class and the engineer's judgement
+# Step 3: expert validation uses the class and the engineer's judgement.
+# The relation records the confirmation, so the wear state itself needs no "confirmed".
 ex:wearOut a semts:ScenarioKnowledge ;
     semts:knowledgeConcept semts-sv:WearState ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "wear-out phase, confirmed" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "wear-out phase" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:run3 .
 
 ex:validates a semts:DirectedKnowledgeRelation ;
@@ -54,6 +61,7 @@ ex:validates a semts:DirectedKnowledgeRelation ;
 ex:run3 a semts:KnowledgeReasoning ;
     semts:knowledgeGenerationConcept semts-gv:ExpertValidation ;
     prov:wasAssociatedWith ex:reliabilityEngineer ;
+    prov:endedAtTime "2026-03-02T15:40:00Z"^^xsd:dateTime ;
     semts:used ex:run3-in ;
     semts:generated ex:run3-out .
 ex:run3-in a semts:KnowledgeGenerationInput ;
@@ -63,4 +71,7 @@ ex:run3-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:wearOut, ex:validates ;
     semts:wasDerivedFrom ex:run3-in .
 
-ex:reliabilityEngineer a prov:Agent .
+# Agents: software, including pipelines and LLM agents, and people
+ex:featurePipeline a prov:SoftwareAgent ; rdfs:label "feature pipeline 2.3" .
+ex:classifierService a prov:SoftwareAgent ; rdfs:label "bearing classifier service 1.4" .
+ex:reliabilityEngineer a prov:Person ; rdfs:label "reliability engineer" .

@@ -1,0 +1,9 @@
+# Negative test (F18): a segment that is not artificial needs a distribution.
+# expect: semts-sh:SegmentDistributionShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:S a semts:TimeSeriesSegment ;
+    semts:segmentIndex [ a time:Instant ; time:inXSDDateTimeStamp "2026-02-13T00:00:00+01:00"^^xsd:dateTimeStamp ] .

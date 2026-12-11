@@ -3,8 +3,13 @@
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
 @prefix semts-qv: <https://w3id.org/semts/vocabulary/quality-measure#> .
 @prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix mls:      <http://www.w3.org/ns/mls#> .
 @prefix mlso:     <http://w3id.org/mlso/> .
 @prefix mlso-alg: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time:     <http://www.w3.org/2006/time#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/line2/> .
 
 # A prediction for S2 (from example 1), qualified by a confidence value
@@ -12,13 +17,13 @@ ex:S2 semts:segmentKnowledge ex:wearClass .
 
 ex:wearClass a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:Classification ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "bearing wear" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "bearing wear" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeQualityMeasure ex:wearClass-conf ;
     semts:knowledgeGenerationEntity ex:classify .
 
 ex:wearClass-conf a semts:KnowledgeQualityMeasure ;
     semts:qualityMeasureConcept semts-qv:Confidence ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.92" ] .
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.92" ; semts:hasDatatype xsd:decimal ] .
 
 # The trained model is knowledge too, stored outside the graph
 ex:model a semts:ModelInstance ;
@@ -33,34 +38,82 @@ ex:model-file a semts:ReferencedValue, dcat:Dataset ;
     dcat:distribution [ a dcat:Distribution ;
         dcat:downloadURL <https://models.example.org/line2/bearing-v3.onnx> ] .
 
+# The F1 score was measured on the input of the training run that has the role test data
 ex:model-f1 a semts:KnowledgeQualityMeasure ;
     semts:qualityMeasureConcept semts-qv:F1Score ;
-    semts:description "Macro F1 on the held-out runs 30 to 39" ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.88" ] .
+    semts:description "Macro F1" ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.88" ; semts:hasDatatype xsd:decimal ] .
 
-# What worked is method knowledge for the next analysis of similar segments
-ex:S2 semts:segmentKnowledge ex:useXGBoost .
+# What worked is method knowledge for the next analysis of similar segments: an algorithm
+# suggestion and two hyperparameter suggestions, grouped as one method configuration
+ex:S2 semts:segmentKnowledge ex:config, ex:useXGBoost, ex:maxDepth6, ex:trees300 .
+
+ex:config a semts:KnowledgeGroup ;
+    semts:knowledgeConcept semts-gv:MethodConfiguration ;
+    semts:title "Gradient boosting for bearing wear" ;
+    semts:groupKnowledge ex:useXGBoost, ex:maxDepth6, ex:trees300 ;
+    semts:knowledgeGenerationEntity ex:selection .
 
 ex:useXGBoost a semts:Algorithm ;
     semts:knowledgeConcept semts-gv:AlgorithmRecommendation ;
-    semts:title "Gradient boosting for bearing wear" ;
     mlso:hasAlgorithmType mlso-alg:XGBoost ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "XGBoost, max depth 6, 300 trees" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "XGBoost" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:selection .
 
+ex:maxDepth6 a semts:Hyperparameter ;
+    semts:knowledgeConcept semts-gv:HyperparameterRecommendation ;
+    mls:specifiedBy ex:max_depth ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "6" ; semts:hasDatatype xsd:integer ] ;
+    semts:knowledgeGenerationEntity ex:selection .
+
+ex:trees300 a semts:Hyperparameter ;
+    semts:knowledgeConcept semts-gv:HyperparameterRecommendation ;
+    mls:specifiedBy ex:n_estimators ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "300" ; semts:hasDatatype xsd:integer ] ;
+    semts:knowledgeGenerationEntity ex:selection .
+
+# Optional ML-Schema detail: what exists, without values or provenance
+ex:max_depth a mls:HyperParameter ; rdfs:label "max_depth" .
+ex:n_estimators a mls:HyperParameter ; rdfs:label "n_estimators" .
+ex:xgboost21 a mls:Implementation ;
+    rdfs:label "xgboost 2.1 (Python)" ;
+    mls:implements ex:useXGBoost ;
+    mls:hasHyperParameter ex:max_depth, ex:n_estimators .
+
 #region provenance
+# Each generation entity is one run. ML-Schema can name the software it executed.
 ex:training a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:ModelTraining ;
-    semts:used ex:training-in ;
+    mls:executes ex:xgboost21 ;
+    prov:wasAssociatedWith ex:trainingPipeline ;
+    prov:endedAtTime "2026-03-02T11:30:00Z"^^xsd:dateTime ;
+    semts:used ex:training-in, ex:training-test ;
     semts:generated ex:training-out .
-ex:training-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:run42 .
+ex:training-in a semts:KnowledgeGenerationInput ;
+    semts:inputDataReference ex:run42 ;
+    semts:inputRole semts-gv:TrainingData .
+ex:training-test a semts:KnowledgeGenerationInput ;
+    semts:inputDataReference ex:heldOut ;
+    semts:inputRole semts-gv:TestData .
 ex:training-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:model ;
-    semts:wasDerivedFrom ex:training-in .
+    semts:wasDerivedFrom ex:training-in, ex:training-test .
+
+# The held-out runs 30 to 39, stored in one file
+ex:heldOut a semts:TimeSeriesSegment ;
+    semts:title "Held-out runs 30 to 39, milling line 2" ;
+    semts:segmentIndex [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-02-23T06:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-02-27T22:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    semts:segmentDimension ex:spindleTemp, ex:vibration ;
+    dcat:distribution [ a dcat:Distribution ;
+        dcat:downloadURL <https://data.example.org/line2/runs30-39.parquet> ] .
 
 # The classification run reuses the model as input knowledge
 ex:classify a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:Classification ;
+    prov:wasAssociatedWith ex:classifierService ;
+    prov:endedAtTime "2026-03-02T11:45:00Z"^^xsd:dateTime ;
     semts:used ex:classify-in ;
     semts:generated ex:classify-out .
 ex:classify-in a semts:KnowledgeGenerationInput ;
@@ -70,13 +123,19 @@ ex:classify-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:wearClass ;
     semts:wasDerivedFrom ex:classify-in .
 
-# Model selection turns the evaluated model into a recommendation
+# Model selection turns the evaluated model into a method configuration
 ex:selection a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:ModelSelection ;
+    prov:wasAssociatedWith ex:dataScientist ;
+    prov:endedAtTime "2026-03-02T12:00:00Z"^^xsd:dateTime ;
     semts:used ex:selection-in ;
     semts:generated ex:selection-out .
 ex:selection-in a semts:KnowledgeGenerationInput ; semts:inputKnowledge ex:model .
 ex:selection-out a semts:KnowledgeGenerationOutput ;
-    semts:outputKnowledge ex:useXGBoost ;
+    semts:outputKnowledge ex:config, ex:useXGBoost, ex:maxDepth6, ex:trees300 ;
     semts:wasDerivedFrom ex:selection-in .
+
+ex:trainingPipeline a prov:SoftwareAgent ; rdfs:label "training pipeline 1.7" .
+ex:classifierService a prov:SoftwareAgent ; rdfs:label "bearing classifier service 1.4" .
+ex:dataScientist a prov:Person ; rdfs:label "data scientist, line 2" .
 #endregion

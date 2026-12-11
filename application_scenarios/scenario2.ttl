@@ -9,13 +9,14 @@
 @prefix mls: <http://www.w3.org/ns/mls#> .
 @prefix mlso: <http://w3id.org/mlso/> .
 @prefix mlso-algo: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix gb: <https://w3id.org/semts/examples/grindingbeads/> .
 @prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
 @prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
 @prefix semts-qv: <https://w3id.org/semts/vocabulary/quality-measure#> .
 
-# SemTS 1.3.0 version of application scenario S2 (forecasting of grinding bead
+# SemTS 1.4.0 version of application scenario S2 (forecasting of grinding bead
 # wear). All values are artificial.
 
 #################################################################
@@ -26,6 +27,8 @@ gb:ExpertAnnotation a :KnowledgeReasoning ;
     :title "Expert Domain Annotation" ;
     :description "Manual annotation by domain expert" ;
     :knowledgeGenerationConcept semts-gv:ExpertAnnotation ;
+    prov:wasAssociatedWith gb:MillOperator ;
+    prov:endedAtTime "2023-02-01T08:00:00Z"^^xsd:dateTime ;
     :used gb:ExpertAnnotationInput ;
     :generated gb:ExpertAnnotationOutput .
 
@@ -164,6 +167,8 @@ gb:StatisticalAnalysis a :KnowledgeGenerationMethod ;
     :title "Statistical Analysis of Wear Data" ;
     :description "Basic statistical analysis of grinding bead wear measurements with tsfresh" ;
     :knowledgeGenerationConcept semts-gv:StatisticalFeatureExtraction ;
+    prov:wasAssociatedWith gb:AnalyticsPipeline ;
+    prov:endedAtTime "2023-02-01T02:00:00Z"^^xsd:dateTime ;
     :used gb:AnalysisInput ;
     :generated gb:AnalysisOutput .
 
@@ -215,7 +220,9 @@ gb:WearForecastMethod a :KnowledgeGenerationMethod ;
     :title "Wear Rate Forecast Method" ;
     :description "Method for predicting future wear rates of grinding beads" ;
     :knowledgeGenerationConcept semts-gv:Forecasting ;
-    mls:implements gb:LSTMAlgorithm ;
+    mls:realizes gb:LSTMAlgorithm ;
+    prov:wasAssociatedWith gb:AnalyticsPipeline ;
+    prov:endedAtTime "2023-02-01T03:00:00Z"^^xsd:dateTime ;
     :used gb:ForecastInput ;
     :generated gb:ForecastOutput .
 
@@ -227,6 +234,7 @@ gb:ForecastInput a :KnowledgeGenerationInput ;
     :title "Input for Wear Forecast" ;
     :description "Historical wear data for generating forecast" ;
     :inputDataReference gb:WearRateSegment ;
+    :inputRole semts-gv:TrainingData ;
     :inputKnowledge gb:AverageWearRate ;
     :inputKnowledge gb:WearRateVariability .
 
@@ -256,13 +264,15 @@ gb:ForecastData a dcat:Distribution ;
 # Forecast Segment (Artificial)
 #################################################################
 
+# An artificial segment needs no distribution: the forecast values stay in the
+# referenced value of the forecast knowledge. The segment names its run instead.
 gb:ForecastSegment a :ArtificialTimeSeriesSegment ;
     :title "Forecast Segment" ;
     :description "Predicted wear values for February 2023" ;
+    prov:wasGeneratedBy gb:WearForecastMethod ;
     :segmentIndex gb:ForecastInterval ;
     :segmentDimension gb:WearRateDimension ;
-    :segmentKnowledge gb:WearForecast ;
-    dcat:distribution gb:ForecastData .
+    :segmentKnowledge gb:WearForecast .
 
 gb:ForecastInterval a time:Interval ;
     time:hasBeginning gb:ForecastStartInstant ;
@@ -297,6 +307,8 @@ gb:CorrelationAnalysis a :KnowledgeGenerationMethod ;
     :title "Correlation Analysis Method" ;
     :description "Method for calculating correlation between time series dimensions" ;
     :knowledgeGenerationConcept semts-gv:CorrelationAnalysis ;
+    prov:wasAssociatedWith gb:AnalyticsPipeline ;
+    prov:endedAtTime "2023-02-01T02:30:00Z"^^xsd:dateTime ;
     :used gb:CorrelationInputWear ;
     :used gb:CorrelationInputTemperature ;
     :generated gb:CorrelationOutput .
@@ -331,3 +343,13 @@ gb:TempWearCorrelation a :SegmentRelation ;
 gb:CorrelationValue a :EmbeddedValue ;
     :valueString "0.72" ;
     :hasDatatype qudt-dt:FLOAT-DP .
+
+#################################################################
+# Agents
+#################################################################
+
+gb:MillOperator a prov:Person ;
+    rdfs:label "Mill operator" .
+
+gb:AnalyticsPipeline a prov:SoftwareAgent ;
+    rdfs:label "Wear analytics pipeline 2.0 (tsfresh, PyTorch LSTM)" .

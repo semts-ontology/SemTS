@@ -107,21 +107,22 @@ const PIC = (() => {
     let s = '';
     s += `<path d="M40 38V30H720V38" fill="none" stroke="${C.dat}" stroke-width="1.8"/>` + txt(40, 22, 'run42: complete run, two dimensions', { fs: 12, fill: C.dat, weight: 600 });
     s += txt(720, 66, 'spindle temperature', { fs: 11, anchor: 'end' }) + txt(720, 168, 'vibration velocity', { fs: 11, anchor: 'end' });
-    s += band(120, 232, 72, 140, 'S1') + band(364, 476, 72, 140, 'S2');
+    s += band(97, 210, 72, 140, 'S1') + band(380, 493, 72, 140, 'S2');
     s += `<path d="${d(trace(40, 720, 3, f1, 3, 4))}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
     s += `<path d="${d(trace(40, 720, 2, f2, 5, 4))}" fill="none" stroke="${C.ink2}" stroke-width="1.2"/>`;
-    s += `<circle cx="430" cy="${f2(430)}" r="6" fill="#fff" stroke="${C.dat}" stroke-width="2"/>` + txt(440, f2(430) - 8, 'P1', { fs: 12, fill: C.dat, weight: 600 });
-    s += ln([[236, 152], [360, 152]], { marker: id + '-a' }) + txt(298, 168, 'before', { anchor: 'middle', fs: 11.5, fill: C.ink2, weight: 600 });
-    s += [176, 420].map(x => ln([[x, 64], [x, 40]], { stroke: C.dat, dash: '2 3' })).join('');
-    s += txt(186, 56, 'is part of', { fs: 10.5, fill: C.dat }) + txt(430, 56, 'is part of', { fs: 10.5, fill: C.dat });
-    s += axis(40, 720, 236, [[40, '08:00'], [380, '09:00'], [720, '10:00']]);
-    return wrap(id, W, H, s, 'A complete run with two dimensions; segments S1 and S2 on the temperature dimension, S1 before S2, and a single point P1 on the vibration dimension.');
+    s += `<circle cx="451" cy="${f2(451)}" r="6" fill="#fff" stroke="${C.dat}" stroke-width="2"/>` + `<text x="462" y="${(f2(451) - 18).toFixed(1)}" font-size="12" font-weight="600" fill="${C.dat}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P1</text>`;
+    s += ln([[214, 152], [376, 152]], { marker: id + '-a' }) + txt(295, 168, 'before', { anchor: 'middle', fs: 11.5, fill: C.ink2, weight: 600 });
+    s += [153, 436].map(x => ln([[x, 64], [x, 40]], { stroke: C.dat, dash: '2 3' })).join('');
+    s += txt(163, 56, 'is part of', { fs: 10.5, fill: C.dat }) + txt(446, 56, 'is part of', { fs: 10.5, fill: C.dat });
+    s += txt(720, 228, 'P1 lies inside run42 and after S1', { fs: 10.5, anchor: 'end', fill: C.ink2 });
+    s += axis(40, 720, 240, [[40, '08:00'], [380, '09:00'], [720, '10:00']]);
+    return wrap(id, W, H, s, 'A complete run with two dimensions; segments S1 and S2 on the temperature dimension, S1 before S2, and a single point P1 on the vibration dimension, inside the run and after S1.');
   }
 
   function segmentKnowledge() {
-    const id = 'p2', W = 760, H = 258;
+    const id = 'p2', W = 760, H = 276;
     const f = x => { let tr = 0; if (x > 120 && x < 260) tr = -(x - 120) / 140 * 40; else if (x >= 260 && x < 420) tr = -40 + (x - 260) / 160 * 40; else if (x >= 420 && x < 560) tr = -(x - 420) / 140 * 36; else if (x >= 560) tr = -36 + (x - 560) / 160 * 20; return 128 + tr + 5 * Math.sin(x / 13); };
-    let s = '';
+    let s = '<g transform="translate(0 18)">';
     s += band(120, 260, 70, 140, 'S1') + band(420, 560, 70, 140, 'S2');
     s += `<path d="${d(trace(40, 720, 3, f, 9, 5))}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
     s += `<path d="M126 130L254 92M426 130L554 96" stroke="${C.dat}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
@@ -129,10 +130,12 @@ const PIC = (() => {
     s += ln([[190, 140], [190, 172], [k.cx - 20, 172], [k.cx - 20, 198]], { stroke: C.cls, marker: id + '-ab' });
     s += ln([[490, 140], [490, 172], [k.cx + 20, 172], [k.cx + 20, 198]], { stroke: C.cls, marker: id + '-ab' });
     s += txt(190, 188, 'segment knowledge', { fs: 10.5, anchor: 'middle', fill: C.cls }) + txt(490, 188, 'segment knowledge', { fs: 10.5, anchor: 'middle', fill: C.cls });
-    s += k.s;
-    const k2 = chip(190, 14, 'slope 0.42 °C per minute', 'data', { fs: 11.5, h: 26 });
-    s += ln([[190, 40], [190, 52]], { stroke: C.cls }) + k2.s;
-    return wrap(id, W, H, s, 'One knowledge item, rising trend, linked to S1 and to S2 individually. S1 also has a slope value.');
+    s += k.s + '</g>';
+    s += `<rect x="40" y="6" width="452" height="48" rx="8" fill="${C.clsT}" fill-opacity=".5" stroke="${C.cls}"/>` + txt(52, 35, 'linear trend', { fs: 11.5, fill: C.cls, weight: 600 });
+    const k2 = chip(0, 17, 'slope 0.42 °C/min', 'data', { left: 140, fs: 11.5, h: 26 });
+    const k3 = chip(0, 17, 'intercept 61.3 °C', 'data', { left: k2.r + 10, fs: 11.5, h: 26 });
+    s += k2.s + k3.s + ln([[190, 54], [190, 82]], { stroke: C.cls }) + txt(k3.r + 12, 35, 'group', { fs: 10.5, fill: C.cls });
+    return wrap(id, W, H, s, 'One knowledge item, rising trend, linked to S1 and to S2 individually. S1 also has a linear trend: a group of a slope and an intercept value.');
   }
 
   function multiSegment() {
@@ -180,16 +183,16 @@ const PIC = (() => {
   function relations() {
     const id = 'p5', W = 760, H = 220;
     let s = '';
-    const k1 = chip(0, 50, 'rising temperature', 'data', { left: 20, kicker: 'data knowledge' });
-    const k2 = chip(0, 50, 'anomalous vibration', 'data', { left: 280, kicker: 'data knowledge' });
-    const k3 = chip(0, 50, 'unplanned downtime', 'scen', { left: 540, kicker: 'scenario knowledge' });
-    const k4 = chip(0, 160, 'shift change', 'scen', { left: 572, kicker: 'scenario knowledge' });
+    const k1 = chip(0, 50, 'rising temperature', 'data', { left: 20, kicker: 'on S1 · data knowledge' });
+    const k2 = chip(0, 50, 'anomalous vibration', 'data', { left: 280, kicker: 'on S2 · data knowledge' });
+    const k3 = chip(0, 50, 'unplanned downtime', 'scen', { left: 540, kicker: 'on S2 · scenario knowledge' });
+    const k4 = chip(0, 160, 'shift change', 'scen', { left: 572, kicker: 'on S2 · scenario knowledge' });
     s += k1.s + k2.s + k3.s + k4.s;
-    s += ln([[k1.r + 4, 64], [k2.x - 4, 64]], { stroke: C.cls, w: 1.6, marker: id + '-ab' }) + txt((k1.r + k2.x) / 2, 98, 'semts-dv:CausalInfluence', { anchor: 'middle', fs: 10.5, mono: true, fill: C.cls });
+    s += ln([[k1.r + 4, 64], [k2.x - 4, 64]], { stroke: C.cls, w: 1.6, marker: id + '-ab' }) + txt((k1.r + k2.x) / 2, 98, 'semts-dv:CausalInfluence', { anchor: 'middle', fs: 10.5, mono: true, fill: C.cls }) + txt((k1.r + k2.x) / 2, 114, 'value: lag of 30 minutes', { anchor: 'middle', fs: 10.5, fill: C.ink2 });
     s += ln([[k2.r + 4, 64], [k3.x - 4, 64]], { stroke: C.cls, w: 1.6, marker: id + '-ab' }) + txt((k2.r + k3.x) / 2, 98, 'semts-sv:Causes', { anchor: 'middle', fs: 10.5, mono: true, fill: C.cls });
     s += ln([[k3.cx, k3.b + 4], [k3.cx, k4.y - 18]], { stroke: C.cls, w: 1.6, dash: '5 4' }) + txt(k3.cx + 10, 128, 'semts-sv:CoOccursWith', { fs: 10.5, mono: true, fill: C.cls });
     s += txt((k1.r + k2.x) / 2, 50, 'directed', { anchor: 'middle', fs: 10.5 }) + txt((k2.r + k3.x) / 2, 50, 'directed', { anchor: 'middle', fs: 10.5 }) + txt(k3.cx - 10, 128, 'undirected', { anchor: 'end', fs: 10.5 });
-    return wrap(id, W, H, s, 'A causal chain: rising temperature influences anomalous vibration, which causes unplanned downtime. The downtime co-occurs with a shift change.');
+    return wrap(id, W, H, s, 'A causal chain across segments: rising temperature in S1 influences anomalous vibration in S2 with a lag of 30 minutes, which causes unplanned downtime. The downtime co-occurs with a shift change.');
   }
 
   function quality() {
@@ -208,11 +211,15 @@ const PIC = (() => {
     s += ln([[pred.x + 30, pred.b], [pred.x + 30, conf.y]], { stroke: C.ink3 }) + ln([[model.x + 30, model.b], [model.x + 30, f1.y]], { stroke: C.ink3 });
     s += txt(pred.x + 38, 140, 'knowledge quality measure', { fs: 10.5 });
     const sel = chip(0, 238, 'model selection', 'gen', { left: 240 });
-    const rec = chip(0, 238, 'use XGBoost', 'data', { left: 500, kicker: 'algorithm recommendation' });
-    s += sel.s + rec.s;
+    s += sel.s;
+    s += `<rect x="440" y="230" width="304" height="42" rx="8" fill="${C.clsT}" fill-opacity=".5" stroke="${C.cls}"/>` + txt(442, 222, 'method configuration: algorithm and hyperparameters', { fs: 10.5 });
+    const r1 = chip(0, 238, 'XGBoost', 'data', { left: 450, fs: 11, h: 26 });
+    const r2 = chip(0, 238, 'max_depth 6', 'data', { left: r1.r + 8, fs: 11, h: 26 });
+    const r3 = chip(0, 238, 'n_estimators 300', 'data', { left: r2.r + 8, fs: 11, h: 26 });
+    s += r1.s + r2.s + r3.s;
     s += ln([[model.x + 92, model.b], [model.x + 92, 252], [238, 252]], { stroke: C.gen, marker: id + '-ag' }) + txt(model.x + 100, 246, 'input knowledge', { fs: 10.5, fill: C.gen });
-    s += ln([[sel.r + 2, 252], [rec.x - 4, 252]], { stroke: C.gen, marker: id + '-ag' }) + txt((sel.r + rec.x) / 2, 244, 'generated', { anchor: 'middle', fs: 10.5, fill: C.gen });
-    return wrap(id, W, H, s, 'A classification run uses segment S2 and a trained model. The resulting prediction carries a confidence of 0.92 and the model an F1 score of 0.88. Model selection turns the evaluated model into method knowledge: a recommendation to use XGBoost.');
+    s += ln([[sel.r + 2, 252], [436, 252]], { stroke: C.gen, marker: id + '-ag' }) + txt((sel.r + 440) / 2, 244, 'generated', { anchor: 'middle', fs: 10.5, fill: C.gen });
+    return wrap(id, W, H, s, 'A classification run uses segment S2 and a trained model. The resulting prediction carries a confidence of 0.92 and the model an F1 score of 0.88. Model selection turns the evaluated model into method knowledge: a configuration of XGBoost with max_depth 6 and 300 trees.');
   }
 
   function commonContext() {
@@ -223,10 +230,10 @@ const PIC = (() => {
     s += `<path d="M40 142H720" stroke="${C.cls}" stroke-dasharray="6 4"/>` + txt(720, 136, '80 °C', { anchor: 'end', fs: 11, fill: C.cls, weight: 600 });
     s += `<path d="${d(trace(40, 720, 3, f, 13, 5))}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
     const k = chip(0, 22, 'Default machine temperature: 80 °C', 'ctx', { left: 210 });
-    s += k.s + txt(210, 14, 'common context knowledge, from the machine handbook', { fs: 10.5 });
+    s += k.s + txt(210, 14, 'common context knowledge · source: handbook line 2, section 4.2 · valid from 1 March 2025', { fs: 10.5 });
     s += ln([[k.x + 40, k.b], [190, 104]], { stroke: C.cls, dash: '2 3', w: 1.5 }) + ln([[k.r - 40, k.b], [490, 104]], { stroke: C.cls, dash: '2 3', w: 1.5 });
     s += txt(40, 226, 'Linked with commonContextKnowledge: relevant when reading S1 and S2, but not a statement about them.', { fs: 11, fill: C.ink2 });
-    return wrap(id, W, H, s, 'A context statement, default machine temperature 80 °C, linked to segments S1 and S2 as common context.');
+    return wrap(id, W, H, s, 'A context statement, default machine temperature 80 °C, taken from section 4.2 of the handbook and valid from 1 March 2025, linked to segments S1 and S2 as common context.');
   }
 
   function provenance() {
@@ -234,7 +241,7 @@ const PIC = (() => {
     let s = '';
     const cols = [30, 320, 610], cw = 260;
     const steps = [['1  Feature extraction', 'uses segment S2'], ['2  Classification', 'uses the features of run 1'], ['3  Expert validation', 'uses the class and expert input']];
-    const ks = [['data knowledge', 'noise peak at 85 dB', 'data'], ['data knowledge', 'class: bearing wear', 'data'], ['scenario knowledge', 'wear-out phase, confirmed', 'scen']];
+    const ks = [['data knowledge', 'noise peak at 85 dB', 'data'], ['data knowledge', 'class: bearing wear', 'data'], ['scenario knowledge', 'wear-out phase', 'scen']];
     cols.forEach((x, i) => {
       s += `<rect x="${x}" y="16" width="${cw}" height="58" rx="8" fill="${C.genT}" stroke="${C.gen}" stroke-width="1.3"/>`;
       s += txt(x + 14, 40, steps[i][0], { fs: 14, fill: C.gen, weight: 600 }) + txt(x + 14, 60, steps[i][1], { fs: 12, fill: C.ink2 });
@@ -255,7 +262,7 @@ const PIC = (() => {
     const g = x => 150 - 44 * Math.exp(-Math.pow((x - 520) / 40, 2)) - 38 * Math.exp(-Math.pow((x - 664) / 46, 2));
     let s = '';
     s += `<rect x="420" y="60" width="300" height="150" rx="4" fill="url(#${id}-hatch)"/>`;
-    s += `<path d="M420 67V60H720V67" fill="none" stroke="${C.dat}" stroke-width="1.6"/>` + txt(424, 50, 'F1: artificial segment, no ground truth yet', { fs: 12, fill: C.dat, weight: 600 });
+    s += `<path d="M420 67V60H720V67" fill="none" stroke="${C.dat}" stroke-width="1.6"/>` + txt(424, 50, 'F1: artificial segment, generated by the forecast run', { fs: 12, fill: C.dat, weight: 600 });
     s += band(40, 420, 60, 210, 'D7: observed day', { op: 0.35 });
     const up = [], lo = [];
     for (let x = 420; x <= 720; x += 4) { const w = 6 + (x - 420) / 300 * 22; up.push([x, g(x) - w]); lo.unshift([x, g(x) + w]); }
@@ -271,6 +278,29 @@ const PIC = (() => {
     s += k.s + pi.s + q.s;
     s += axis(40, 720, 244, [[40, '12 Feb'], [420, '13 Feb'], [720, '14 Feb']]);
     return wrap(id, W, H, s, 'An observed day D7 meets an artificial forecast segment F1 with a dashed forecast line, a shaded 90 percent prediction interval and a MASE score.');
+  }
+
+  function assessment() {
+    const id = 'p10', W = 760, H = 246;
+    const f = x => 86 + 5 * Math.sin(x / 4) - 30 * Math.exp(-Math.pow((x - 150) / 4, 2));
+    let s = '';
+    s += `<rect x="20" y="44" width="200" height="72" rx="5" fill="${C.datT}" fill-opacity=".7"/>` + txt(20, 34, 'P1 on run42, vibration', { fs: 12, fill: C.dat, weight: 600 });
+    s += `<path d="${d(trace(24, 216, 1.5, f, 6, 2))}" fill="none" stroke="${C.ink2}" stroke-width="1.2"/>`;
+    s += `<circle cx="150" cy="${f(150) - 1}" r="6" fill="none" stroke="${C.dat}" stroke-width="2"/>`;
+    const an = chip(0, 50, 'vibration spike', 'data', { left: 270, kicker: 'segment prediction · anomaly' });
+    const conf = chip(0, 100, 'confidence 0.71', 'qual', { left: 300, fs: 11.5, h: 24 });
+    const fa = chip(0, 50, 'sensor reset, no anomaly', 'scen', { left: 530, kicker: 'scenario knowledge · validation outcome' });
+    s += ln([[158, f(150) - 4], [210, 64], [266, 64]], { stroke: C.cls, marker: id + '-ab' });
+    s += ln([[360, an.b], [360, conf.y]], { stroke: C.ink3 });
+    s += ln([[fa.x - 4, 64], [an.r + 4, 64]], { stroke: C.cls, w: 1.6, marker: id + '-ab' }) + txt((an.r + fa.x) / 2, 88, 'semts-sv:Rejects', { anchor: 'middle', fs: 10.5, mono: true, fill: C.cls });
+    s += an.s + conf.s + fa.s;
+    const det = chip(0, 166, 'detector · 2 Mar, 09:13', 'gen', { left: 250, fs: 12 });
+    const rev = chip(0, 166, 'operator review · 3 Mar, 07:30', 'gen', { left: 530, fs: 12 });
+    s += det.s + rev.s;
+    s += ln([[285, det.y], [285, an.b + 3]], { stroke: C.gen, marker: id + '-ag' }) + txt(291, 146, 'generated', { fs: 10.5, fill: C.gen });
+    s += ln([[565, rev.y], [565, fa.b + 3]], { stroke: C.gen, marker: id + '-ag' }) + txt(571, 146, 'generated', { fs: 10.5, fill: C.gen });
+    s += txt(20, 230, 'Nothing is changed or deleted: the latest assessment, by its end time, gives the status "rejected".', { fs: 11, fill: C.ink2 });
+    return wrap(id, W, H, s, 'A detector flags a vibration spike at P1 with a confidence of 0.71. The next morning the operator rejects it as a sensor reset. Both statements stay in the graph; the later assessment sets the status.');
   }
 
   // SemTS graph as memory for AI agents: context goes out, new knowledge comes back
@@ -381,5 +411,5 @@ const PIC = (() => {
     s += reportPage(404, 6);
     return wrap(id, W, H, s, label);
   }
-  return { hero, segments, segmentKnowledge, multiSegment, groups, relations, quality, commonContext, provenance, forecast, agents, report };
+  return { hero, segments, segmentKnowledge, multiSegment, groups, relations, quality, commonContext, provenance, forecast, assessment, agents, report };
 })();

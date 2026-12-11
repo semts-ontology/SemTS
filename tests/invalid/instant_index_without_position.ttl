@@ -1,0 +1,12 @@
+# Negative test (S01): a point segment whose instant has no position.
+# expect: semts-sh:TimeSeriesSegmentShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:P1 a semts:TimeSeriesSegment ;
+    semts:segmentIndex [ a time:Instant ] ;
+    dcat:distribution ex:file .
+
+ex:file a dcat:Distribution ; dcat:downloadURL <https://data.example.org/tests/file.csv> .

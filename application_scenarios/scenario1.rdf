@@ -12,30 +12,49 @@
    xmlns:mls="http://www.w3.org/ns/mls#"
    xmlns:mlso="http://w3id.org/mlso/"
    xmlns:mlso-algo="http://w3id.org/mlso/vocab/ml_algorithm/"
+   xmlns:prov="http://www.w3.org/ns/prov#"
    xmlns:bm="https://w3id.org/semts/examples/blowmolding/"
    xmlns:semts-dv="https://w3id.org/semts/vocabulary/data-knowledge#"
    xmlns:semts-sv="https://w3id.org/semts/vocabulary/scenario-knowledge#"
    xmlns:semts-gv="https://w3id.org/semts/vocabulary/knowledge-generation#"
    xmlns:semts-qv="https://w3id.org/semts/vocabulary/quality-measure#">
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AnomalyConfirmation">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#ScenarioKnowledge"/>
+    <semts:hasValue rdf:nodeID="b1"/>
+    <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/scenario-knowledge#ValidationOutcome"/>
+    <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessment"/>
+    <semts:title>Confirmed pressure anomalies</semts:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AnomalyPipeline">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#SoftwareAgent"/>
+    <rdfs:label>Anomaly detection pipeline 1.0 (Keras autoencoder)</rdfs:label>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AnomalySegment_20230115_0842">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#TimeSeriesSegment"/>
-    <dcat:distribution rdf:nodeID="b1"/>
+    <dcat:distribution rdf:nodeID="b2"/>
     <semts:isPartOf rdf:resource="https://w3id.org/semts/examples/blowmolding/DailySegment_20230115"/>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureDimension"/>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/TemperatureDimension"/>
-    <semts:segmentIndex rdf:nodeID="b2"/>
+    <semts:segmentIndex rdf:nodeID="b3"/>
     <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureAnomaly"/>
     <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/TempSpikeCharacteristic"/>
     <semts:title>Anomaly Segment at 2023-01-15 08:42</semts:title>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AnomalySegment_20230115_1435">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#TimeSeriesSegment"/>
-    <dcat:distribution rdf:nodeID="b3"/>
+    <dcat:distribution rdf:nodeID="b4"/>
     <semts:isPartOf rdf:resource="https://w3id.org/semts/examples/blowmolding/DailySegment_20230115"/>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureDimension"/>
-    <semts:segmentIndex rdf:nodeID="b4"/>
+    <semts:segmentIndex rdf:nodeID="b5"/>
     <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureAnomaly"/>
     <semts:title>Anomaly Segment at 2023-01-15 14:35</semts:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AnomalyValidation">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#DirectedKnowledgeRelation"/>
+    <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/scenario-knowledge#Validates"/>
+    <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessment"/>
+    <semts:knowledgeRelationSource rdf:resource="https://w3id.org/semts/examples/blowmolding/AnomalyConfirmation"/>
+    <semts:knowledgeRelationTarget rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureAnomaly"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AutoencoderAlgorithm">
     <mlso:hasAlgorithmType rdf:resource="http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder"/>
@@ -44,7 +63,9 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AutoencoderAnalysis">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationMethod"/>
-    <mls:implements rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderAlgorithm"/>
+    <mls:realizes rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderAlgorithm"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-01T06:00:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/blowmolding/AnomalyPipeline"/>
     <semts:description>Unsupervised anomaly detection using autoencoder reconstruction error</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#AnomalyDetection"/>
@@ -59,7 +80,7 @@
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AutoencoderModel">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ModelInstance"/>
     <semts:description>Trained autoencoder model for anomaly detection in blow molding process data</semts:description>
-    <semts:hasValue rdf:nodeID="b5"/>
+    <semts:hasValue rdf:nodeID="b6"/>
     <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge#ModelInstance"/>
     <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderAnalysis"/>
     <semts:title>Trained Autoencoder Model</semts:title>
@@ -74,15 +95,14 @@
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/AutoencoderRecommendation">
     <mlso:hasAlgorithmType rdf:resource="http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder"/>
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#Algorithm"/>
-    <semts:description>An autoencoder over 30-second windows has proven effective for the pressure signal of this machine</semts:description>
-    <semts:hasValue rdf:nodeID="b6"/>
+    <semts:hasValue rdf:nodeID="b7"/>
     <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#AlgorithmRecommendation"/>
     <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessment"/>
-    <semts:title>Recommended anomaly detector</semts:title>
+    <semts:title>Recommended algorithm</semts:title>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/BlowMoldingTimeSeries">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#TimeSeriesSegment"/>
-    <dcat:distribution rdf:nodeID="b7"/>
+    <dcat:distribution rdf:nodeID="b8"/>
     <semts:commonContextKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/DefaultCycleTime"/>
     <semts:description>Process data from a blow molding machine over 30 days with 1-second sampling rate</semts:description>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/CycleDimension"/>
@@ -92,12 +112,14 @@
     <semts:segmentIndex rdf:resource="https://w3id.org/semts/examples/blowmolding/BlowMoldingTimeSeriesIndex"/>
     <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderModel"/>
     <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderRecommendation"/>
+    <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/DetectorConfiguration"/>
+    <semts:segmentKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/WindowLengthRecommendation"/>
     <semts:title>Complete Blow Molding Process Dataset</semts:title>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/BlowMoldingTimeSeriesIndex">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Interval"/>
-    <time:hasBeginning rdf:nodeID="b8"/>
-    <time:hasEnd rdf:nodeID="b9"/>
+    <time:hasBeginning rdf:nodeID="b9"/>
+    <time:hasEnd rdf:nodeID="b10"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/CycleDimension">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#DataDimension"/>
@@ -109,7 +131,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/DailySegment_20230115">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#TimeSeriesSegment"/>
-    <dcat:distribution rdf:nodeID="b10"/>
+    <dcat:distribution rdf:nodeID="b11"/>
     <semts:isPartOf rdf:resource="https://w3id.org/semts/examples/blowmolding/BlowMoldingTimeSeries"/>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/CycleDimension"/>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/blowmolding/PressureDimension"/>
@@ -120,20 +142,31 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/DailySegment_20230115_Index">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Interval"/>
-    <time:hasBeginning rdf:nodeID="b11"/>
-    <time:hasEnd rdf:nodeID="b12"/>
+    <time:hasBeginning rdf:nodeID="b12"/>
+    <time:hasEnd rdf:nodeID="b13"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/DefaultCycleTime">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#CommonContextKnowledge"/>
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ScenarioKnowledge"/>
     <semts:description>Standard production cycle time for the blow molding machine</semts:description>
-    <semts:hasValue rdf:nodeID="b13"/>
+    <semts:hasValue rdf:nodeID="b14"/>
     <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/scenario-knowledge#ScenarioParameter"/>
     <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAnnotation"/>
     <semts:title>Default Cycle Time</semts:title>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/DetectorConfiguration">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGroup"/>
+    <semts:description>An autoencoder over 30-second windows has proven effective for the pressure signal of this machine</semts:description>
+    <semts:groupKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderRecommendation"/>
+    <semts:groupKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/WindowLengthRecommendation"/>
+    <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#MethodConfiguration"/>
+    <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessment"/>
+    <semts:title>Recommended anomaly detector</semts:title>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/ExpertAnnotation">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeReasoning"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-02T10:00:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/blowmolding/ProcessExpert"/>
     <semts:description>Manual annotation by domain expert</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAnnotationOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#ExpertAnnotation"/>
@@ -154,6 +187,8 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/ExpertAssessment">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeReasoning"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-03T15:30:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/blowmolding/ProcessExpert"/>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessmentOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#ExpertAssessment"/>
     <semts:title>Expert Assessment of the Anomaly Detector</semts:title>
@@ -166,14 +201,18 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/ExpertAssessmentOutput">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationOutput"/>
+    <semts:outputKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AnomalyConfirmation"/>
+    <semts:outputKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AnomalyValidation"/>
     <semts:outputKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderRecommendation"/>
-    <semts:title>Method Recommendation</semts:title>
+    <semts:outputKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/DetectorConfiguration"/>
+    <semts:outputKnowledge rdf:resource="https://w3id.org/semts/examples/blowmolding/WindowLengthRecommendation"/>
+    <semts:title>Method Recommendation and Confirmation</semts:title>
     <semts:wasDerivedFrom rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessmentInput"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/PressureAnomaly">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#SegmentPrediction"/>
     <semts:description>Anomalies in the pressure dimension detected through high reconstruction error</semts:description>
-    <semts:hasValue rdf:nodeID="b14"/>
+    <semts:hasValue rdf:nodeID="b15"/>
     <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge#Anomaly"/>
     <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/AutoencoderAnalysis"/>
     <semts:knowledgeQualityMeasure rdf:resource="https://w3id.org/semts/examples/blowmolding/ReconstructionErrorMeasure"/>
@@ -187,17 +226,21 @@
     <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/BAR"/>
     <semts:title>Pressure</semts:title>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/ProcessExpert">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Person"/>
+    <rdfs:label>Process expert, blow molding</rdfs:label>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/ReconstructionErrorMeasure">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeQualityMeasure"/>
     <semts:description>RMSE-based reconstruction error for the detected anomalies</semts:description>
-    <semts:hasValue rdf:nodeID="b15"/>
+    <semts:hasValue rdf:nodeID="b16"/>
     <semts:qualityMeasureConcept rdf:resource="https://w3id.org/semts/vocabulary/quality-measure#RootMeanSquaredError"/>
     <semts:title>Reconstruction Error</semts:title>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/TempSpikeCharacteristic">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ScenarioKnowledge"/>
     <semts:description>Unallowed operating range</semts:description>
-    <semts:hasValue rdf:nodeID="b16"/>
+    <semts:hasValue rdf:nodeID="b17"/>
     <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/scenario-knowledge#Observation"/>
     <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAnnotation"/>
     <semts:title>Temperature Spike Characteristic</semts:title>
@@ -218,103 +261,126 @@
     <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM-PER-SEC"/>
     <semts:title>Vibration</semts:title>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b7">
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/WindowLengthRecommendation">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#Hyperparameter"/>
+    <mls:specifiedBy rdf:resource="https://w3id.org/semts/examples/blowmolding/window_length"/>
+    <semts:hasValue rdf:nodeID="b18"/>
+    <semts:knowledgeConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#HyperparameterRecommendation"/>
+    <semts:knowledgeGenerationEntity rdf:resource="https://w3id.org/semts/examples/blowmolding/ExpertAssessment"/>
+    <semts:title>Recommended window length</semts:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/blowmolding/window_length">
+    <rdf:type rdf:resource="http://www.w3.org/ns/mls#HyperParameter"/>
+    <rdfs:label>window length</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b8">
     <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
     <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/blow_molding_data_2023.csv"/>
     <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b5">
+  <rdf:Description rdf:nodeID="b18">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
+    <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/INTEGER"/>
+    <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/SEC"/>
+    <semts:valueString>30</semts:valueString>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b1">
+    <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
+    <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/STRING"/>
+    <semts:valueString>pressure drops confirmed as real process anomalies</semts:valueString>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b6">
     <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ReferencedValue"/>
-    <dcat:distribution rdf:nodeID="b17"/>
+    <dcat:distribution rdf:nodeID="b19"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b17">
+  <rdf:Description rdf:nodeID="b19">
     <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
     <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/models/autoencoder_blowmolding_v1.h5"/>
     <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/application/octet-stream"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b14">
+  <rdf:Description rdf:nodeID="b15">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/BOOLEAN"/>
     <semts:valueString>true</semts:valueString>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b15">
+  <rdf:Description rdf:nodeID="b16">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/FLOAT-DP"/>
     <semts:valueString>0.0342</semts:valueString>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b2">
-    <rdf:type rdf:resource="http://www.w3.org/2006/time#Interval"/>
-    <time:hasBeginning rdf:nodeID="b18"/>
-    <time:hasEnd rdf:nodeID="b19"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="b18">
-    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T08:42:00Z</time:inXSDDateTimeStamp>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="b19">
-    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T08:47:30Z</time:inXSDDateTimeStamp>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="b1">
-    <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-    <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/anomaly_20230115_0842.csv"/>
-    <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="b4">
+  <rdf:Description rdf:nodeID="b3">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Interval"/>
     <time:hasBeginning rdf:nodeID="b20"/>
     <time:hasEnd rdf:nodeID="b21"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="b20">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T14:35:00Z</time:inXSDDateTimeStamp>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="b8">
-    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-01T00:00:00Z</time:inXSDDateTimeStamp>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T08:42:00Z</time:inXSDDateTimeStamp>
   </rdf:Description>
   <rdf:Description rdf:nodeID="b21">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T14:38:45Z</time:inXSDDateTimeStamp>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T08:47:30Z</time:inXSDDateTimeStamp>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b3">
+  <rdf:Description rdf:nodeID="b2">
     <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
-    <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/anomaly_20230115_1435.csv"/>
+    <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/anomaly_20230115_0842.csv"/>
     <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="b9">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
-    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-30T23:59:59Z</time:inXSDDateTimeStamp>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-01T00:00:00Z</time:inXSDDateTimeStamp>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b5">
+    <rdf:type rdf:resource="http://www.w3.org/2006/time#Interval"/>
+    <time:hasBeginning rdf:nodeID="b22"/>
+    <time:hasEnd rdf:nodeID="b23"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b22">
+    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T14:35:00Z</time:inXSDDateTimeStamp>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b23">
+    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T14:38:45Z</time:inXSDDateTimeStamp>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b4">
+    <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+    <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/anomaly_20230115_1435.csv"/>
+    <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
   </rdf:Description>
   <rdf:Description rdf:nodeID="b10">
+    <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+    <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-30T23:59:59Z</time:inXSDDateTimeStamp>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="b11">
     <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
     <dcat:downloadURL rdf:resource="https://data.example.org/blowmolding/blow_molding_data_20230115.csv"/>
     <dcat:mediaType rdf:resource="https://www.iana.org/assignments/media-types/text/csv"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b11">
+  <rdf:Description rdf:nodeID="b12">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
     <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T00:00:00Z</time:inXSDDateTimeStamp>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b12">
+  <rdf:Description rdf:nodeID="b13">
     <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
     <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2023-01-15T23:59:59Z</time:inXSDDateTimeStamp>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b13">
+  <rdf:Description rdf:nodeID="b14">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/FLOAT-DP"/>
     <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/SEC"/>
     <semts:valueString>42</semts:valueString>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b16">
+  <rdf:Description rdf:nodeID="b17">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/FLOAT-DP"/>
     <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/DEG_C"/>
     <semts:valueString>24.7</semts:valueString>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="b6">
+  <rdf:Description rdf:nodeID="b7">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#EmbeddedValue"/>
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/STRING"/>
-    <semts:valueString>autoencoder, window length 30 s</semts:valueString>
+    <semts:valueString>AutoEncoder</semts:valueString>
   </rdf:Description>
 </rdf:RDF>

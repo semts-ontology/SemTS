@@ -2,12 +2,15 @@
 @prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
 @prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/building7/> .
 
-# A clustering is a group of clusters, and each cluster groups its members' knowledge
+# A clustering is a group of clusters, and each cluster groups its members' knowledge.
+# Both are collections: their members are about different segments.
 ex:clustering a semts:KnowledgeGroup ;
     semts:knowledgeConcept semts-dv:Clustering ;
     semts:title "Daily load profiles, k = 2" ;
@@ -29,21 +32,24 @@ ex:clusterB a semts:KnowledgeGroup ;
 # Membership holds per segment
 ex:classD1 a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:InferredClassID ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "A" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "A" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:kmeans .
 ex:classD2 a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:InferredClassID ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "A" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "A" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:kmeans .
 ex:classD3 a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:InferredClassID ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "B" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "B" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:kmeans .
 
-# The medoid only makes sense for the members together
+# The medoid only makes sense for the members together. Its value refers to a segment:
+# an IRI as a string of type xsd:anyURI, which SPARQL turns back into a link with IRI().
 ex:medoidA a semts:SegmentRelation ;
     semts:knowledgeConcept semts-dv:Medoid ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "https://example.org/building7/D1" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ;
+        semts:valueString "https://example.org/building7/D1" ;
+        semts:hasDatatype xsd:anyURI ] ;
     semts:knowledgeGenerationEntity ex:kmeans .
 
 ex:D1 semts:segmentKnowledge ex:classD1 ; semts:multiSegmentKnowledge ex:medoidA .
@@ -70,12 +76,14 @@ ex:D3 a semts:TimeSeriesSegment ;
     semts:segmentDimension ex:activePower ;
     dcat:distribution ex:meter-feb .
 
-ex:activePower a semts:DataDimension ; semts:title "Active power" ; semts:hasUnit unit:KiloW .
+ex:activePower a semts:DataDimension ; semts:title "Active power" ; semts:columnName "p_kw" ; semts:hasUnit unit:KiloW .
 ex:meter-feb a dcat:Distribution ; dcat:downloadURL <https://data.example.org/building7/2026-02.csv> .
 
 #region provenance
 ex:kmeans a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:Clustering ;
+    prov:wasAssociatedWith ex:energyAnalytics ;
+    prov:endedAtTime "2026-02-09T06:00:00+01:00"^^xsd:dateTime ;
     semts:used ex:km-inD1, ex:km-inD2, ex:km-inD3 ;
     semts:generated ex:km-out .
 
@@ -87,4 +95,6 @@ ex:km-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:clustering, ex:clusterA, ex:clusterB,
                           ex:classD1, ex:classD2, ex:classD3, ex:medoidA ;
     semts:wasDerivedFrom ex:km-inD1, ex:km-inD2, ex:km-inD3 .
+
+ex:energyAnalytics a prov:SoftwareAgent ; rdfs:label "building energy analytics 5.1" .
 #endregion

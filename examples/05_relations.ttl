@@ -2,36 +2,43 @@
 @prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
 @prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/line2/> .
 
-# Three knowledge items about segment S2 (from example 1) ...
-ex:S2 semts:segmentKnowledge ex:tempRise, ex:vibAnomaly, ex:stop, ex:shiftChange .
+# Knowledge about S1 and S2 (from example 1): each segment links its own items ...
+ex:S1 semts:segmentKnowledge ex:tempRise .
+ex:S2 semts:segmentKnowledge ex:vibAnomaly, ex:stop, ex:shiftChange .
 
 ex:tempRise a semts:SegmentDataCharacteristic ;
     semts:knowledgeConcept semts-dv:TrendProperty ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:analysis .
 
 ex:vibAnomaly a semts:SegmentPrediction ;
     semts:knowledgeConcept semts-dv:Anomaly ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "anomalous vibration" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "anomalous vibration" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:analysis .
 
 ex:stop a semts:ScenarioKnowledge ;
     semts:knowledgeConcept semts-sv:UnplannedDowntime ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "line stopped for 41 minutes" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "line stopped for 41 minutes" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:shiftLog .
 
 ex:shiftChange a semts:ScenarioKnowledge ;
     semts:knowledgeConcept semts-sv:ShiftChange ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "early to late shift" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "early to late shift" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:shiftLog .
 
-# ... chained by directed relations (source → target) ...
+# ... chained by directed relations (source → target). The first one runs across segments,
+# from the rise in S1 to the anomaly in S2, and carries the lag as its value.
 ex:r1 a semts:DirectedKnowledgeRelation ;
     semts:knowledgeConcept semts-dv:CausalInfluence ;
     semts:knowledgeRelationSource ex:tempRise ;
     semts:knowledgeRelationTarget ex:vibAnomaly ;
+    semts:title "lag" ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "PT30M" ; semts:hasDatatype xsd:duration ] ;
     semts:knowledgeGenerationEntity ex:causalRun .
 
 ex:r2 a semts:DirectedKnowledgeRelation ;
@@ -49,15 +56,20 @@ ex:r3 a semts:UndirectedKnowledgeRelation ;
 #region provenance
 ex:analysis a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:AnomalyDetection ;
-    semts:used ex:analysis-in ;
+    prov:wasAssociatedWith ex:monitoringService ;
+    prov:endedAtTime "2026-03-02T10:10:00Z"^^xsd:dateTime ;
+    semts:used ex:analysis-inS1, ex:analysis-inS2 ;
     semts:generated ex:analysis-out .
-ex:analysis-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S2 .
+ex:analysis-inS1 a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S1 .
+ex:analysis-inS2 a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S2 .
 ex:analysis-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:tempRise, ex:vibAnomaly ;
-    semts:wasDerivedFrom ex:analysis-in .
+    semts:wasDerivedFrom ex:analysis-inS1, ex:analysis-inS2 .
 
 ex:causalRun a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:CausalDiscovery ;
+    prov:wasAssociatedWith ex:causalPipeline ;
+    prov:endedAtTime "2026-03-02T10:30:00Z"^^xsd:dateTime ;
     semts:used ex:causal-in ;
     semts:generated ex:causal-out .
 ex:causal-in a semts:KnowledgeGenerationInput ;
@@ -68,6 +80,8 @@ ex:causal-out a semts:KnowledgeGenerationOutput ;
 
 ex:shiftLog a semts:KnowledgeReasoning ;
     semts:knowledgeGenerationConcept semts-gv:ExpertAnnotation ;
+    prov:wasAssociatedWith ex:shiftSupervisor ;
+    prov:endedAtTime "2026-03-02T14:00:00Z"^^xsd:dateTime ;
     semts:used ex:shiftLog-in ;
     semts:generated ex:shiftLog-out .
 ex:shiftLog-in a semts:KnowledgeGenerationInput ;
@@ -76,4 +90,8 @@ ex:shiftLog-in a semts:KnowledgeGenerationInput ;
 ex:shiftLog-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:stop, ex:shiftChange, ex:r2, ex:r3 ;
     semts:wasDerivedFrom ex:shiftLog-in .
+
+ex:monitoringService a prov:SoftwareAgent ; rdfs:label "condition monitoring service 3.2" .
+ex:causalPipeline a prov:SoftwareAgent ; rdfs:label "causal discovery pipeline 0.9 (PCMCI)" .
+ex:shiftSupervisor a prov:Person ; rdfs:label "shift supervisor, line 2" .
 #endregion

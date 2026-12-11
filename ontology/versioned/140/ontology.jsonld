@@ -1,0 +1,6258 @@
+{
+  "@context": {
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "mls": "http://www.w3.org/ns/mls#",
+    "mlso": "http://w3id.org/mlso/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "semts": "https://w3id.org/semts/ontology#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "time": "http://www.w3.org/2006/time#",
+    "vann": "http://purl.org/vocab/vann/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "dc:contributor",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:abstract",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:bibliographicCitation",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:contributor",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:created",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:creator",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:description",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:license",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:modified",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:publisher",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:references",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:rights",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "dcterms:title",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "vann:example",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "vann:preferredNamespacePrefix",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "vann:preferredNamespaceUri",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "qudt:Datatype",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A datatype in QUDT used to specify the data type of values (e.g., quantity values). Instances are defined in the QUDT datatype vocabulary, http://qudt.org/vocab/datatype/.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://qudt.org/schema/qudt"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "QUDT Datatype",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "http://qudt.org/doc/DOC_SCHEMA-QUDT.html#Classes"
+        }
+      ]
+    },
+    {
+      "@id": "qudt:Unit",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A unit of measure (e.g., meter, second). Instances are defined in the QUDT unit vocabulary, http://qudt.org/vocab/unit/.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://qudt.org/schema/qudt"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "QUDT Unit",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "http://qudt.org/doc/DOC_SCHEMA-QUDT.html#Classes"
+        }
+      ]
+    },
+    {
+      "@id": "mlso:hasAlgorithmType",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an algorithm to the category of algorithms it belongs to, a concept of the MLSO algorithm taxonomy such as http://w3id.org/mlso/vocab/ml_algorithm/XGBoost. Every semts:Algorithm suggestion names its algorithm with this property.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://w3id.org/mlso"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLSO has algorithm type",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://github.com/dtai-kg/MLSO"
+        }
+      ]
+    },
+    {
+      "@id": "skos:Collection",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A meaningful collection of concepts in SKOS.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2004/02/skos/core"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "SKOS Collection",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/skos-reference/#collections"
+        }
+      ]
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An idea or notion used to support knowledge organization, the fundamental unit of SKOS.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2004/02/skos/core"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "SKOS Concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/skos-reference/#concepts"
+        }
+      ]
+    },
+    {
+      "@id": "time:Interval",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time Interval",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:TemporalEntity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time Temporal Entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:after",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time after",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:before",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time before",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:inside",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time inside",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalContains",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval contains",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalDuring",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval during",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalEquals",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both have the same beginning and the same end.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval equals",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalFinishedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both end together, and the second begins after the first.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval finished by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalFinishes",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both end together, and the first begins after the second.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval finishes",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalMeets",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first ends exactly where the second begins.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval meets",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalMetBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins exactly where the second ends.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval met by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalOverlappedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval overlapped by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalOverlaps",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval overlaps",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalStartedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both begin together, and the second ends before the first.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval started by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "time:intervalStarts",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "OWL-Time relation between proper intervals: both begin together, and the first ends before the second.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "OWL-Time interval starts",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:Dataset",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT Dataset",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:Resource",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT Resource",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
+      "@id": "dcat:distribution",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "DCAT distribution",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:Algorithm",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Algorithm",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:HyperParameter",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A prior parameter of an implementation, set before its execution, for example the maximum tree depth of a gradient boosting implementation.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Hyper Parameter",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:HyperParameterSetting",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Hyper Parameter Setting",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:Implementation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An executable implementation of an algorithm, a script or a workflow, with a version, described in the Machine Learning Schema.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Implementation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:Model",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A learned or specified model representing the result of training or configuration.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Model",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:ModelEvaluation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Model Evaluation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:Run",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS Run",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:executes",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a run to the implementation executed in it.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS executes",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:hasHyperParameter",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an implementation to one of its hyperparameters.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS has hyper parameter",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:implements",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS implements",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:realizes",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a run to the algorithm whose specification it realizes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS realizes",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "mls:specifiedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/mls"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "MLS specified by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:Activity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV Activity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:Entity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV Entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:generated",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV generated",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:used",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an activity to an entity that it made use of (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV used",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:wasDerivedFrom",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV was derived from",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "prov:wasGeneratedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an entity to the activity that produced it (PROV-O).",
+          "@language": "en"
+        }
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "PROV was generated by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        }
+      ]
+    },
+    {
+      "@id": "foaf:Person",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:isDefinedBy": [
+        {
+          "@id": "http://xmlns.com/foaf/0.1/"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Person",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "foaf:depiction",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "foaf:image",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "foaf:logo",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "foaf:maker",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "foaf:mbox",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "foaf:name",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "schema:citation",
+      "@type": [
+        "owl:AnnotationProperty"
+      ]
+    },
+    {
+      "@id": "https://w3id.org/semts/agent/alexander-grass",
+      "@type": [
+        "owl:NamedIndividual",
+        "foaf:Person"
+      ],
+      "foaf:mbox": [
+        {
+          "@id": "mailto:grass.alexan@gmail.com"
+        }
+      ],
+      "foaf:name": [
+        {
+          "@value": "Alexander Graß"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/semts/ontology#",
+      "dc:contributor": [
+        {
+          "@value": "Christian Beecks",
+          "@language": "en"
+        },
+        {
+          "@value": "Christoph Lange-Bever",
+          "@language": "en"
+        },
+        {
+          "@value": "Diego Collarana",
+          "@language": "en"
+        },
+        {
+          "@value": "Rohit A. Deshmukh",
+          "@language": "en"
+        },
+        {
+          "@value": "Stefan Decker",
+          "@language": "en"
+        }
+      ],
+      "dcterms:abstract": [
+        {
+          "@value": "SemTS is an ontology to semantically structure insights gained from multivariate time series analyses combined with domain-specific information. The concept of SemTS constitutes a specification of informative data points or intervals within time series data, further referred to as segments. Any segment comprises characteristic knowledge associated with the covered time interval. Examples of such knowledge range from common time series features and structural particularities, such as anomalies or motifs, to a priori information provided by domain experts. A classification and semantic representation of this knowledge enables organized reusability and effective propagation.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:bibliographicCitation": [
+        {
+          "@value": "Graß, A., Deshmukh, R. A., Lange, C., Collarana, D., Beecks, C., Decker, S. (2026). SemTS: Ontology and Vocabularies for the Semantic Categorization of Time Series Knowledge. In: The Semantic Web. 23rd European Semantic Web Conference, ESWC 2026, Proceedings, Part II. Lecture Notes in Computer Science, vol. 16550, pp. 172-190. Springer, Cham. https://doi.org/10.1007/978-3-032-25159-6_10",
+          "@language": "en"
+        }
+      ],
+      "dcterms:created": [
+        {
+          "@value": "2024-12-13",
+          "@type": "xsd:date"
+        }
+      ],
+      "dcterms:creator": [
+        {
+          "@id": "https://w3id.org/semts/agent/alexander-grass"
+        }
+      ],
+      "dcterms:description": [
+        {
+          "@value": "SemTS is an ontology designed to identify and describe segments within time series data, which are specific data points or intervals that can overlap. These segments encompass characteristic knowledge about the time interval they cover, including common time series features, structural anomalies, motifs, or information provided by domain experts. By classifying and semantically representing this knowledge, SemTS promotes organized reusability and efficient propagation, potentially reducing resource expenditure while enhancing future analyses. It employs established semantic approaches. Examples are DCAT to reference associated time series data, OWL-Time to define the index structure of time series data and segments or ML-Schema to expand the expressiveness regarding data analysis task information. SemTS's design involves categorizing time series knowledge and mapping it to specific intervals and dimensions of time series data. It introduces a class called TimeSeriesSegment to model these segments, extending the DCAT Dataset class to enable segments to be part of other segments. This structure allows for the association of knowledge, such as anomalies, with particular intervals or data points. Temporal indexes reuse OWL-Time temporal entities, while dimensional details are represented by DataDimension. Concepts for knowledge, generation and quality are provided by modular SKOS vocabularies: a stable core per knowledge area plus extension modules. The segment-wise consideration of knowledge indirectly serves as an index structure, linking meaningful time series data with categorized knowledge. At the highest level of abstraction, time series knowledge is divided into three categories: DataKnowledge, ScenarioKnowledge, and MethodKnowledge. DataKnowledge refers to insights extracted directly from the data or through analytical methods, such as class membership from time series clustering. ScenarioKnowledge describes verified contexts, including data annotations or domain-specific process knowledge, often equating to expert-provided a priori information and can also define facts derived from inferred knowledge. MethodKnowledge encompasses effective analytical method presets or mathematical/logical equivalents of established process information. Knowledge groups and knowledge relations organise and connect knowledge items of all three categories, and common context knowledge holds for a machine, a process or a site rather than for a stretch of data.",
+          "@language": "en"
+        }
+      ],
+      "dcterms:license": [
+        {
+          "@id": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "dcterms:modified": [
+        {
+          "@value": "2026-12-11",
+          "@type": "xsd:date"
+        }
+      ],
+      "dcterms:publisher": [
+        {
+          "@id": "https://w3id.org/semts/agent/alexander-grass"
+        }
+      ],
+      "dcterms:references": [
+        {
+          "@id": "https://github.com/dtai-kg/MLSO"
+        },
+        {
+          "@id": "https://ml-schema.github.io/documentation/"
+        },
+        {
+          "@id": "https://www.qudt.org/doc/DOC_SCHEMA-QUDT.html"
+        },
+        {
+          "@id": "https://www.w3.org/TR/owl-time/"
+        },
+        {
+          "@id": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "@id": "https://www.w3.org/TR/skos-reference/"
+        },
+        {
+          "@id": "https://www.w3.org/TR/vocab-dcat-3/"
+        }
+      ],
+      "dcterms:rights": [
+        {
+          "@value": "CC BY 4.0",
+          "@language": "en"
+        }
+      ],
+      "dcterms:title": [
+        {
+          "@value": "The Semantic Time Series Ontology"
+        }
+      ],
+      "vann:preferredNamespacePrefix": [
+        {
+          "@value": "semts"
+        }
+      ],
+      "vann:preferredNamespaceUri": [
+        {
+          "@value": "https://w3id.org/semts/ontology#"
+        }
+      ],
+      "@type": [
+        "owl:Ontology"
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Semantic Time Series",
+          "@language": "en"
+        }
+      ],
+      "owl:imports": [
+        {
+          "@id": "http://www.w3.org/2006/time"
+        },
+        {
+          "@id": "http://www.w3.org/ns/dcat"
+        },
+        {
+          "@id": "http://www.w3.org/ns/prov-o#"
+        }
+      ],
+      "owl:priorVersion": [
+        {
+          "@id": "https://w3id.org/semts/ontology/130#"
+        }
+      ],
+      "owl:versionIRI": [
+        {
+          "@id": "https://w3id.org/semts/ontology/140#"
+        }
+      ],
+      "owl:versionInfo": [
+        {
+          "@value": "1.4.0"
+        }
+      ],
+      "foaf:depiction": [
+        {
+          "@id": "https://raw.githubusercontent.com/semts-ontology/SemTS/refs/heads/main/assets/images/semts_architecture_1.4.0.svg"
+        }
+      ],
+      "foaf:logo": [
+        {
+          "@id": "https://raw.githubusercontent.com/semts-ontology/SemTS/78047e27e691f5ac7878d93bec2f25ab514bd06d/assets/images/logo.png"
+        }
+      ],
+      "foaf:maker": [
+        {
+          "@id": "https://w3id.org/semts/agent/alexander-grass"
+        }
+      ],
+      "schema:citation": [
+        {
+          "@id": "https://doi.org/10.1007/978-3-032-25159-6_10"
+        }
+      ]
+    },
+    {
+      "@id": "semts:Algorithm",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An algorithm suggested for the linked segments. Each suggestion is its own individual; mlso:hasAlgorithmType names the algorithm. The value holds only an identifier of the algorithm. Suggested parameter values are separate semts:Hyperparameter items, grouped with the algorithm in a semts:KnowledgeGroup whose concept is a method configuration. As an mls:Algorithm, a suggestion can optionally be described further with ML-Schema, for example by an mls:Implementation that implements it.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Algorithm",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "mls:Algorithm"
+        },
+        {
+          "@id": "semts:MethodKnowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:Hyperparameter"
+        }
+      ]
+    },
+    {
+      "@id": "semts:ArtificialTimeSeriesSegment",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A time series segment that does not, or only partially refer to concrete time series data. It represents an artificially generated time series segment that might for instance describe the result of a forecast with a time index not being in the range of the original time series data. An artificial segment needs no distribution; it names the activity that produced it with prov:wasGeneratedBy.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Artificial Time Series Segment",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b1"
+        },
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ]
+    },
+    {
+      "@id": "semts:CommonContextKnowledge",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Knowledge that represents contextual information whose proposition is not intrinsically scoped to a particular TimeSeriesSegment or a particular set of segments. It may nevertheless be associated with selected segments through commonContextKnowledge. The class is not disjoint with DataKnowledge, ScenarioKnowledge, or MethodKnowledge. Whenever this type is present, segment association must still use commonContextKnowledge rather than segmentKnowledge or multiSegmentKnowledge.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Common Context Knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b2"
+        },
+        {
+          "@id": "_:b3"
+        },
+        {
+          "@id": "_:b4"
+        },
+        {
+          "@id": "semts:Knowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:DataDimension",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines a data dimension (or also referred to as feature or attribute) in a time series segment.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Data Dimension",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "semts:DataKnowledge",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines knowledge derived from data. This includes statistics, signal characteristics, and knowledge generated through data-analysis methods, such as predictions, anomalies, or cluster memberships.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Data Knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b5"
+        },
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:KnowledgeGroup"
+        },
+        {
+          "@id": "semts:MethodKnowledge"
+        },
+        {
+          "@id": "semts:ScenarioKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:DirectedKnowledgeRelation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A KnowledgeRelation with one or more source Knowledge instances and one or more target Knowledge instances. Its semantic meaning is supplied through knowledgeConcept.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Directed Knowledge Relation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b6"
+        },
+        {
+          "@id": "_:b7"
+        },
+        {
+          "@id": "semts:KnowledgeRelation"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:UndirectedKnowledgeRelation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:EmbeddedValue",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Refers to a value that is directly stored in the knowledge graph. Compared to referenced values, these values are rather single, non-complex values having a primitive type.\nOne example could be the mean value of a univariate time series. The value is stored as a string, and its exactly one datatype (hasDatatype) says how to read it.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Embedded Value",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b8"
+        },
+        {
+          "@id": "_:b9"
+        },
+        {
+          "@id": "semts:Value"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:ReferencedValue"
+        }
+      ]
+    },
+    {
+      "@id": "semts:Hyperparameter",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A suggested value for one hyperparameter, for the linked segments. mls:specifiedBy names the hyperparameter (an mls:HyperParameter) and semts:hasValue gives the value. Settings of one configuration are grouped with their algorithm suggestion in a semts:KnowledgeGroup whose concept is a method configuration.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Hyperparameter",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "mls:HyperParameterSetting"
+        },
+        {
+          "@id": "semts:MethodKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:Knowledge",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Represents the highest level of any knowledge associated with time series data. Knowledge can be made more specific via subclasses or associated concepts. Knowledge is a prov:Entity generated by its knowledge generation entity, so PROV tools can follow how it was produced. Knowledge is never changed or deleted: later activities add assessments, such as directed relations that validate, reject or supersede it.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b10"
+        },
+        {
+          "@id": "_:b11"
+        },
+        {
+          "@id": "_:b12"
+        },
+        {
+          "@id": "prov:Entity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeComparisonMeasure",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Any knowledge that is generated by a comparison of compatible inputs. This might either be raw data or already defined knowledge. A simple example might be the result of a Euclidean distance.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Comparison Measure",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b13"
+        },
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeConcept",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An SKOS concept associated with the knowledge class or any corresponding subclass",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b14"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationConcept",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An SKOS concept associated with the knowledge generation entity class or any corresponding subclass",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation Concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationEntity",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Represents the highest entity to define the process of knowledge generation. A more specific description can be provided by subclasses or assigned concepts. This class inherits from prov:Activity and thus allows for provenance during knowledge propagation. Each entity is one concrete activity: it names the agent responsible for it with prov:wasAssociatedWith and, ideally, when it ended with prov:endedAtTime.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation Entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b15"
+        },
+        {
+          "@id": "_:b16"
+        },
+        {
+          "@id": "prov:Activity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationIO",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines any input and output of a knowledge generation entity. It inherits from prov:Entity to define instances that are used by or generated by a prov:Activity, which in turn is the parental class of a knowledge generation entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation IO",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationInput",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the input of a knowledge generation entity. While outputs can only contain produced knowledge, inputs might either reference knowledge or raw data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation Input",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b17"
+        },
+        {
+          "@id": "semts:KnowledgeGenerationIO"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:KnowledgeGenerationOutput"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationMethod",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "One execution of an analytical method. Its knowledgeGenerationConcept gives the kind of method. Optionally, mls:executes names the software (an mls:Implementation, with version) and mls:realizes the algorithm. As an mls:Run, it is one concrete execution whose inputs and outputs are recorded for provenance.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation Method",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b18"
+        },
+        {
+          "@id": "mls:Run"
+        },
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGenerationOutput",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the output of a knowledge generation entity. Compared to inputs, outputs only allow for a reference to generated knowledge and not to raw data. This, on purpose, excludes data transformations from the overall ontology concept by only focusing on a propagation of knowledge. An output names the inputs it was derived from whenever its activity has inputs.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Generation Output",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b19"
+        },
+        {
+          "@id": "_:b20"
+        },
+        {
+          "@id": "semts:KnowledgeGenerationIO"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeGroup",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Knowledge made of other knowledge items. It is either a collection of items that share something, such as a cluster, or a whole made of parts, such as a linear trend made of slope and intercept. The group's knowledgeConcept says which. Groups can be nested to create hierarchies. An assessment of a group does not extend to its members, and each member keeps its own segment links, generation entity and status.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Group",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b21"
+        },
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:MethodKnowledge"
+        },
+        {
+          "@id": "semts:ScenarioKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeQualityMeasure",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the goodness or confidence of time series knowledge associated with one or multiple segments. A quality measure is a result that carries a value, which is why this class inherits from mls:ModelEvaluation. The kind of measure, which ML-Schema calls the evaluation measure (for example F1 or accuracy), is given by qualityMeasureConcept. A quality measure is attached by the activity that generated the knowledge; a later rating is new knowledge in its own right.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Quality Measure",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b22"
+        },
+        {
+          "@id": "_:b23"
+        },
+        {
+          "@id": "mls:ModelEvaluation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeReasoning",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "To complement any knowledge that is generated via analytical methods, this class represents knowledge generated from reasoning processes. This also includes validation processes from human experts or results from reasoning tools.\nWhile many analysis results can be regarded unvalidated predictions, this class defines subsequent evaluations to further derive concrete facts or confirmations.\nA reasoning activity may have no inputs, which covers knowledge known beforehand. Knowledge taken from a document, such as a handbook, a standard or a log, then names the document as its source with prov:wasDerivedFrom.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Reasoning",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ]
+    },
+    {
+      "@id": "semts:KnowledgeRelation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Abstract Knowledge superclass for a semantic relationship among Knowledge instances. It is not intended for direct instantiation: every relation individual is directed or undirected. Relation meanings are expressed by a KnowledgeConcept from any suitable vocabulary. The core ontology imposes no fixed relation concept scheme.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Knowledge Relation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:equivalentClass": [
+        {
+          "@id": "_:b24"
+        }
+      ]
+    },
+    {
+      "@id": "semts:MethodKnowledge",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Any knowledge that defines an appropriate setting, regarding a particular method that is beneficial or even optimal when analyzing a segment given a particular task.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Method Knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b25"
+        },
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:ScenarioKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:ModelInstance",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "This class describes a trained model in the traditional machine learning sense. It inherits from mls:Model and serves as a knowledge entity for subsequent predictions.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Model Instance",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b26"
+        },
+        {
+          "@id": "mls:Model"
+        },
+        {
+          "@id": "semts:DataKnowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:SegmentDataCharacteristic"
+        },
+        {
+          "@id": "semts:SegmentPrediction"
+        },
+        {
+          "@id": "semts:SegmentRelation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:QualityMeasureConcept",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "An SKOS concept associated with the quality measure class",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Quality Measure Concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        }
+      ]
+    },
+    {
+      "@id": "semts:ReferencedValue",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Refers to a value that is of arbitrary complexity and not directly stored in the knowledge graph. This class inherits from dcat:Resource and can be retrieved by the associated metadata. Dataset-valued resources may additionally be typed as dcat:Dataset. Examples include documents, models, images, fragments, or generated shapelet collections.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Referenced Value",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "dcat:Resource"
+        },
+        {
+          "@id": "semts:Value"
+        }
+      ]
+    },
+    {
+      "@id": "semts:ScenarioKnowledge",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines any knowledge that is associated with a particular scenario or domain. Scenario knowledge corresponds to validated expert knowledge or scenario-specific facts. It includes simple notes, predefined labels or mathematical expressions describing the underlying time series data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Scenario Knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b27"
+        },
+        {
+          "@id": "semts:Knowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:SegmentDataCharacteristic",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines analytical, data-specific insights including derived statistics or other structural characteristics such as representative kernel expressions. Knowledge of this class mostly equals extracted data features.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Segment Data Characteristic",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "semts:DataKnowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:SegmentPrediction"
+        },
+        {
+          "@id": "semts:SegmentRelation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:SegmentPrediction",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines knowledge derived from data-driven analyses. This for instance includes anomalies and predictions.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Segment Prediction",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "semts:DataKnowledge"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "semts:SegmentRelation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:SegmentRelation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines knowledge that relates multiple segments, for example through cross-correlation or a distance measure.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Segment Relation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b28"
+        },
+        {
+          "@id": "semts:DataKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:TimeSeriesSegment",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Represents a segment, also referred to as a slice, of a univariate or multivariate time series. A segment may cover the complete time series, a subinterval restricted to selected dimensions, or a single data point. The class inherits from dcat:Dataset and identifies its temporal index, represented data dimensions, distributions, and associated knowledge. Every segment except an artificial one has at least one distribution that points to the data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Time Series Segment",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b29"
+        },
+        {
+          "@id": "_:b30"
+        },
+        {
+          "@id": "dcat:Dataset"
+        }
+      ]
+    },
+    {
+      "@id": "semts:UndirectedKnowledgeRelation",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "A KnowledgeRelation with at least two unordered Knowledge participants. It does not use the directed source or target roles. Its semantic meaning is supplied through knowledgeConcept.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Undirected Knowledge Relation",
+          "@language": "en"
+        }
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:b31"
+        },
+        {
+          "@id": "_:b32"
+        },
+        {
+          "@id": "_:b33"
+        },
+        {
+          "@id": "semts:KnowledgeRelation"
+        }
+      ]
+    },
+    {
+      "@id": "semts:Value",
+      "@type": [
+        "owl:Class"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "This abstract class serves as parental class of EmbeddedValue and ReferencedValue.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "Value",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "semts:after",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'after' between two segments A and B: A starts after B ends. Inverse of before. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:after, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "after",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:before"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b34"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:after"
+        }
+      ]
+    },
+    {
+      "@id": "semts:before",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'before' between two segments A and B: A ends before B starts. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:before, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "before",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b35"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:before"
+        }
+      ]
+    },
+    {
+      "@id": "semts:columnName",
+      "@type": [
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "The column header of the dimension in a file, or the name of its field in a database or time series database. When both a column name and a dimension position are given, the name takes precedence.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "column name",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "xsd:string"
+        }
+      ]
+    },
+    {
+      "@id": "semts:commonContextKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Links a segment, or another entity that segments describe, to context knowledge that is relevant under its conditions without being a statement about it. The property has no domain so that application profiles can attach context knowledge to such entities; in the core it is used on segments.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "common context knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:CommonContextKnowledge"
+        }
+      ],
+      "owl:propertyDisjointWith": [
+        {
+          "@id": "semts:multiSegmentKnowledge"
+        },
+        {
+          "@id": "semts:segmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:contains",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'contains' between two segments A and B: B lies strictly within A. Inverse of during. A reasoner infers it when the matching OWL-Time relation, time:intervalContains, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "contains",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:during"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b36"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalContains"
+        }
+      ]
+    },
+    {
+      "@id": "semts:correspondingOwlTimeRelation",
+      "@type": [
+        "owl:AnnotationProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Links a SemTS Allen relation to the OWL-Time relation between segment indexes from which it follows through its property chain. The SemTS relations are deliberately not sub-properties of the OWL-Time relations: segments are datasets, not temporal entities. Most relations correspond to an OWL-Time interval relation and therefore relate segments whose index is a bounded time:Interval. before and after correspond to time:before and time:after, which also relate instants, and inside corresponds to time:inside, from an interval to an instant, so these three also relate point segments.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "corresponding OWL-Time relation",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "semts:datasetColumnIndex",
+      "@type": [
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Specifies the column index of a time series segment within a data file or database, in case a source contains multiple time series (e.g. nested dataframes). Counted from 0.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "dataset column index",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "xsd:nonNegativeInteger"
+        }
+      ]
+    },
+    {
+      "@id": "semts:datasetRowIndex",
+      "@type": [
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Specifies the row index of a time series segment within a data file or database, in case a source contains multiple time series (e.g. nested dataframes). Counted from 0.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "dataset row index",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "xsd:nonNegativeInteger"
+        }
+      ]
+    },
+    {
+      "@id": "semts:derivedFromInput",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates knowledge directly to the knowledge or segment it was derived from: an input that the output listing the knowledge was derived from. A reasoner infers it from the input and output nodes through the property chains. Specialisation of prov:wasDerivedFrom, so PROV-only queries reach the same lineage.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "derived from input",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "_:b37"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:wasDerivedFrom"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b38"
+        },
+        {
+          "@id": "_:b39"
+        }
+      ]
+    },
+    {
+      "@id": "semts:description",
+      "@type": [
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Can be used to optionally add a description to an entity of the domain. Descriptions may carry a language tag; the shapes allow at most one description per language and at most one without a tag.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "_:b40"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "description",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "rdfs:Literal"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "dcterms:description"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topDataProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:dimensionPosition",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Position of the dimension among the data columns, counted from 0, without the time column or index.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "dimension position",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "xsd:nonNegativeInteger"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topDataProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:during",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'during' between two segments A and B: A lies strictly within B. A reasoner infers it when the matching OWL-Time relation, time:intervalDuring, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "during",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b41"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalDuring"
+        }
+      ]
+    },
+    {
+      "@id": "semts:equals",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'equals' between two segments A and B: A and B have the same beginning and the same end. Symmetric. A reasoner infers it when the matching OWL-Time relation, time:intervalEquals, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "equals",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b42"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalEquals"
+        }
+      ]
+    },
+    {
+      "@id": "semts:finishedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'finished by' between two segments A and B: A and B end together, and B starts after A. Inverse of finishes. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "finished by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:finishes"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b43"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalFinishedBy"
+        }
+      ]
+    },
+    {
+      "@id": "semts:finishes",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'finishes' between two segments A and B: A and B end together, and A starts after B. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishes, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "finishes",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b44"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalFinishes"
+        }
+      ]
+    },
+    {
+      "@id": "semts:generated",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a KnowledgeGenerationEntity to an output it generated. Specialisation of prov:generated.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "generated",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeGenerationOutput"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:generated"
+        }
+      ]
+    },
+    {
+      "@id": "semts:groupKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "References any knowledge within a particular knowledge group.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGroup"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "group knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:hasDatatype",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "The datatype of a value or data dimension: a QUDT datatype or an XML Schema datatype. An embedded value has exactly one, and its value string must fit it. XML Schema datatype IRIs such as xsd:double used as objects are fine for RDF, SPARQL and SHACL but are outside OWL 2 DL, which does not allow them as individuals; the SHACL shapes check the allowed values instead of a range.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "_:b45"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "has datatype",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "semts:hasUnit",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Assigns a qudt:Unit instance (for example from http://qudt.org/vocab/unit/) to a DataDimension or to an instance of a Value subclass.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "_:b46"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "has unit",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "qudt:Unit"
+        }
+      ]
+    },
+    {
+      "@id": "semts:hasValue",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relationship to the Value class and thus to allow for a reference to stored data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "_:b47"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "has value",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Value"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:inputDataReference",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the relation from a Knowledge Generation Input to a Time Series Segment and thus to metadata which specifies the underlying data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationInput"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "input data reference",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:inputKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Similar to the Input Data Reference, this relation defines all the knowledge associated with the input of a Knowledge Generation Entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationInput"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "input knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:inputRole",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "The role an input plays in its activity, a concept such as training data, test data or reference data from the knowledge generation vocabulary. Evaluation data is an input with the role test data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationInput"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "input role",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "skos:Concept"
+        }
+      ]
+    },
+    {
+      "@id": "semts:inside",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates an interval segment A to a point segment B that lies strictly within A, not at its beginning or end. A reasoner infers it when time:inside holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "inside",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b48"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:inside"
+        }
+      ]
+    },
+    {
+      "@id": "semts:isPartOf",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:TransitiveProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines a hierarchic relationship between time series segments. The intuition of this property is to differentiate between complete time series, in a sense that it includes the data from start to end and subsegments which are reduced in time or dimensionality and thus can be considered a slice of this original data.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "is part of",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeConcept",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a concept for a Knowledge instance. Can be used to assign concrete instances from the SemTS taxonomy.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeConcept"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeGenerationConcept",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a concept for a Knowledge Generation instance.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge generation concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeGenerationConcept"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeGenerationEntity",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates the Knowledge Generation Entity, which produced this Knowledge instance. Specialisation of prov:wasGeneratedBy.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge generation entity",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:wasGeneratedBy"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeQualityMeasure",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allows to assign a quality measure to instantiated knowledge.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge quality measure",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeQualityMeasure"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeRelationParticipant",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a KnowledgeRelation to a participating Knowledge instance. It is used directly for undirected relations and is the superproperty of the directed source and target roles.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeRelation"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge relation participant",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeRelationSource",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a DirectedKnowledgeRelation to a Knowledge instance in the source-side role defined by the relation concept.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:DirectedKnowledgeRelation"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge relation source",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "semts:knowledgeRelationParticipant"
+        }
+      ]
+    },
+    {
+      "@id": "semts:knowledgeRelationTarget",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a DirectedKnowledgeRelation to a Knowledge instance in the target-side role defined by the relation concept.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:DirectedKnowledgeRelation"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "knowledge relation target",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "semts:knowledgeRelationParticipant"
+        }
+      ]
+    },
+    {
+      "@id": "semts:meets",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'meets' between two segments A and B: A ends exactly when B starts. Inverse of metBy. A reasoner infers it when the matching OWL-Time relation, time:intervalMeets, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "meets",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:metBy"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b49"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalMeets"
+        }
+      ]
+    },
+    {
+      "@id": "semts:metBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'met by' between two segments A and B: A starts exactly when B ends. A reasoner infers it when the matching OWL-Time relation, time:intervalMetBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "met by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b50"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalMetBy"
+        }
+      ]
+    },
+    {
+      "@id": "semts:multiSegmentKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates each member of a jointly considered set of at least two time-series segments to the same Knowledge individual, where the proposition is meaningful or valid only with respect to that segment set collectively and cannot be represented as independent knowledge assertions for its individual members. Generation inputs are provenance and do not by themselves determine this collective scope.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "multi segment knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:outputKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Opposed to Input Knowledge, this property defines the knowledge included in the output of a Knowledge generation Entity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationOutput"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "output knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:overlappedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'overlapped by' between two segments A and B: B starts before A and ends while A is going on. Inverse of overlaps. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlappedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "overlapped by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:overlaps"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b51"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalOverlappedBy"
+        }
+      ]
+    },
+    {
+      "@id": "semts:overlaps",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'overlaps' between two segments A and B: A starts before B and ends while B is going on. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlaps, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "overlaps",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b52"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalOverlaps"
+        }
+      ]
+    },
+    {
+      "@id": "semts:qualityMeasureConcept",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the concept of a particular Knowledge Quality Measure.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeQualityMeasure"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "quality measure concept",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:QualityMeasureConcept"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:segmentDimension",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the dimensions associated with a Time Series Segment. Multiple dimensions indicate that the segment corresponds to a multivariate time series.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "segment dimension",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:segmentIndex",
+      "@type": [
+        "owl:FunctionalProperty",
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Defines the index associated with a Time Series Segment. Inherits from the time:TemporalEntity.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "segment index",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "time:TemporalEntity"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:segmentKnowledge",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates any Knowledge available for a particular Time Series Segment.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "segment knowledge",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topObjectProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:startedBy",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'started by' between two segments A and B: A and B start together, and B ends before A. Inverse of starts. A reasoner infers it when the matching OWL-Time relation, time:intervalStartedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "started by",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:inverseOf": [
+        {
+          "@id": "semts:starts"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b53"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalStartedBy"
+        }
+      ]
+    },
+    {
+      "@id": "semts:starts",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Allen relation 'starts' between two segments A and B: A and B start together, and A ends before B. A reasoner infers it when the matching OWL-Time relation, time:intervalStarts, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "starts",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b54"
+        }
+      ],
+      "semts:correspondingOwlTimeRelation": [
+        {
+          "@id": "time:intervalStarts"
+        }
+      ]
+    },
+    {
+      "@id": "semts:title",
+      "@type": [
+        "owl:DatatypeProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Can be used to optionally add a title to an entity of the domain. Titles may carry a language tag; the shapes allow at most one title per language and at most one without a tag.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "_:b55"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "title",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "rdfs:Literal"
+        }
+      ],
+      "rdfs:seeAlso": [
+        {
+          "@id": "dcterms:title"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topDataProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:used",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a KnowledgeGenerationEntity to an input it used. Specialisation of prov:used.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "used",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeGenerationInput"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:used"
+        }
+      ]
+    },
+    {
+      "@id": "semts:usedInput",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a knowledge generation entity directly to the knowledge or segment it used as input. A reasoner infers it from the input nodes through the property chains. Specialisation of prov:used, so PROV-only queries reach the same inputs.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "used input",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "_:b56"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:used"
+        }
+      ],
+      "owl:propertyChainAxiom": [
+        {
+          "@id": "_:b57"
+        },
+        {
+          "@id": "_:b58"
+        }
+      ]
+    },
+    {
+      "@id": "semts:validDuring",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "The period in which the knowledge holds, independent of the segments it is linked to. An interval without an end holds from its beginning onwards.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "valid during",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "time:Interval"
+        }
+      ]
+    },
+    {
+      "@id": "semts:valueString",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "The string representation of a concrete EmbeddedValue. Its datatype is specified through hasDatatype.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:EmbeddedValue"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "value string",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "xsd:string"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "owl:topDataProperty"
+        }
+      ]
+    },
+    {
+      "@id": "semts:wasDerivedFrom",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:comment": [
+        {
+          "@value": "Relates a KnowledgeGenerationOutput to the input it was derived from. Specialisation of prov:wasDerivedFrom.",
+          "@language": "en"
+        }
+      ],
+      "rdfs:domain": [
+        {
+          "@id": "semts:KnowledgeGenerationOutput"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@value": "was derived from",
+          "@language": "en"
+        }
+      ],
+      "rdfs:range": [
+        {
+          "@id": "semts:KnowledgeGenerationInput"
+        }
+      ],
+      "rdfs:subPropertyOf": [
+        {
+          "@id": "prov:wasDerivedFrom"
+        }
+      ]
+    },
+    {
+      "@id": "_:b26",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:allValuesFrom": [
+        {
+          "@id": "semts:KnowledgeGenerationMethod"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeGenerationEntity"
+        }
+      ]
+    },
+    {
+      "@id": "_:b40",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b59"
+        }
+      ]
+    },
+    {
+      "@id": "_:b60",
+      "rdf:first": [
+        {
+          "@id": "time:intervalMetBy"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b61"
+        }
+      ]
+    },
+    {
+      "@id": "_:b61",
+      "rdf:first": [
+        {
+          "@id": "_:b62"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b63",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b52",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b64"
+        }
+      ]
+    },
+    {
+      "@id": "_:b64",
+      "rdf:first": [
+        {
+          "@id": "time:intervalOverlaps"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b65"
+        }
+      ]
+    },
+    {
+      "@id": "_:b65",
+      "rdf:first": [
+        {
+          "@id": "_:b63"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b66",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b54",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b67"
+        }
+      ]
+    },
+    {
+      "@id": "_:b67",
+      "rdf:first": [
+        {
+          "@id": "time:intervalStarts"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b68"
+        }
+      ]
+    },
+    {
+      "@id": "_:b68",
+      "rdf:first": [
+        {
+          "@id": "_:b66"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b59",
+      "rdf:first": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b69"
+        }
+      ]
+    },
+    {
+      "@id": "_:b18",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:used"
+        }
+      ]
+    },
+    {
+      "@id": "_:b21",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:groupKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b31",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:maxCardinality": [
+        {
+          "@value": "0",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeRelationTarget"
+        }
+      ]
+    },
+    {
+      "@id": "_:b32",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:maxCardinality": [
+        {
+          "@value": "0",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeRelationSource"
+        }
+      ]
+    },
+    {
+      "@id": "_:b33",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minQualifiedCardinality": [
+        {
+          "@value": "2",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeRelationParticipant"
+        }
+      ]
+    },
+    {
+      "@id": "_:b6",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minQualifiedCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeRelationSource"
+        }
+      ]
+    },
+    {
+      "@id": "_:b7",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minQualifiedCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeRelationTarget"
+        }
+      ]
+    },
+    {
+      "@id": "_:b8",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasDatatype"
+        }
+      ]
+    },
+    {
+      "@id": "_:b9",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:valueString"
+        }
+      ]
+    },
+    {
+      "@id": "_:b24",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b70"
+        }
+      ]
+    },
+    {
+      "@id": "_:b69",
+      "rdf:first": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b71"
+        }
+      ]
+    },
+    {
+      "@id": "_:b70",
+      "rdf:first": [
+        {
+          "@id": "semts:DirectedKnowledgeRelation"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b72"
+        }
+      ]
+    },
+    {
+      "@id": "_:b72",
+      "rdf:first": [
+        {
+          "@id": "semts:UndirectedKnowledgeRelation"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b27",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasValue"
+        }
+      ]
+    },
+    {
+      "@id": "_:b28",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "2",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b73"
+        }
+      ]
+    },
+    {
+      "@id": "_:b73",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:multiSegmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b5",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasValue"
+        }
+      ]
+    },
+    {
+      "@id": "_:b17",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b74"
+        }
+      ]
+    },
+    {
+      "@id": "_:b75",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:inputDataReference"
+        }
+      ]
+    },
+    {
+      "@id": "_:b76",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:inputKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b74",
+      "rdf:first": [
+        {
+          "@id": "_:b75"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b77"
+        }
+      ]
+    },
+    {
+      "@id": "_:b71",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b78"
+        }
+      ]
+    },
+    {
+      "@id": "_:b77",
+      "rdf:first": [
+        {
+          "@id": "_:b76"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b19",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minQualifiedCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b79"
+        }
+      ]
+    },
+    {
+      "@id": "_:b79",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:generated"
+        }
+      ]
+    },
+    {
+      "@id": "_:b20",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:outputKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b25",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasValue"
+        }
+      ]
+    },
+    {
+      "@id": "_:b22",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasValue"
+        }
+      ]
+    },
+    {
+      "@id": "_:b23",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:qualityMeasureConcept"
+        }
+      ]
+    },
+    {
+      "@id": "_:b47",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b80"
+        }
+      ]
+    },
+    {
+      "@id": "_:b80",
+      "rdf:first": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b81"
+        }
+      ]
+    },
+    {
+      "@id": "_:b81",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeQualityMeasure"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b78",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeGenerationIO"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b82"
+        }
+      ]
+    },
+    {
+      "@id": "_:b15",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:generated"
+        }
+      ]
+    },
+    {
+      "@id": "_:b16",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeGenerationConcept"
+        }
+      ]
+    },
+    {
+      "@id": "_:b10",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeGenerationEntity"
+        }
+      ]
+    },
+    {
+      "@id": "_:b11",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:knowledgeConcept"
+        }
+      ]
+    },
+    {
+      "@id": "_:b12",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b83"
+        }
+      ]
+    },
+    {
+      "@id": "_:b84",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "2",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b85"
+        }
+      ]
+    },
+    {
+      "@id": "_:b85",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:multiSegmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b86",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:maxCardinality": [
+        {
+          "@value": "0",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b87"
+        }
+      ]
+    },
+    {
+      "@id": "_:b87",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:multiSegmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b83",
+      "rdf:first": [
+        {
+          "@id": "_:b84"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b88"
+        }
+      ]
+    },
+    {
+      "@id": "_:b82",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeQualityMeasure"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b89"
+        }
+      ]
+    },
+    {
+      "@id": "_:b88",
+      "rdf:first": [
+        {
+          "@id": "_:b86"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b29",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b90"
+        }
+      ]
+    },
+    {
+      "@id": "_:b91",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "dcat:distribution"
+        }
+      ]
+    },
+    {
+      "@id": "_:b90",
+      "rdf:first": [
+        {
+          "@id": "_:b91"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b92"
+        }
+      ]
+    },
+    {
+      "@id": "_:b92",
+      "rdf:first": [
+        {
+          "@id": "semts:ArtificialTimeSeriesSegment"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b30",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b93",
+      "@type": [
+        "owl:AllDisjointClasses"
+      ],
+      "owl:members": [
+        {
+          "@id": "_:b94"
+        }
+      ]
+    },
+    {
+      "@id": "_:b94",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeComparisonMeasure"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b95"
+        }
+      ]
+    },
+    {
+      "@id": "_:b95",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeGenerationMethod"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b96"
+        }
+      ]
+    },
+    {
+      "@id": "_:b96",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeReasoning"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b89",
+      "rdf:first": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b97"
+        }
+      ]
+    },
+    {
+      "@id": "_:b97",
+      "rdf:first": [
+        {
+          "@id": "semts:Value"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b98",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b42",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b99"
+        }
+      ]
+    },
+    {
+      "@id": "_:b100",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b99",
+      "rdf:first": [
+        {
+          "@id": "time:intervalEquals"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b101"
+        }
+      ]
+    },
+    {
+      "@id": "_:b101",
+      "rdf:first": [
+        {
+          "@id": "_:b98"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b102",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b43",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b103"
+        }
+      ]
+    },
+    {
+      "@id": "_:b103",
+      "rdf:first": [
+        {
+          "@id": "time:intervalFinishedBy"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b104"
+        }
+      ]
+    },
+    {
+      "@id": "_:b104",
+      "rdf:first": [
+        {
+          "@id": "_:b102"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b45",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b105"
+        }
+      ]
+    },
+    {
+      "@id": "_:b105",
+      "rdf:first": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b106"
+        }
+      ]
+    },
+    {
+      "@id": "_:b106",
+      "rdf:first": [
+        {
+          "@id": "semts:EmbeddedValue"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b107"
+        }
+      ]
+    },
+    {
+      "@id": "_:b107",
+      "rdf:first": [
+        {
+          "@id": "semts:ReferencedValue"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b34",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b108"
+        }
+      ]
+    },
+    {
+      "@id": "_:b46",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b109"
+        }
+      ]
+    },
+    {
+      "@id": "_:b109",
+      "rdf:first": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b110"
+        }
+      ]
+    },
+    {
+      "@id": "_:b110",
+      "rdf:first": [
+        {
+          "@id": "semts:EmbeddedValue"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b111"
+        }
+      ]
+    },
+    {
+      "@id": "_:b111",
+      "rdf:first": [
+        {
+          "@id": "semts:ReferencedValue"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b112",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b49",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b113"
+        }
+      ]
+    },
+    {
+      "@id": "_:b113",
+      "rdf:first": [
+        {
+          "@id": "time:intervalMeets"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b114"
+        }
+      ]
+    },
+    {
+      "@id": "_:b114",
+      "rdf:first": [
+        {
+          "@id": "_:b112"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b115",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b51",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b116"
+        }
+      ]
+    },
+    {
+      "@id": "_:b108",
+      "rdf:first": [
+        {
+          "@id": "time:after"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b117"
+        }
+      ]
+    },
+    {
+      "@id": "_:b116",
+      "rdf:first": [
+        {
+          "@id": "time:intervalOverlappedBy"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b118"
+        }
+      ]
+    },
+    {
+      "@id": "_:b118",
+      "rdf:first": [
+        {
+          "@id": "_:b115"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b119",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b53",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b120"
+        }
+      ]
+    },
+    {
+      "@id": "_:b120",
+      "rdf:first": [
+        {
+          "@id": "time:intervalStartedBy"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b121"
+        }
+      ]
+    },
+    {
+      "@id": "_:b121",
+      "rdf:first": [
+        {
+          "@id": "_:b119"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b55",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b122"
+        }
+      ]
+    },
+    {
+      "@id": "_:b122",
+      "rdf:first": [
+        {
+          "@id": "semts:DataDimension"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b123"
+        }
+      ]
+    },
+    {
+      "@id": "_:b123",
+      "rdf:first": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b124"
+        }
+      ]
+    },
+    {
+      "@id": "_:b124",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeGenerationEntity"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b125"
+        }
+      ]
+    },
+    {
+      "@id": "_:b117",
+      "rdf:first": [
+        {
+          "@id": "_:b100"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b125",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeGenerationIO"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b126"
+        }
+      ]
+    },
+    {
+      "@id": "_:b126",
+      "rdf:first": [
+        {
+          "@id": "semts:KnowledgeQualityMeasure"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b127"
+        }
+      ]
+    },
+    {
+      "@id": "_:b127",
+      "rdf:first": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b128"
+        }
+      ]
+    },
+    {
+      "@id": "_:b128",
+      "rdf:first": [
+        {
+          "@id": "semts:Value"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b37",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b129"
+        }
+      ]
+    },
+    {
+      "@id": "_:b129",
+      "rdf:first": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b130"
+        }
+      ]
+    },
+    {
+      "@id": "_:b130",
+      "rdf:first": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b131",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:outputKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b38",
+      "rdf:first": [
+        {
+          "@id": "_:b131"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b132"
+        }
+      ]
+    },
+    {
+      "@id": "_:b132",
+      "rdf:first": [
+        {
+          "@id": "semts:wasDerivedFrom"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b133"
+        }
+      ]
+    },
+    {
+      "@id": "_:b134",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b133",
+      "rdf:first": [
+        {
+          "@id": "semts:inputKnowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b135",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:outputKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b39",
+      "rdf:first": [
+        {
+          "@id": "_:b135"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b136"
+        }
+      ]
+    },
+    {
+      "@id": "_:b136",
+      "rdf:first": [
+        {
+          "@id": "semts:wasDerivedFrom"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b137"
+        }
+      ]
+    },
+    {
+      "@id": "_:b137",
+      "rdf:first": [
+        {
+          "@id": "semts:inputDataReference"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b138",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b48",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b139"
+        }
+      ]
+    },
+    {
+      "@id": "_:b139",
+      "rdf:first": [
+        {
+          "@id": "time:inside"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b140"
+        }
+      ]
+    },
+    {
+      "@id": "_:b140",
+      "rdf:first": [
+        {
+          "@id": "_:b138"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b56",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b141"
+        }
+      ]
+    },
+    {
+      "@id": "_:b36",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b142"
+        }
+      ]
+    },
+    {
+      "@id": "_:b141",
+      "rdf:first": [
+        {
+          "@id": "semts:Knowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b143"
+        }
+      ]
+    },
+    {
+      "@id": "_:b143",
+      "rdf:first": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b57",
+      "rdf:first": [
+        {
+          "@id": "semts:used"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b144"
+        }
+      ]
+    },
+    {
+      "@id": "_:b144",
+      "rdf:first": [
+        {
+          "@id": "semts:inputKnowledge"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b58",
+      "rdf:first": [
+        {
+          "@id": "semts:used"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b145"
+        }
+      ]
+    },
+    {
+      "@id": "_:b145",
+      "rdf:first": [
+        {
+          "@id": "semts:inputDataReference"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b1",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:allValuesFrom": [
+        {
+          "@id": "semts:ArtificialTimeSeriesSegment"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:isPartOf"
+        }
+      ]
+    },
+    {
+      "@id": "_:b2",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:cardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:hasValue"
+        }
+      ]
+    },
+    {
+      "@id": "_:b3",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:maxQualifiedCardinality": [
+        {
+          "@value": "0",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b146"
+        }
+      ]
+    },
+    {
+      "@id": "_:b146",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b142",
+      "rdf:first": [
+        {
+          "@id": "time:intervalContains"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b147"
+        }
+      ]
+    },
+    {
+      "@id": "_:b4",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:maxQualifiedCardinality": [
+        {
+          "@value": "0",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onClass": [
+        {
+          "@id": "semts:TimeSeriesSegment"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "_:b148"
+        }
+      ]
+    },
+    {
+      "@id": "_:b148",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:multiSegmentKnowledge"
+        }
+      ]
+    },
+    {
+      "@id": "_:b13",
+      "@type": [
+        "owl:Restriction"
+      ],
+      "owl:minCardinality": [
+        {
+          "@value": "1",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      ],
+      "owl:onProperty": [
+        {
+          "@id": "semts:used"
+        }
+      ]
+    },
+    {
+      "@id": "_:b14",
+      "@type": [
+        "owl:Class"
+      ],
+      "owl:unionOf": [
+        {
+          "@id": "_:b149"
+        }
+      ]
+    },
+    {
+      "@id": "_:b149",
+      "rdf:first": [
+        {
+          "@id": "skos:Collection"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b150"
+        }
+      ]
+    },
+    {
+      "@id": "_:b150",
+      "rdf:first": [
+        {
+          "@id": "skos:Concept"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b151",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b35",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b152"
+        }
+      ]
+    },
+    {
+      "@id": "_:b152",
+      "rdf:first": [
+        {
+          "@id": "time:before"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b153"
+        }
+      ]
+    },
+    {
+      "@id": "_:b153",
+      "rdf:first": [
+        {
+          "@id": "_:b151"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b147",
+      "rdf:first": [
+        {
+          "@id": "_:b134"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b154",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b41",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b155"
+        }
+      ]
+    },
+    {
+      "@id": "_:b155",
+      "rdf:first": [
+        {
+          "@id": "time:intervalDuring"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b156"
+        }
+      ]
+    },
+    {
+      "@id": "_:b156",
+      "rdf:first": [
+        {
+          "@id": "_:b154"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b157",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b44",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b158"
+        }
+      ]
+    },
+    {
+      "@id": "_:b158",
+      "rdf:first": [
+        {
+          "@id": "time:intervalFinishes"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b159"
+        }
+      ]
+    },
+    {
+      "@id": "_:b159",
+      "rdf:first": [
+        {
+          "@id": "_:b157"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "rdf:nil"
+        }
+      ]
+    },
+    {
+      "@id": "_:b62",
+      "owl:inverseOf": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ]
+    },
+    {
+      "@id": "_:b50",
+      "rdf:first": [
+        {
+          "@id": "semts:segmentIndex"
+        }
+      ],
+      "rdf:rest": [
+        {
+          "@id": "_:b60"
+        }
+      ]
+    }
+  ]
+}

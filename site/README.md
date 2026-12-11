@@ -5,7 +5,7 @@ The website at https://semts-ontology.github.io/SemTS/ is one static page, `inde
 | File | Content |
 |---|---|
 | `src/body.html` | The markup of all pages. Each page is a `<section class="page" data-page="…">` |
-| `src/app.js` | Routing, page renderers, examples metadata, applications, snippets |
+| `src/app.js` | Routing, page renderers, examples metadata, applications, and the code snippets of the Get started, Modelling patterns and Application profiles pages (`SNIPPETS`, placed with `data-code="…"`; an entry with `tabs` shows Turtle and SPARQL side by side) |
 | `src/arch.js` | Nodes and edges of the architecture diagram on the Ontology page |
 | `src/pics.js` | The SVG pictures of the home page and the examples |
 | `src/styles.css` | Styles |

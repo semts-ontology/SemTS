@@ -14,15 +14,18 @@ const ROUTES = [
   { id: 'ontology', title: 'Ontology', nav: 'Ontology' },
   { id: 'vocabularies', title: 'Vocabularies', nav: 'Vocabularies' },
   { id: 'examples', title: 'Examples', nav: 'Examples' },
+  { id: 'profiles', title: 'Application profiles', nav: 'Application profiles' },
   { id: 'applications', title: 'Applications', nav: 'Applications' },
   { id: 'get-started', title: 'Get started', nav: 'Docs', docs: 'Using SemTS' },
+  { id: 'patterns', title: 'Modelling patterns', docs: 'Using SemTS' },
   { id: 'reference', title: 'Specification', docs: 'Using SemTS' },
   { id: 'validation', title: 'Validation', docs: 'Using SemTS' },
-  { id: 'changes', title: 'Changes in 1.3.0', docs: 'Project' },
+  { id: 'changes', title: 'Changes in 1.4.0', docs: 'Project' },
   { id: 'cite', title: 'Publications', docs: 'Project' },
   { id: 'contact', title: 'Contact', nav: 'Contact' },
 ];
-const ALIASES = { 'concept-notes': 'changes', specification: 'reference' };
+const ALIASES = { 'concept-notes': 'changes', specification: 'reference', 'application-profiles': 'profiles' };
+const NEW_IN = () => (ONTO.meta.version || '').split('.').slice(0, 2).join('.');
 const SNAPSHOT = window.__SNAPSHOT__;
 const REPO = 'https://github.com/semts-ontology/SemTS';
 const PAGES = 'https://semts-ontology.github.io/SemTS/';
@@ -64,7 +67,7 @@ function termChip(curie, layer) {
 
 // Class and property expressions from the build (Manchester-like syntax) with linked terms
 function exprHTML(e, strip = true) {
-  return esc(e).replace(/\b((?:semts|dcat|time|prov|qudt|mls|skos|xsd|owl|rdfs|foaf|dcterms|dc|schema|vann)(?:-[a-z]+)?:[A-Za-z][\w\-]*)/g, m => {
+  return esc(e).replace(/\b((?:semts|dcat|time|prov|qudt|mls|mlso|skos|xsd|owl|rdfs|foaf|dcterms|dc|schema|vann)(?:-[a-z]+)?:[A-Za-z][\w\-]*)/g, m => {
     const h = hrefFor(m); const lab = strip && m.startsWith('semts:') ? local(m) : m;
     return h ? `<a class="term" href="${h}">${esc(lab)}</a>` : `<span class="term">${esc(lab)}</span>`;
   });
@@ -147,19 +150,20 @@ const LAYER = { dat: ['var(--dat)', 'var(--dat-t)', 'Data management'], cls: ['v
 const CAPS = [
   { t: 'Knowledge per segment', d: 'Attach knowledge to a whole series, a sub-interval, a single point or selected dimensions, for each segment on its own or for a set of segments together.', terms: ['semts:segmentKnowledge', 'semts:multiSegmentKnowledge', 'semts:segmentDimension'], l: ['dat', 'cls'], see: [['segment-knowledge', 'Example 2'], ['multi-segment', 'Example 3']] },
   { t: 'Hierarchies of segments and knowledge', d: 'Nest segments, order them with Allen\'s interval relations, and nest knowledge in groups of any depth.', terms: ['semts:isPartOf', 'semts:before', 'semts:KnowledgeGroup'], l: ['dat', 'cls'], see: [['segments', 'Example 1'], ['knowledge-groups', 'Example 4']] },
-  { t: 'Values and source context', d: 'Small values live in the graph, larger ones such as models, files or arrays are referenced as DCAT resources. Both carry QUDT units and datatypes.', terms: ['semts:EmbeddedValue', 'semts:ReferencedValue', 'semts:hasUnit'], l: ['dat'], see: [['forecast', 'Example 9']] },
+  { t: 'Values and source context', d: 'Small values live in the graph with a QUDT or XML Schema datatype that the shapes check, larger ones such as models, files or arrays are referenced as DCAT resources. Both carry QUDT units.', terms: ['semts:EmbeddedValue', 'semts:ReferencedValue', 'semts:hasDatatype'], l: ['dat'], see: [['segment-knowledge', 'Example 2'], ['forecast', 'Example 9']] },
   { t: 'Meaning and quality', d: 'Classify every knowledge item with a concept from a vocabulary and qualify it with measures such as confidence or F1 score.', terms: ['semts:knowledgeConcept', 'semts:KnowledgeQualityMeasure', 'semts:qualityMeasureConcept'], l: ['cls'], see: [['quality', 'Example 6']] },
-  { t: 'Provenance and propagation', d: 'Record which activity produced which knowledge from which inputs, and feed results into the next analysis.', terms: ['semts:knowledgeGenerationEntity', 'semts:used', 'semts:wasDerivedFrom'], l: ['gen'], see: [['provenance', 'Example 8']] },
+  { t: 'Provenance and propagation', d: 'Record which run produced which knowledge from which inputs, who was responsible for it and when it ended, and feed results into the next analysis. PROV tools follow the same lineage.', terms: ['semts:knowledgeGenerationEntity', 'semts:used', 'semts:wasDerivedFrom'], l: ['gen'], see: [['provenance', 'Example 8']] },
+  { t: 'Assessment without overwriting', d: 'Confirm, reject or supersede knowledge with new knowledge instead of changing it. The current status of an item follows from its latest assessment, and confidence stays a separate quality measure.', terms: ['semts:DirectedKnowledgeRelation', 'semts-sv:Rejects', 'semts:KnowledgeReasoning'], l: ['cls', 'gen'], see: [['assessment', 'Example 10']] },
   { t: 'Relations and causal chains', d: 'Relate knowledge items with directed relations such as causes or validates, or undirected ones such as correlated with.', terms: ['semts:DirectedKnowledgeRelation', 'semts:UndirectedKnowledgeRelation', 'semts:SegmentRelation'], l: ['cls'], see: [['relations', 'Example 5']] },
-  { t: 'Analysis workflows', d: 'Describe methods, trained models, comparison measures and reasoning steps, linked to ML-Schema implementations.', terms: ['semts:KnowledgeGenerationMethod', 'semts:ModelInstance', 'semts:Algorithm'], l: ['gen', 'cls'], see: [['quality', 'Example 6']] },
-  { t: 'Interoperability and extension', d: 'Reuse DCAT, OWL-Time, PROV-O, QUDT and ML-Schema, and add domain vocabularies without changing the core.', terms: ['semts:TimeSeriesSegment', 'semts:KnowledgeConcept'], l: ['cls', 'dat'], see: [['@vocabularies', 'Vocabularies']] },
+  { t: 'Analysis workflows', d: 'Describe runs, trained models, comparison measures and reasoning steps, and what worked: algorithms with their settings as method configurations, with optional ML-Schema detail on the software.', terms: ['semts:KnowledgeGenerationMethod', 'semts:Algorithm', 'semts:Hyperparameter'], l: ['gen', 'cls'], see: [['quality', 'Example 6']] },
+  { t: 'Interoperability and extension', d: 'Reuse DCAT, OWL-Time, PROV-O, QUDT and ML-Schema, add domain vocabularies without changing the core, and connect further models such as SOSA through application profiles.', terms: ['semts:TimeSeriesSegment', 'semts:KnowledgeConcept'], l: ['cls', 'dat'], see: [['@vocabularies', 'Vocabularies'], ['@profiles', 'Profiles']] },
 ];
 
 const EXAMPLES = [
   { slug: 'segments', file: '01', title: 'Segments, nesting and Allen relations', layers: ['dat'], pic: 'segments',
-    sum: 'A run is a segment, and so is every interval or point inside it. <code>isPartOf</code> nests them, and an Allen relation such as <code>before</code> is backed by the matching OWL-Time relation between the indexes. The raw data stays in a CSV file referenced through DCAT.' },
+    sum: 'A run is a segment, and so is every interval or point inside it. <code>isPartOf</code> nests them, and an Allen relation such as <code>before</code> is backed by the matching OWL-Time relation between the indexes. For the point P1, the OWL-Time relations alone let a reasoner infer that the run contains it (<code>inside</code>) and that S1 comes <code>before</code> it. Dimensions name their column in the CSV file, referenced through DCAT, and carry titles in two languages.' },
   { slug: 'segment-knowledge', file: '02', title: 'Knowledge on individual segments', layers: ['dat', 'cls', 'gen'], pic: 'segmentKnowledge', deps: 'segments',
-    sum: 'The same knowledge item is linked from S1 and from S2 with <code>segmentKnowledge</code>: “rising trend” holds for each of them on its own. A second, more specific value uses a concept from the feature extension.',
+    sum: 'The same knowledge item is linked from S1 and from S2 with <code>segmentKnowledge</code>: “rising trend” holds for each of them on its own. The linear trend of S1 is one result with two parts, a knowledge group of slope and intercept, each with its concept, a typed value and a unit.',
     sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
 PREFIX semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#>
 PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
@@ -172,67 +176,135 @@ SELECT ?segment ?concept ?value WHERE {
   ?concept skos:broader* semts-dv:TrendProperty .
 }` },
   { slug: 'multi-segment', file: '03', title: 'Knowledge about a set of segments', layers: ['dat', 'cls', 'gen'], pic: 'multiSegment',
-    sum: 'Similarity is only meaningful for the pair. <code>multiSegmentKnowledge</code> links both heartbeats to one segment relation. A link from a single segment would be rejected. The indexes use sample numbers instead of timestamps.',
+    sum: 'Similarity is only meaningful for the pair. <code>multiSegmentKnowledge</code> links both heartbeats to one segment relation. A link from a single segment would be rejected. The indexes use sample numbers instead of timestamps, and <code>dcat:temporalResolution</code> gives the sampling period.',
     sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
 PREFIX semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#>
 PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
 
-# Pairs of segments that are more similar than 0.8
+# Pairs of segments that are more similar than 0.8.
+# The datatype says how to read the value string.
 SELECT ?a ?b ?similarity WHERE {
   ?a semts:multiSegmentKnowledge ?k .
   ?b semts:multiSegmentKnowledge ?k .
   FILTER (STR(?a) < STR(?b))
   ?k semts:knowledgeConcept semts-dv:Similarity ;
-     semts:hasValue/semts:valueString ?v .
+     semts:hasValue [ semts:valueString ?v ; semts:hasDatatype xsd:decimal ] .
   BIND (xsd:decimal(?v) AS ?similarity)
   FILTER (?similarity > 0.8)
 }` },
   { slug: 'knowledge-groups', file: '04', title: 'Nested knowledge groups', layers: ['dat', 'cls', 'gen'], pic: 'groups',
-    sum: 'A clustering is a group of clusters, and each cluster groups the class assignments of its members. Membership holds per day, while the medoid is a relation that only makes sense for the members together.' },
-  { slug: 'relations', file: '05', title: 'Causal chains and other relations', layers: ['cls', 'gen'], pic: 'relations', deps: 'segments',
-    sum: 'Directed relations chain knowledge from source to target: a temperature rise influences an anomaly, and the anomaly causes downtime. An undirected relation records that the downtime co-occurred with a shift change.',
-    sparql: `PREFIX semts: <https://w3id.org/semts/ontology#>
+    sum: 'A clustering is a group of clusters, and each cluster groups the class assignments of its members: both are collections. Membership holds per day, while the medoid is a relation that only makes sense for the members together. Its value names a segment as an <code>xsd:anyURI</code>.',
+    sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
+PREFIX semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
 
-# Walk every directed relation and show its meaning
-SELECT ?source ?relation ?target WHERE {
+# The medoid of each cluster: IRI() turns the value back into the segment
+SELECT ?cluster ?medoid ?start WHERE {
+  ?cluster semts:groupKnowledge ?m .
+  ?m semts:knowledgeConcept semts-dv:Medoid ;
+     semts:hasValue [ semts:valueString ?s ; semts:hasDatatype xsd:anyURI ] .
+  BIND (IRI(?s) AS ?medoid)
+  ?medoid semts:segmentIndex/time:hasBeginning/time:inXSDDateTimeStamp ?start .
+}` },
+  { slug: 'relations', file: '05', title: 'Causal chains and other relations', layers: ['cls', 'gen'], pic: 'relations', deps: 'segments',
+    sum: 'Directed relations chain knowledge from source to target: a temperature rise in S1 influences an anomaly in S2 thirty minutes later, and the anomaly causes downtime. Each segment links its own items, and the relation between them carries the lag. An undirected relation records that the downtime co-occurred with a shift change.',
+    sparql: `PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+# Directed relations with the segments of their source and target, and the lag where given
+SELECT ?sourceSegment ?source ?relation ?target ?targetSegment ?lag WHERE {
   ?r a semts:DirectedKnowledgeRelation ;
      semts:knowledgeConcept ?relation ;
      semts:knowledgeRelationSource ?source ;
      semts:knowledgeRelationTarget ?target .
+  OPTIONAL { ?sourceSegment semts:segmentKnowledge ?source }
+  OPTIONAL { ?targetSegment semts:segmentKnowledge ?target }
+  OPTIONAL { ?r semts:hasValue [ semts:valueString ?lag ; semts:hasDatatype xsd:duration ] }
 }` },
   { slug: 'quality', file: '06', title: 'Quality measures, model reuse and method knowledge', layers: ['cls', 'gen', 'dat'], pic: 'quality', deps: 'segments',
-    sum: 'A classification carries a confidence value. The trained model is knowledge as well: stored outside the graph as a referenced value with a DCAT distribution, scored with its F1, and reused as input knowledge by the classification run. Model selection then records what worked as method knowledge, an algorithm recommendation classified with the MLSO taxonomy.',
-    sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
-PREFIX semts-qv: <https://w3id.org/semts/vocabulary/quality-measure#>
-PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+    sum: 'A classification carries a confidence value. The trained model is knowledge as well: stored outside the graph as a referenced value, scored with its F1 on the held-out runs that are the training run\'s test data, and reused as input knowledge by the classification run. Model selection then records what worked as a method configuration: XGBoost with two settings, each naming its hyperparameter. Optional ML-Schema detail names the implementation the training run executed.',
+    sparql: `PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX mls:   <http://www.w3.org/ns/mls#>
+PREFIX mlso:  <http://w3id.org/mlso/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 
-# Predictions with a confidence of at least 0.9
-SELECT ?segment ?prediction ?label ?confidence WHERE {
-  ?segment semts:segmentKnowledge ?prediction .
-  ?prediction a semts:SegmentPrediction ;
-      semts:hasValue/semts:valueString ?label ;
-      semts:knowledgeQualityMeasure ?q .
-  ?q semts:qualityMeasureConcept semts-qv:Confidence ;
-     semts:hasValue/semts:valueString ?c .
-  BIND (xsd:decimal(?c) AS ?confidence)
-  FILTER (?confidence >= 0.9)
+# Algorithms suggested for a segment, with the settings grouped with them
+SELECT ?segment ?algorithmType ?parameter ?setting WHERE {
+  ?segment semts:segmentKnowledge ?algorithm .
+  ?algorithm a semts:Algorithm ;
+             mlso:hasAlgorithmType ?algorithmType .
+  OPTIONAL {
+    ?configuration semts:groupKnowledge ?algorithm, ?hyperparameter .
+    ?hyperparameter a semts:Hyperparameter ;
+                    mls:specifiedBy/rdfs:label ?parameter ;
+                    semts:hasValue/semts:valueString ?setting .
+  }
 }` },
-  { slug: 'common-context', file: '07', title: 'Common context knowledge', layers: ['cls', 'gen'], pic: 'commonContext', deps: 'segments', isNew: true,
-    sum: 'The default temperature from the machine handbook matters when reading S1 and S2, but it says nothing about these segments. Common context knowledge carries it, and the shapes reject linking it with <code>segmentKnowledge</code>.' },
+  { slug: 'common-context', file: '07', title: 'Common context knowledge', layers: ['cls', 'gen'], pic: 'commonContext', deps: 'segments',
+    sum: 'The default temperature from the machine handbook matters when reading S1 and S2, but it says nothing about these segments. Common context knowledge carries it, and the shapes reject linking it with <code>segmentKnowledge</code>. It was known beforehand, so the activity that recorded it has no inputs; the knowledge names the handbook section as its source and states since when it holds.',
+    sparql: `PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX prov:  <http://www.w3.org/ns/prov#>
+PREFIX time:  <http://www.w3.org/2006/time#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX ex:    <https://example.org/line2/>
+
+# Context knowledge for S1 that is valid on 2 March 2026 at 09:00, with its source
+SELECT ?knowledge ?value ?source WHERE {
+  ex:S1 semts:commonContextKnowledge ?knowledge .
+  ?knowledge semts:hasValue/semts:valueString ?value .
+  OPTIONAL { ?knowledge prov:wasDerivedFrom ?source }
+  OPTIONAL { ?knowledge semts:validDuring/time:hasBeginning/time:inXSDDateTimeStamp ?b }
+  OPTIONAL { ?knowledge semts:validDuring/time:hasEnd/time:inXSDDateTimeStamp ?e }
+  FILTER ((!BOUND(?b) || xsd:dateTime(STR(?b)) <= "2026-03-02T09:00:00Z"^^xsd:dateTime)
+       && (!BOUND(?e) || "2026-03-02T09:00:00Z"^^xsd:dateTime < xsd:dateTime(STR(?e))))
+}` },
   { slug: 'provenance', file: '08', title: 'Provenance across three analyses', layers: ['gen', 'cls'], pic: 'provenance', deps: 'segments',
-    sum: 'Feature extraction finds a noise peak, a classifier turns it into “bearing wear”, and an engineer confirms the wear-out phase. Each run uses the previous output, and the query walks the chain back from the confirmation.',
+    sum: 'Feature extraction finds a noise peak, a classifier turns it into “bearing wear”, and an engineer confirms the wear-out phase. Each run uses the previous output and names its agent, and the query walks the chain back from the confirmation, the same lineage PROV tools see after reasoning.',
     sparql: `PREFIX semts: <https://w3id.org/semts/ontology#>
 PREFIX ex:    <https://example.org/line2/>
 
-# Every knowledge item the confirmed wear state was derived from, with the step that produced it
-SELECT ?knowledge ?value ?step ?method WHERE {
-  ex:wearOut (semts:knowledgeGenerationEntity/semts:used/semts:inputKnowledge)* ?knowledge .
-  ?knowledge semts:hasValue/semts:valueString ?value ;
-             semts:knowledgeGenerationEntity ?step .
-  ?step semts:knowledgeGenerationConcept ?method .
+# Everything the wear state was derived from, with the step that produced it.
+# With an OWL RL reasoner, ex:wearOut prov:wasDerivedFrom+ ?source gives the same sources.
+SELECT ?source ?step WHERE {
+  ex:wearOut (^semts:outputKnowledge/semts:wasDerivedFrom/(semts:inputKnowledge|semts:inputDataReference))+ ?source .
+  OPTIONAL { ?source semts:knowledgeGenerationEntity ?step }
 }` },
   { slug: 'forecast', file: '09', title: 'Forecasts on artificial segments', layers: ['dat', 'cls', 'gen'], pic: 'forecast', deps: 'knowledge-groups',
-    sum: 'The forecast horizon has no ground truth yet, so it is an artificial segment that meets the last observed day. The forecast and its 90 % interval are stored as files and scored with MASE from a backtest.' },
+    sum: 'The forecast horizon has no ground truth yet, so it is an artificial segment that meets the last observed day. It needs no file of its own and names the run that produced it. The forecast and its 90 % interval are stored as files and scored with MASE from a backtest.',
+    sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
+PREFIX semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+
+# Forecast segments, the run that produced them, and the file of the forecast values
+SELECT ?segment ?run ?file WHERE {
+  ?segment a semts:ArtificialTimeSeriesSegment ;
+           prov:wasGeneratedBy ?run ;
+           semts:segmentKnowledge ?k .
+  ?k semts:knowledgeConcept semts-dv:Forecast ;
+     semts:hasValue/dcat:distribution/dcat:downloadURL ?file .
+}` },
+  { slug: 'assessment', file: '10', title: 'Assessing knowledge without changing it', layers: ['cls', 'gen'], pic: 'assessment', deps: 'segments', isNew: true,
+    sum: 'A detector flags the point P1 as an anomaly. The next morning the operator rejects it. Nothing is changed or deleted: the rejection is new knowledge, a directed relation with the concept <code>rejects</code>, and the status of the anomaly is the concept of its latest assessment, ordered by the end time of the activities. The confidence of 0.71 stays as it was.',
+    sparql: `PREFIX semts:    <https://w3id.org/semts/ontology#>
+PREFIX semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+
+# The current status of each assessed item: the concept of its latest assessment
+SELECT ?k ?status WHERE {
+  ?r a semts:DirectedKnowledgeRelation ;
+     semts:knowledgeRelationTarget ?k ;
+     semts:knowledgeConcept ?status ;
+     semts:knowledgeGenerationEntity/prov:endedAtTime ?t .
+  FILTER (?status IN (semts-sv:Validates, semts-sv:Rejects, semts-sv:Supersedes))
+  FILTER NOT EXISTS {
+    ?r2 semts:knowledgeRelationTarget ?k ;
+        semts:knowledgeConcept ?c2 ;
+        semts:knowledgeGenerationEntity/prov:endedAtTime ?t2 .
+    FILTER (?c2 IN (semts-sv:Validates, semts-sv:Rejects, semts-sv:Supersedes) && ?t2 > ?t)
+  }
+}` },
 ];
 
 const APPS = [
@@ -241,12 +313,12 @@ const APPS = [
   { t: 'Starting from what experts know', d: 'Initial assumptions, known facts, operating limits and observations from domain experts are recorded before any analysis runs, as scenario or common context knowledge with the expert annotation as their source. Analyses and agents use them as input knowledge, and later results can confirm or contradict them.', terms: ['semts:ScenarioKnowledge', 'semts:CommonContextKnowledge', 'semts-gv:ExpertAnnotation', 'semts:DirectedKnowledgeRelation'], ex: ['common-context', 'relations'] },
   { t: 'Condition monitoring and maintenance', d: 'Features, classifications and expert confirmations about the same interval stay linked to that interval and to each other. A maintenance team can see why a wear state was assigned and who confirmed it.', terms: ['semts:SegmentPrediction', 'semts:ScenarioKnowledge', 'semts-sv:WearState', 'semts-msv:MachineDowntime'], ex: ['provenance', 'relations'] },
   { t: 'Reusing analysis results', d: 'Before computing a feature or training a model, query the graph for knowledge that already exists for the segment. Results become inputs to later analyses instead of being computed again.', terms: ['semts:segmentKnowledge', 'semts:inputKnowledge', 'semts:ModelInstance'], ex: ['quality', 'segment-knowledge'] },
-  { t: 'Expert-in-the-loop labelling', d: 'Annotations, confirmations and rejections are scenario knowledge with their own provenance. Relations such as validates, contradicts or supersedes keep the history of a label.', terms: ['semts-sv:Annotation', 'semts-sv:Validates', 'semts-sv:Supersedes', 'semts:KnowledgeReasoning'], ex: ['provenance'] },
-  { t: 'Traceable analytics', d: 'Each knowledge item points to one generation activity with its inputs and outputs, and methods can link to their ML-Schema implementation. Quality measures record how far to trust a result.', terms: ['semts:KnowledgeGenerationEntity', 'semts:wasDerivedFrom', 'semts:KnowledgeQualityMeasure'], ex: ['quality', 'provenance'] },
+  { t: 'Expert-in-the-loop labelling', d: 'Annotations, confirmations and rejections are scenario knowledge with their own provenance. Relations such as validates, rejects or supersedes keep the history of a label, and its current status follows from the latest of them.', terms: ['semts-sv:Annotation', 'semts-sv:Validates', 'semts-sv:Rejects', 'semts:KnowledgeReasoning'], ex: ['assessment', 'provenance'] },
+  { t: 'Traceable analytics', d: 'Each knowledge item points to the run that produced it, with its inputs, outputs, agent and end time, and runs can name the software they executed. Quality measures record how far to trust a result, and test data is marked as such.', terms: ['semts:KnowledgeGenerationEntity', 'semts:wasDerivedFrom', 'semts:inputRole', 'semts:KnowledgeQualityMeasure'], ex: ['quality', 'provenance'] },
   { t: 'Cross-series and causal analysis', d: 'Similarities, correlations and causal influences between segments of different series are knowledge of their own, so they can be queried, chained and scored like any other result.', terms: ['semts:SegmentRelation', 'semts:DirectedKnowledgeRelation', 'semts-dv:CausalGraph'], ex: ['multi-segment', 'relations'] },
   { t: 'Forecasting and planning', d: 'Forecast horizons are artificial segments with their own index, so forecasts, intervals and later observations line up on the same time axis.', terms: ['semts:ArtificialTimeSeriesSegment', 'semts-dv:Forecast', 'semts-dv:PredictionInterval'], ex: ['forecast'] },
   { t: 'Pattern discovery', d: 'Clusters, motifs and shapelets are groups and representatives over segments, so a discovered pattern keeps its members and can be compared with new data.', terms: ['semts:KnowledgeGroup', 'semts-dv:Motif', 'semts-dv:Shapelet'], ex: ['knowledge-groups'] },
-  { t: 'Findable time-series data', d: 'Segments are DCAT datasets with distributions, units come from QUDT and every term has a permanent IRI, so segment catalogues fit into existing data portals.', terms: ['semts:TimeSeriesSegment', 'semts:DataDimension', 'semts:hasUnit'], ex: ['segments'] },
+  { t: 'Findable time-series data', d: 'Segments are DCAT datasets with distributions, columns and sampling periods, units come from QUDT and every term has a permanent IRI, so segment catalogues fit into existing data portals; a DCAT-AP profile is planned.', terms: ['semts:TimeSeriesSegment', 'semts:DataDimension', 'semts:columnName'], ex: ['segments'] },
 ];
 
 
@@ -273,12 +345,16 @@ ex:S1 semts:segmentKnowledge ex:risingTrend .
 
 ex:risingTrend a semts:SegmentDataCharacteristic ;
     semts:knowledgeConcept semts-dv:TrendProperty ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:trendRun .`],
   'gs-provenance': ['ttl', `@prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 
 ex:trendRun a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:TemporalFeatureExtraction ;
+    prov:wasAssociatedWith ex:featurePipeline ;
+    prov:endedAtTime "2026-03-02T10:05:00Z"^^xsd:dateTime ;
     semts:used ex:trendRun-in ;
     semts:generated ex:trendRun-out .
 
@@ -287,7 +363,9 @@ ex:trendRun-in a semts:KnowledgeGenerationInput ;
 
 ex:trendRun-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:risingTrend ;
-    semts:wasDerivedFrom ex:trendRun-in .`],
+    semts:wasDerivedFrom ex:trendRun-in .
+
+ex:featurePipeline a prov:SoftwareAgent ; rdfs:label "feature pipeline 2.3" .`],
   'gs-validate': ['py', `# pip install pyshacl   (paths are relative to a clone of the repository)
 from pathlib import Path
 from rdflib import Graph
@@ -344,6 +422,252 @@ semts-esv:GridOutage a skos:Concept, semts:KnowledgeConcept ;
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge/energy> ;
     skos:prefLabel "Grid Outage"@en ;
     skos:definition "Unavailability of the electricity supply from the public grid."@en .`],
+  'pr-pattern': ['ttl', `# A graph names the SemTS version and the profiles it
+# follows (the profile IRIs are planned)
+<https://data.example.org/line2/graph> a dcat:Dataset ;
+    dcterms:conformsTo <https://w3id.org/semts/ontology/140>,
+        <https://w3id.org/semts/profile/sosa> .
+
+# Each profile is a module of its own, for example
+#   .../profile/sosa          declarations and alignments
+#   .../profile/sosa/shapes   shapes, used with the core`],
+  'pr-sosa': ['ttl', `@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+# Sketch of a planned profile; names are not final
+ex:run42 a semts:TimeSeriesSegment,
+        sosa:ObservationCollection ;
+    sosa:hasFeatureOfInterest ex:millingMachine7 ;
+    sosa:madeBySensor ex:accelerometer3 .
+
+# What the dimension measures
+ex:vibration a semts:DataDimension ;
+    sosa:observedProperty ex:vibrationVelocity .
+
+# Context knowledge on the machine, possible since 1.4
+ex:millingMachine7 a sosa:FeatureOfInterest ;
+    semts:commonContextKnowledge ex:defaultTemp .`],
+  'pr-dcatap': ['ttl', `# Sketch of a planned profile: the run of example 1,
+# published in a data portal
+ex:run42 a semts:TimeSeriesSegment ;
+    dcterms:title "Run 42, milling line 2"@en ;
+    dcterms:description "Spindle temperature and vibration"@en ;
+    dcterms:publisher ex:plantOperator ;
+    dcat:inSeries ex:line2-runs ;
+    dcat:distribution ex:run42-csv .
+
+ex:run42-csv dcterms:license
+        <https://creativecommons.org/licenses/by/4.0/> ;
+    dcat:mediaType
+        <https://www.iana.org/assignments/media-types/text/csv> .
+
+ex:line2-runs a dcat:DatasetSeries ;
+    dcterms:title "Milling runs, line 2"@en .`],
+  'pr-mls': ['ttl', `@prefix mlso-em: <http://w3id.org/mlso/vocab/evaluation_measure/> .
+
+# Sketch of a planned profile: a run with what is
+# needed to repeat it
+ex:training a semts:KnowledgeGenerationMethod ;  # an mls:Run
+    mls:executes ex:xgboost21 ;
+    mls:achieves ex:wearTask ;               # an mls:Task
+    mls:hasInput ex:maxDepth6, ex:trees300 . # its settings
+
+ex:xgboost21 a mls:Implementation ;
+    rdfs:label "xgboost 2.1 (Python)" ;
+    dcterms:hasVersion "2.1.0" .
+
+# The measure behind the F1 score of example 6
+ex:model-f1 mls:specifiedBy ex:macroF1 .
+ex:macroF1 a mls:EvaluationMeasure ;
+    rdfs:seeAlso mlso-em:mean_unweighted_f_measure .`],
+  'pt-allen': ['ttl', `# Assert the OWL-Time relation between the indexes, or the SemTS relation itself (example 1)
+ex:S1-idx time:intervalBefore ex:S2-idx .    # a reasoner infers ex:S1 semts:before ex:S2
+ex:run42-idx time:inside ex:P1-idx .         # ... ex:run42 semts:inside ex:P1
+ex:S1-idx time:before ex:P1-idx .            # ... ex:S1 semts:before ex:P1
+
+# Rejected by the shapes: S2 does not end before S1 begins
+ex:S2 semts:before ex:S1 .`],
+  'pt-values': { tabs: [['Turtle', 'ttl', `ex:slopeS1 semts:hasValue [ a semts:EmbeddedValue ;
+    semts:valueString "0.42" ;
+    semts:hasDatatype xsd:decimal ;            # or <http://qudt.org/vocab/datatype/FLOAT-DP>
+    semts:hasUnit unit:DEG_C-PER-MIN ] .
+
+# A value that refers to another resource
+ex:medoidA semts:hasValue [ a semts:EmbeddedValue ;
+    semts:valueString "https://example.org/building7/D1" ;
+    semts:hasDatatype xsd:anyURI ] .
+
+# Rejected by the shapes: no datatype, and a string that is not a decimal
+[ a semts:EmbeddedValue ; semts:valueString "0.42" ] .
+[ a semts:EmbeddedValue ; semts:valueString "abc" ; semts:hasDatatype xsd:decimal ] .`], ['SPARQL', 'sparql', `# Read the string with the datatype it declares
+SELECT ?k ?slope WHERE {
+  ?k semts:knowledgeConcept semts-dv:LinearSlope ;
+     semts:hasValue [ semts:valueString ?s ; semts:hasDatatype xsd:decimal ] .
+  BIND (xsd:decimal(?s) AS ?slope)
+  FILTER (?slope > 0.4)
+}
+
+# Turn an xsd:anyURI value back into a link
+SELECT ?medoid WHERE {
+  ?m semts:knowledgeConcept semts-dv:Medoid ;
+     semts:hasValue [ semts:valueString ?s ; semts:hasDatatype xsd:anyURI ] .
+  BIND (IRI(?s) AS ?medoid)
+}`]] },
+  'pt-groups': ['ttl', `# A whole made of parts (example 2): each part is a knowledge item of its own
+ex:trendS1 a semts:KnowledgeGroup ;
+    semts:knowledgeConcept semts-dv:LinearTrendTimewise ;
+    semts:groupKnowledge ex:slopeS1, ex:interceptS1 ;
+    semts:knowledgeGenerationEntity ex:trendRun .
+
+ex:interceptS1 a semts:SegmentDataCharacteristic ;
+    semts:knowledgeConcept semts-dv:LinearIntercept ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "61.3" ;
+        semts:hasDatatype xsd:decimal ; semts:hasUnit unit:DEG_C ] ;
+    semts:knowledgeGenerationEntity ex:trendRun .
+
+# A collection (example 4): members about different segments
+ex:clusterA a semts:KnowledgeGroup ;
+    semts:knowledgeConcept semts-dv:Cluster ;
+    semts:groupKnowledge ex:classD1, ex:classD2, ex:medoidA .`],
+  'pt-methods': { tabs: [['Turtle', 'ttl', `# An algorithm suggestion and one of its settings, grouped as a method configuration (example 6)
+ex:config a semts:KnowledgeGroup ;
+    semts:knowledgeConcept semts-gv:MethodConfiguration ;
+    semts:groupKnowledge ex:useXGBoost, ex:maxDepth6 ;
+    semts:knowledgeGenerationEntity ex:selection .
+
+ex:useXGBoost a semts:Algorithm ;
+    semts:knowledgeConcept semts-gv:AlgorithmRecommendation ;
+    mlso:hasAlgorithmType mlso-alg:XGBoost ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "XGBoost" ; semts:hasDatatype xsd:string ] ;
+    semts:knowledgeGenerationEntity ex:selection .
+
+ex:maxDepth6 a semts:Hyperparameter ;
+    semts:knowledgeConcept semts-gv:HyperparameterRecommendation ;
+    mls:specifiedBy ex:max_depth ;                   # an mls:HyperParameter
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "6" ; semts:hasDatatype xsd:integer ] ;
+    semts:knowledgeGenerationEntity ex:selection .
+
+# The generation entity is one run; ML-Schema detail is optional
+ex:training a semts:KnowledgeGenerationMethod ;
+    semts:knowledgeGenerationConcept semts-gv:ModelTraining ;
+    mls:executes ex:xgboost21 .                      # an mls:Implementation that implements the algorithm`], ['SPARQL', 'sparql', `# Knowledge generated by a run of an autoencoder: the run realizes the algorithm,
+# or executes an implementation of it
+SELECT ?knowledge ?run WHERE {
+  ?knowledge semts:knowledgeGenerationEntity ?run .
+  ?run (mls:realizes|mls:executes/mls:implements)/mlso:hasAlgorithmType
+       <http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder> .
+}`]] },
+  'pt-agents': { tabs: [['Turtle', 'ttl', `ex:trendRun prov:wasAssociatedWith ex:featurePipeline ;
+    prov:endedAtTime "2026-03-02T10:05:00Z"^^xsd:dateTime .          # recording time
+ex:featurePipeline a prov:SoftwareAgent ; rdfs:label "feature pipeline 2.3" .
+ex:reliabilityEngineer a prov:Person ; rdfs:label "reliability engineer" .
+
+# Validity time: the default temperature holds from 1 March 2025 on (example 7)
+ex:defaultTemp semts:validDuring [ a time:Interval ;
+    time:hasBeginning [ a time:Instant ;
+        time:inXSDDateTimeStamp "2025-03-01T00:00:00Z"^^xsd:dateTimeStamp ] ] .`], ['SPARQL', 'sparql', `# Context knowledge that is valid at a given time
+SELECT ?knowledge WHERE {
+  ?knowledge a semts:CommonContextKnowledge .
+  OPTIONAL { ?knowledge semts:validDuring/time:hasBeginning/time:inXSDDateTimeStamp ?b }
+  OPTIONAL { ?knowledge semts:validDuring/time:hasEnd/time:inXSDDateTimeStamp ?e }
+  FILTER ((!BOUND(?b) || xsd:dateTime(STR(?b)) <= "2026-03-02T09:00:00Z"^^xsd:dateTime)
+       && (!BOUND(?e) || "2026-03-02T09:00:00Z"^^xsd:dateTime < xsd:dateTime(STR(?e))))
+}`]] },
+  'pt-sources': ['ttl', `ex:defaultTemp a semts:CommonContextKnowledge, semts:ScenarioKnowledge ;
+    semts:knowledgeConcept semts-sv:Baseline ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "80" ;
+        semts:hasDatatype xsd:decimal ; semts:hasUnit unit:DEG_C ] ;
+    prov:wasDerivedFrom ex:handbookL2-s4-2 ;
+    semts:knowledgeGenerationEntity ex:handbook .
+
+ex:handbookL2-s4-2 a dcat:Resource ;
+    dcterms:title "Operating handbook line 2, section 4.2" ;
+    dcterms:isPartOf ex:handbookL2 .
+
+ex:handbook a semts:KnowledgeReasoning ;           # no semts:used
+    semts:knowledgeGenerationConcept semts-gv:ExpertAnnotation ;
+    prov:wasAssociatedWith ex:lineEngineer ;
+    semts:generated [ a semts:KnowledgeGenerationOutput ; semts:outputKnowledge ex:defaultTemp ] .`],
+  'pt-assess': { tabs: [['Turtle', 'ttl', `# The operator rejects the anomaly of example 10
+ex:falseAlarm a semts:ScenarioKnowledge ;
+    semts:knowledgeConcept semts-sv:ValidationOutcome ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "sensor reset, no anomaly" ;
+        semts:hasDatatype xsd:string ] ;
+    semts:knowledgeGenerationEntity ex:review7 .
+
+ex:rejects17 a semts:DirectedKnowledgeRelation ;
+    semts:knowledgeConcept semts-sv:Rejects ;
+    semts:knowledgeRelationSource ex:falseAlarm ;
+    semts:knowledgeRelationTarget ex:anomaly17 ;
+    semts:knowledgeGenerationEntity ex:review7 .
+
+ex:review7 a semts:KnowledgeReasoning ;
+    semts:knowledgeGenerationConcept semts-gv:ExpertValidation ;
+    prov:wasAssociatedWith ex:operator ;
+    prov:endedAtTime "2026-03-03T07:30:00Z"^^xsd:dateTime .   # required for assessments`], ['SPARQL', 'sparql', `# The current status of each assessed item: the concept of its latest assessment
+SELECT ?k ?status WHERE {
+  ?r a semts:DirectedKnowledgeRelation ;
+     semts:knowledgeRelationTarget ?k ;
+     semts:knowledgeConcept ?status ;
+     semts:knowledgeGenerationEntity/prov:endedAtTime ?t .
+  FILTER (?status IN (semts-sv:Validates, semts-sv:Rejects, semts-sv:Supersedes))
+  FILTER NOT EXISTS {
+    ?r2 semts:knowledgeRelationTarget ?k ;
+        semts:knowledgeConcept ?c2 ;
+        semts:knowledgeGenerationEntity/prov:endedAtTime ?t2 .
+    FILTER (?c2 IN (semts-sv:Validates, semts-sv:Rejects, semts-sv:Supersedes) && ?t2 > ?t)
+  }
+}`]] },
+  'pt-prov': { tabs: [['Turtle', 'ttl', `# For example 8, an OWL RL reasoner adds
+ex:bearingWear prov:wasGeneratedBy ex:run2 ;
+    semts:derivedFromInput ex:noisePeak .     # and so prov:wasDerivedFrom
+ex:run2 semts:usedInput ex:noisePeak .        # and so prov:used
+ex:noisePeak semts:derivedFromInput ex:S2 .`], ['SPARQL', 'sparql', `# The full lineage of a knowledge item, with a reasoner ...
+SELECT ?source WHERE { ex:wearOut prov:wasDerivedFrom+ ?source }
+
+# ... and without one, along the input and output nodes
+SELECT ?source WHERE {
+  ex:wearOut (^semts:outputKnowledge/semts:wasDerivedFrom/(semts:inputKnowledge|semts:inputDataReference))+ ?source
+}`]] },
+  'pt-directed': ['ttl', `ex:A semts:segmentKnowledge ex:pressureDrop .
+ex:B semts:segmentKnowledge ex:tempSpike .
+
+ex:pressureDrop a semts:SegmentPrediction ;
+    semts:knowledgeConcept semts-dv:Anomaly ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "pressure drop" ;
+        semts:hasDatatype xsd:string ] ;
+    semts:knowledgeGenerationEntity ex:lagAnalysis .
+# ex:tempSpike is written the same way
+
+ex:dropTriggersSpike a semts:DirectedKnowledgeRelation ;
+    semts:knowledgeConcept semts-sv:Triggers ;
+    semts:knowledgeRelationSource ex:pressureDrop ;
+    semts:knowledgeRelationTarget ex:tempSpike ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "PT5M" ;
+        semts:hasDatatype xsd:duration ] ;
+    semts:knowledgeGenerationEntity ex:lagAnalysis .`],
+  'pt-files': ['ttl', `# The first column of run42.csv holds the time; data columns count from 0 (example 1)
+ex:spindleTemp a semts:DataDimension ;
+    semts:dimensionPosition 0 ;
+    semts:columnName "spindle_temp_c" .
+
+# Sampling period of an ECG recording at 360 Hz, rounded (example 3)
+ex:S3 dcat:temporalResolution "PT0.002778S"^^xsd:duration .`],
+  'pt-derived': ['ttl', `# Normalised data is a new segment, derived from the raw one
+ex:run42-norm a semts:TimeSeriesSegment ;
+    prov:wasDerivedFrom ex:run42 ;
+    semts:segmentIndex ex:run42-idx ;
+    dcat:distribution ex:run42-norm-csv .
+
+# A resampled copy can be another distribution of the same segment
+ex:run42 dcat:distribution ex:run42-1min .
+ex:run42-1min a dcat:Distribution ;
+    dcat:temporalResolution "PT1M"^^xsd:duration ;
+    dcat:downloadURL <https://data.example.org/line2/run42-1min.csv> .`],
+  'pt-forecast': ['ttl', `ex:F1 a semts:ArtificialTimeSeriesSegment ;
+    prov:wasGeneratedBy ex:forecastRun ;
+    semts:segmentIndex ex:F1-idx ;
+    semts:segmentDimension ex:activePower ;
+    semts:segmentKnowledge ex:loadForecast .   # its referenced value points to the forecast file`],
 };
 
 const HERO_CAP = {
@@ -408,8 +732,10 @@ function renderCite() {
 function renderSnippets(root = document) {
   $$('[data-code]', root).forEach(el => {
     if (el.dataset.done) return; el.dataset.done = 1;
-    const [lang, code] = SNIPPETS[el.dataset.code];
-    el.appendChild(codeBox([{ label: { ttl: 'Turtle', py: 'Python', js: 'JavaScript' }[lang], code, lang }], { short: true }));
+    const s = SNIPPETS[el.dataset.code];
+    const names = { ttl: 'Turtle', py: 'Python', js: 'JavaScript', sparql: 'SPARQL' };
+    const tabs = s.tabs ? s.tabs.map(([label, lang, code]) => ({ label, lang, code })) : [{ label: names[s[0]], code: s[1], lang: s[0] }];
+    el.appendChild(codeBox(tabs, { short: !s.tabs }));
   });
   $$('[data-code="gs-query"] [role="tab"]').forEach(b => { b.textContent = 'SPARQL'; });
 }
@@ -456,7 +782,7 @@ function initArch() {
   $('#arch-copy').addEventListener('click', () => copyText(standaloneSVG()));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && archSel) { selectArch(null); history.replaceState(null, '', '#ontology'); } });
   const allen = Object.values(ONTO.props).filter(p => p.owlTime.length).length;
-  $('#arch-summary').innerHTML = `<span><strong>${Object.values(ONTO.classes).filter(c => !c.external).length}</strong> SemTS classes, plus classes reused from DCAT, OWL-Time, PROV-O, QUDT, ML-Schema and SKOS</span><span><strong>${Object.keys(ONTO.props).length}</strong> properties, ${allen} of them Allen interval relations</span><span><strong>${ONTO.shapes.length}</strong> SHACL node shapes</span>`;
+  $('#arch-summary').innerHTML = `<span><strong>${Object.values(ONTO.classes).filter(c => !c.external).length}</strong> SemTS classes, plus classes reused from DCAT, OWL-Time, PROV-O, QUDT, ML-Schema and SKOS</span><span><strong>${Object.values(ONTO.props).filter(p => !p.external).length}</strong> SemTS properties, ${allen} of them Allen interval relations</span><span><strong>${ONTO.shapes.length}</strong> SHACL node shapes</span>`;
   selectArch(null);
 }
 function standaloneSVG() {
@@ -464,6 +790,12 @@ function standaloneSVG() {
   $$('.sel, .hl', svg).forEach(x => x.classList.remove('sel', 'hl'));
   svg.classList.remove('dim');
   return '<?xml version="1.0" encoding="UTF-8"?>\n' + svg.outerHTML;
+}
+function targetsHTML(targets) {
+  if (!targets.length) return '<span class="muted">Used by other shapes</span>';
+  const codes = targets.map(t => `<code style="white-space:normal">${esc(t.replaceAll('semts:', ''))}</code>`);
+  if (codes.length <= 8) return codes.join('<br>');
+  return `${codes.slice(0, 3).join('<br>')}<details><summary>and ${codes.length - 3} more</summary>${codes.slice(3).join('<br>')}</details>`;
 }
 function shapesFor(curie) {
   return ONTO.shapes.filter(s => s.targets.some(t => t === curie || t.endsWith(' ' + curie)));
@@ -492,7 +824,7 @@ function selectArch(id, fromClick) {
   const list = arr => arr && arr.length ? `<ul class="termlist">${arr.map(x => `<li>${termChip(x.split(' ')[0]).replace('<a class="term"', '<a class="term"')}</li>`).join('')}</ul>` : '<span class="empty">None</span>';
   const exs = examplesUsing(id);
   if (c) {
-    h += `<h3>${esc(c.label || local(id))}${ARCH.nodes.find(n => n.id === id && n.isNew) ? ' <span class="badge-new">new in 1.3</span>' : ''}</h3><div class="iri">${esc(c.iri)}</div>`;
+    h += `<h3>${esc(c.label || local(id))}${ARCH.nodes.find(n => n.id === id && n.isNew) ? ` <span class="badge-new">new in ${NEW_IN()}</span>` : ''}</h3><div class="iri">${esc(c.iri)}</div>`;
     h += `<p style="font-size:15px">${esc(c.comment || '')}</p><dl>`;
     h += `<dt>Subclass of</dt><dd>${list(c.super)}</dd>`;
     if (c.sub.length) h += `<dt>Subclasses</dt><dd>${list(c.sub)}</dd>`;
@@ -503,7 +835,7 @@ function selectArch(id, fromClick) {
     if (c.incoming.length) h += `<dt>Range of</dt><dd>${list(c.incoming)}</dd>`;
   } else if (p) {
     const chars = [p.kind.replace('Property', ' property'), ...p.characteristics.map(x => x.replace(/([a-z])([A-Z])/, '$1 $2').toLowerCase()), p.chain.length && 'property chain'].filter(Boolean).join(', ');
-    h += `<h3>${esc(p.label || local(id))}</h3><div class="iri">${esc(p.iri)}</div><p style="font-size:15px">${esc(p.comment || '')}</p><dl>`;
+    h += `<h3>${esc(p.label || local(id))}${ARCH.edges.find(e => (e.prop || e.id) === id && e.isNew) ? ` <span class="badge-new">new in ${NEW_IN()}</span>` : ''}</h3><div class="iri">${esc(p.iri)}</div><p style="font-size:15px">${esc(p.comment || '')}</p><dl>`;
     h += `<dt>Kind</dt><dd>${esc(chars)}</dd>`;
     h += `<dt>Domain</dt><dd>${p.domain.length ? p.domain.map(d => exprHTML(d)).join(' ') : '<span class="empty">Not declared</span>'}</dd>`;
     h += `<dt>Range</dt><dd>${p.range.length ? p.range.map(d => exprHTML(d)).join(' ') : '<span class="empty">Not declared</span>'}</dd>`;
@@ -714,22 +1046,25 @@ function usage(c) {
   const a = ancestors(c.id); a.add(c.id);
   const has = x => a.has(x);
   if (has('semts-gv:MethodKnowledge')) {
+    if (c.id === 'semts-gv:MethodConfiguration') return `ex:S1 semts:segmentKnowledge ex:config .\n\nex:config a semts:KnowledgeGroup ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:groupKnowledge ex:algorithm, ex:setting1, ex:setting2 ;   # a semts:Algorithm and semts:Hyperparameter items\n    semts:knowledgeGenerationEntity ex:run .`;
     const cls = c.id === 'semts-gv:AlgorithmRecommendation' ? 'semts:Algorithm' : c.id === 'semts-gv:HyperparameterRecommendation' ? 'semts:Hyperparameter' : 'semts:MethodKnowledge';
-    const extra = cls === 'semts:Algorithm' ? '    mlso:hasAlgorithmType <http://w3id.org/mlso/vocab/ml_algorithm/XGBoost> ;\n' : cls === 'semts:Hyperparameter' ? '    semts:title "max_depth" ;\n' : '';
-    return `ex:S1 semts:segmentKnowledge ex:k .\n\nex:k a ${cls} ;\n    semts:knowledgeConcept ${c.id} ;\n${extra}    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "…" ] ;\n    semts:knowledgeGenerationEntity ex:run .`;
+    const extra = cls === 'semts:Algorithm' ? '    mlso:hasAlgorithmType <http://w3id.org/mlso/vocab/ml_algorithm/XGBoost> ;\n' : cls === 'semts:Hyperparameter' ? '    mls:specifiedBy ex:max_depth ;   # an mls:HyperParameter\n' : '';
+    const val = cls === 'semts:Algorithm' ? '"XGBoost" ; semts:hasDatatype xsd:string' : cls === 'semts:Hyperparameter' ? '"6" ; semts:hasDatatype xsd:integer' : '"…" ; semts:hasDatatype xsd:string';
+    return `ex:S1 semts:segmentKnowledge ex:k .\n\nex:k a ${cls} ;\n    semts:knowledgeConcept ${c.id} ;\n${extra}    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString ${val} ] ;\n    semts:knowledgeGenerationEntity ex:run .`;
   }
+  if (has('semts-gv:InputRole')) return `ex:run semts:used ex:run-in .\n\nex:run-in a semts:KnowledgeGenerationInput ;\n    semts:inputDataReference ex:S1 ;\n    semts:inputRole ${c.id} .`;
   if (c.scheme === 'gv') {
     const cls = has('semts-gv:ComparisonBasedGeneration') ? 'semts:KnowledgeComparisonMeasure' : has('semts-gv:ReasoningBasedGeneration') ? 'semts:KnowledgeReasoning' : has('semts-gv:MethodBasedGeneration') ? 'semts:KnowledgeGenerationMethod' : 'semts:KnowledgeGenerationEntity';
-    return `ex:run a ${cls} ;\n    semts:knowledgeGenerationConcept ${c.id} ;\n    semts:used ex:run-in ;\n    semts:generated ex:run-out .`;
+    return `ex:run a ${cls} ;\n    semts:knowledgeGenerationConcept ${c.id} ;\n    prov:wasAssociatedWith ex:agent ;   # a prov:Person, prov:SoftwareAgent or prov:Organization\n    prov:endedAtTime "2026-03-02T10:00:00Z"^^xsd:dateTime ;\n    semts:used ex:run-in ;\n    semts:generated ex:run-out .`;
   }
-  if (c.scheme === 'qv') return `ex:knowledge semts:knowledgeQualityMeasure ex:q .\n\nex:q a semts:KnowledgeQualityMeasure ;\n    semts:qualityMeasureConcept ${c.id} ;\n    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.9" ] .`;
+  if (c.scheme === 'qv') return `ex:knowledge semts:knowledgeQualityMeasure ex:q .\n\nex:q a semts:KnowledgeQualityMeasure ;\n    semts:qualityMeasureConcept ${c.id} ;\n    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.9" ; semts:hasDatatype xsd:decimal ] .`;
   const directed = has('semts-sv:DirectedRelationship') || has('semts-dv:Causality') || has('semts-dv:ConditionRelation') || has('semts-dv:AssociationRule');
   const undirected = has('semts-sv:UndirectedRelationship');
   const gen = '    semts:knowledgeGenerationEntity ex:run .';
   if (directed) return `ex:r a semts:DirectedKnowledgeRelation ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:knowledgeRelationSource ex:k1 ;\n    semts:knowledgeRelationTarget ex:k2 ;\n${gen}`;
   if (undirected) return `ex:r a semts:UndirectedKnowledgeRelation ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:knowledgeRelationParticipant ex:k1, ex:k2 ;\n${gen}`;
-  if (c.scheme === 'sv' || c.scheme === 'msv') return `ex:S1 semts:segmentKnowledge ex:k .\n\nex:k a semts:ScenarioKnowledge ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "…" ] ;\n${gen}`;
-  const val = '    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "…" ] ;\n';
+  if (c.scheme === 'sv' || c.scheme === 'msv') return `ex:S1 semts:segmentKnowledge ex:k .\n\nex:k a semts:ScenarioKnowledge ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "…" ; semts:hasDatatype xsd:string ] ;\n${gen}`;
+  const val = '    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "…" ; semts:hasDatatype xsd:string ] ;\n';
   if (has('semts-dv:SegmentGroup') || c.id === 'semts-dv:Clustering') return `ex:g a semts:KnowledgeGroup ;\n    semts:knowledgeConcept ${c.id} ;\n    semts:groupKnowledge ex:member1, ex:member2 ;\n${gen}`;
   if (has('semts-dfx:DetailedTimeSeriesFeature') || has('semts-dv:SegmentDataCharacteristic')) {
     return `ex:S1 semts:segmentKnowledge ex:k .\n\nex:k a semts:SegmentDataCharacteristic ;\n    semts:knowledgeConcept ${c.id} ;\n${val}${gen}`;
@@ -752,7 +1087,7 @@ function initExamples() {
   EXAMPLES.forEach((e, i) => {
     const art = document.createElement('article'); art.className = 'example'; art.id = 'ex-' + e.slug;
     const dep = e.deps ? EXAMPLES.find(x => x.slug === e.deps) : null;
-    art.innerHTML = `<div class="ex-top"><span class="ex-num">Example ${i + 1}</span><h2>${esc(e.title)}</h2>${e.isNew ? '<span class="badge-new">new in 1.3</span>' : ''}</div>
+    art.innerHTML = `<div class="ex-top"><span class="ex-num">Example ${i + 1}</span><h2>${esc(e.title)}</h2>${e.isNew ? `<span class="badge-new">new in ${NEW_IN()}</span>` : ''}</div>
       <div class="tags">${e.layers.map(l => `<span class="tag" style="--c:${LAYER[l][0]};--t:${LAYER[l][1]}">${LAYER[l][2]}</span>`).join('')}</div>
       <p class="prose" style="font-size:16.5px">${e.sum}</p>
       ${dep ? `<p class="depends">Builds on the graph of <a href="#ex-${dep.slug}">example ${EXAMPLES.indexOf(dep) + 1}, ${esc(dep.title)}</a>.</p>` : ''}
@@ -837,8 +1172,8 @@ function renderSpec() {
   const m = ONTO.meta;
   const byLabel = (a, b) => (a.label || a.id).localeCompare(b.label || b.id);
   const cls = Object.values(ONTO.classes).sort((a, b) => (a.external - b.external) || byLabel(a, b));
-  const ops = Object.values(ONTO.props).filter(p => p.kind === 'ObjectProperty').sort(byLabel);
-  const dps = Object.values(ONTO.props).filter(p => p.kind === 'DatatypeProperty').sort(byLabel);
+  const ops = Object.values(ONTO.props).filter(p => p.kind === 'ObjectProperty').sort((a, b) => (a.external - b.external) || byLabel(a, b));
+  const dps = Object.values(ONTO.props).filter(p => p.kind === 'DatatypeProperty').sort((a, b) => (a.external - b.external) || byLabel(a, b));
   const aps = Object.values(ONTO.annotations).sort((a, b) => (a.external - b.external) || byLabel(a, b));
   const inds = Object.values(ONTO.individuals).sort(byLabel);
   const link = (u, t) => `<a href="${esc(u)}">${esc(t || u)}</a>`;
@@ -861,7 +1196,7 @@ function renderSpec() {
     ['Cite as', esc(m.citation).replace(/(https:\/\/doi\.org\/\S+)/, '<a href="$1">$1</a>') + ' <a href="#cite">BibTeX</a>'],
     ['Visualisation', `<a href="#ontology">Architecture diagram</a>` + (m.depiction ? ` (<a href="${esc(m.depiction)}">SVG</a>)` : '') + `, <a href="#spec-vowl-h">WebVOWL graph</a>`],
     ['Shapes', `<a href="#validation">${ONTO.shapes.length} SHACL node shapes</a>`],
-    ['Earlier versions', m.previous.map(v => `${esc(v.version)}: <a href="${root}${esc(v.docs)}">WIDOCO documentation</a>${v.webvowl ? `, <a href="${root}${esc(v.webvowl)}">WebVOWL</a>` : ''}${v.oops ? `, <a href="${root}${esc(v.oops)}">OOPS! evaluation</a>` : ''}`).join('<br>')],
+    ['Earlier versions', m.previous.map(v => `${esc(v.version)}: <a href="${root}${esc(v.docs)}">${v.kind === 'widoco' ? 'WIDOCO documentation' : 'Documentation'}</a>${v.webvowl ? `, <a href="${root}${esc(v.webvowl)}">WebVOWL</a>` : ''}${v.oops ? `, <a href="${root}${esc(v.oops)}">OOPS! evaluation</a>` : ''}`).join('<br>')],
     ['Provenance of this page', `Generated by <code>tools/build.py</code> from <a href="${REPO}/blob/main/ontology/current/ontology.ttl">ontology/current/ontology.ttl</a> (modified ${esc(m.modified)})`],
   ].filter(r => r[1]);
   $('#spec-meta').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
@@ -886,11 +1221,11 @@ function renderSpec() {
 }
 function renderShapes() {
   const groups = [
-    ['Segments and time', /Segment|Interval|PartOf|IndexConsistency/],
-    ['Knowledge', /^semts:(Knowledge|DataKnowledge|Scenario|Method|CommonContext|KnowledgeGroup|KnowledgeMulti|SegmentRelation|ModelInstance|KnowledgeRelation|Directed|Undirected|KnowledgeConcept)(?!.*Disjoint)/],
-    ['Generation and provenance', /KnowledgeGeneration(?!.*Disjoint)/],
+    ['Segments and time', /Segment|Interval|PartOf|Parent|IndexConsistency|Instant|ValidDuring|Validity|AllenTimeBasis/],
+    ['Knowledge', /^semts-sh:(Knowledge|DataKnowledge|Scenario|Method|CommonContext|KnowledgeGroup|KnowledgeMulti|SegmentRelation|ModelInstance|KnowledgeRelation|Directed|Undirected|KnowledgeConcept|Algorithm|Hyperparameter)(?!.*Disjoint)/],
+    ['Generation and provenance', /KnowledgeGeneration|Assessment|KnowledgeSource(?!.*Disjoint)/],
     ['Quality', /Quality/],
-    ['Values, units and dimensions', /Value|Unit|Datatype|DataDimension/],
+    ['Values, units and dimensions', /Value|Unit|Datatype|DataDimension|Title|Description/],
     ['Disjointness', /Disjoint/],
   ];
   const used = new Set(); const out = [];
@@ -903,10 +1238,11 @@ function renderShapes() {
   groups.forEach(([name], gi) => {
     let list = buckets[gi]; if (!list.length) return;
     const allen = list.filter(s => /IndexConsistency/.test(s.id));
+    const owlTime = allen.filter(s => /^semts-sh:Time/.test(s.id));
     list = list.filter(s => !/IndexConsistency/.test(s.id));
     h += `<h2 style="font-size:23px;margin:28px 0 10px">${esc(name)} <span class="muted small" style="font-weight:400">${list.length + allen.length} shapes</span></h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:30%">Shape</th><th style="width:22%">Applies to</th><th>Checks</th></tr></thead><tbody>`;
-    list.forEach(s => { h += `<tr><td><code style="white-space:normal">${esc(local(s.id))}</code></td><td>${s.targets.map(t => `<code style="white-space:normal">${esc(t.replaceAll('semts:', ''))}</code>`).join('<br>') || '<span class="muted">Used by other shapes</span>'}</td><td>${s.messages.length ? `<ul class="msgs" style="margin:0;padding-left:16px">${s.messages.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '<span class="muted">Structural shape without messages</span>'}</td></tr>`; });
-    if (allen.length) h += `<tr><td><code>…IndexConsistencyShape</code> (${allen.length})</td><td>Subjects of the ${allen.length} Allen relations</td><td>The related node is a segment, and the relation is backed by the matching OWL-Time relation between the two segment indexes, for example <code>semts:before</code> by <code>time:intervalBefore</code>.</td></tr>`;
+    list.forEach(s => { h += `<tr><td><code style="white-space:normal">${esc(local(s.id))}</code>${s.warning ? ' <span class="warn-tag">warning</span>' : ''}</td><td>${targetsHTML(s.targets)}</td><td>${s.messages.length ? `<ul class="msgs" style="margin:0;padding-left:16px">${s.messages.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '<span class="muted">Structural shape without messages</span>'}</td></tr>`; });
+    if (allen.length) h += `<tr><td><code>…IndexConsistencyShape</code> (${allen.length})</td><td>Subjects of the ${allen.length - owlTime.length} SemTS Allen relations and of the ${owlTime.length} OWL-Time relations between segment indexes</td><td>The related node is a segment, and the asserted relation holds for the bounds of the two indexes, for example for <code>semts:before</code> and <code>time:intervalBefore</code>: A ends before B begins. Instants count as intervals whose beginning and end are their own position. See <a href="#pt-time">Relate segments in time</a>.</td></tr>`;
     h += '</tbody></table></div>';
   });
   $('#shape-groups').innerHTML = h;
@@ -947,6 +1283,7 @@ function renderChanges() {
     <ul class="diff">${x.removed.map(r => diffLine(r, 'del')).join('')}${x.added.map(a => diffLine(a, 'add')).join('')}</ul></details>`).join('');
   $('#chg-counts').textContent = `${ch.added.length} terms added, ${ch.removed.length} removed, ${ch.modified.length} changed`;
   const root = SNAPSHOT ? '../../../' : '';
+  const c130 = $('#chg-130'); if (c130) c130.setAttribute('href', root + 'ontology/versioned/130/index.html#changes');
   const prev = ONTO.meta.previous;
   $('#chg-earlier').innerHTML = prev.map((v, i) => `<tr><td><strong>${esc(v.version)}</strong></td><td style="white-space:nowrap">${esc(v.date || '')}</td>
     <td>${v.changes ? `<a href="${root}${esc(v.changes)}">Changes from ${esc(prev[i + 1] ? prev[i + 1].version : 'the previous version')}</a>` : '<span class="muted">First published version</span>'}</td>
@@ -968,6 +1305,7 @@ const INIT = {
   contact: () => initContact(),
   changes: () => renderChanges(),
   validation: () => renderShapes(),
+  patterns: () => { $('#pt-toc').innerHTML = $$('[data-page="patterns"] h2.spec-h[id]').map(h => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join(''); },
 };
 function renderConceptCount() {
   $$('[data-concept-count]').forEach(el => { el.textContent = `${Object.keys(VOCAB.concepts).length} SKOS concepts in ${VOCAB.schemes.length} modules`; });
@@ -987,6 +1325,7 @@ function route() {
   if (ALIASES[h]) h = ALIASES[h];
   let page = h, after = null;
   if (ROUTES.some(r => r.id === h)) { /* plain page */ }
+  else if (h.startsWith('pt-')) { page = 'patterns'; after = () => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }; }
   else if (h.startsWith('term-') || h.startsWith('spec-')) { page = 'reference'; after = () => { const el = document.getElementById(h); if (el) { el.scrollIntoView(); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); } }; }
   else if (h.startsWith('ex-')) { page = 'examples'; after = () => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }; }
   else if (h.startsWith('concept-')) { page = 'vocabularies'; after = () => { const id = curieFromHash(h); const go = () => { selectConcept(id, false); $('#browser').scrollIntoView(); }; VOCAB ? go() : (pendingConcept = go); }; }
@@ -1015,7 +1354,7 @@ function boot() {
   const vt = $('.version'); if (vt && ONTO.meta.version) vt.textContent = 'Ontology ' + ONTO.meta.version;
   buildNav(); renderDocsNav(); renderTermLists(); renderApps(); renderCite(); renderSnippets();
   $$('[data-count="classes"]').forEach(e => { e.textContent = Object.values(ONTO.classes).filter(c => !c.external).length; });
-  $$('[data-count="props"]').forEach(e => { e.textContent = Object.keys(ONTO.props).length; });
+  $$('[data-count="props"]').forEach(e => { e.textContent = Object.values(ONTO.props).filter(p => !p.external).length; });
   window.addEventListener('hashchange', route);
   route();
   fetch('data/vocab.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(v => {

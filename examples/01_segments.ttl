@@ -41,23 +41,34 @@ ex:S2-idx a time:Interval ;
 
 # A single data point is a segment with an instant as its index
 ex:P1 a semts:TimeSeriesSegment ;
-    semts:segmentIndex [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:12:30Z"^^xsd:dateTimeStamp ] ;
+    semts:segmentIndex ex:P1-idx ;
     semts:segmentDimension ex:vibration ;
     semts:isPartOf ex:run42 ;
     dcat:distribution ex:run42-csv .
 
-# Dimensions carry units (QUDT) and their column position
+ex:P1-idx a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:12:30Z"^^xsd:dateTimeStamp .
+
+# OWL-Time relations also relate instants: a reasoner infers
+# ex:run42 semts:inside ex:P1 and ex:S1 semts:before ex:P1 from these two statements
+ex:run42-idx time:inside ex:P1-idx .
+ex:S1-idx time:before ex:P1-idx .
+
+# Dimensions carry units (QUDT), their column in the file and titles in several languages.
+# Positions count the data columns from 0, without the time column.
 ex:spindleTemp a semts:DataDimension ;
-    semts:title "Spindle temperature" ;
-    semts:dimensionPosition "1"^^xsd:int ;
+    semts:title "spindle temperature"@en, "Spindeltemperatur"@de ;
+    semts:columnName "spindle_temp_c" ;
+    semts:dimensionPosition 0 ;
     semts:hasUnit unit:DEG_C .
 
 ex:vibration a semts:DataDimension ;
-    semts:title "Vibration velocity (RMS)" ;
-    semts:dimensionPosition "2"^^xsd:int ;
+    semts:title "vibration velocity (RMS)"@en, "Schwinggeschwindigkeit (RMS)"@de ;
+    semts:columnName "vibration_rms_mm_s" ;
+    semts:dimensionPosition 1 ;
     semts:hasUnit unit:MilliM-PER-SEC .
 
-# The raw data stays where it is, and SemTS points to it with DCAT
+# The raw data stays where it is, and SemTS points to it with DCAT.
+# Its first column holds the timestamps.
 ex:run42-csv a dcat:Distribution ;
     dcat:downloadURL <https://data.example.org/line2/run42.csv> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .

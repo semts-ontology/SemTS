@@ -1,0 +1,1037 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:abstract a owl:AnnotationProperty .
+
+dcterms:bibliographicCitation a owl:AnnotationProperty .
+
+dcterms:contributor a owl:AnnotationProperty .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:publisher a owl:AnnotationProperty .
+
+dcterms:references a owl:AnnotationProperty .
+
+dcterms:rights a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:example a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+dc:contributor a owl:AnnotationProperty .
+
+foaf:depiction a owl:AnnotationProperty .
+
+foaf:image a owl:AnnotationProperty .
+
+foaf:logo a owl:AnnotationProperty .
+
+foaf:maker a owl:AnnotationProperty .
+
+foaf:mbox a owl:AnnotationProperty .
+
+foaf:name a owl:AnnotationProperty .
+
+foaf:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:isDefinedBy <http://xmlns.com/foaf/0.1/> .
+
+schema:citation a owl:AnnotationProperty .
+
+semts: a owl:Ontology ;
+    rdfs:label "Semantic Time Series"@en ;
+    dc:contributor "Christian Beecks"@en,
+        "Christoph Lange-Bever"@en,
+        "Diego Collarana"@en,
+        "Rohit A. Deshmukh"@en,
+        "Stefan Decker"@en ;
+    dcterms:abstract "SemTS is an ontology to semantically structure insights gained from multivariate time series analyses combined with domain-specific information. The concept of SemTS constitutes a specification of informative data points or intervals within time series data, further referred to as segments. Any segment comprises characteristic knowledge associated with the covered time interval. Examples of such knowledge range from common time series features and structural particularities, such as anomalies or motifs, to a priori information provided by domain experts. A classification and semantic representation of this knowledge enables organized reusability and effective propagation."@en ;
+    dcterms:bibliographicCitation "Graß, A., Deshmukh, R. A., Lange, C., Collarana, D., Beecks, C., Decker, S. (2026). SemTS: Ontology and Vocabularies for the Semantic Categorization of Time Series Knowledge. In: The Semantic Web. 23rd European Semantic Web Conference, ESWC 2026, Proceedings, Part II. Lecture Notes in Computer Science, vol. 16550, pp. 172-190. Springer, Cham. https://doi.org/10.1007/978-3-032-25159-6_10"@en ;
+    dcterms:created "2024-12-13"^^xsd:date ;
+    dcterms:creator <https://w3id.org/semts/agent/alexander-grass> ;
+    dcterms:description "SemTS is an ontology designed to identify and describe segments within time series data, which are specific data points or intervals that can overlap. These segments encompass characteristic knowledge about the time interval they cover, including common time series features, structural anomalies, motifs, or information provided by domain experts. By classifying and semantically representing this knowledge, SemTS promotes organized reusability and efficient propagation, potentially reducing resource expenditure while enhancing future analyses. It employs established semantic approaches. Examples are DCAT to reference associated time series data, OWL-Time to define the index structure of time series data and segments or ML-Schema to expand the expressiveness regarding data analysis task information. SemTS's design involves categorizing time series knowledge and mapping it to specific intervals and dimensions of time series data. It introduces a class called TimeSeriesSegment to model these segments, extending the DCAT Dataset class to enable segments to be part of other segments. This structure allows for the association of knowledge, such as anomalies, with particular intervals or data points. Temporal indexes reuse OWL-Time temporal entities, while dimensional details are represented by DataDimension. Concepts for knowledge, generation and quality are provided by modular SKOS vocabularies: a stable core per knowledge area plus extension modules. The segment-wise consideration of knowledge indirectly serves as an index structure, linking meaningful time series data with categorized knowledge. At the highest level of abstraction, time series knowledge is divided into three categories: DataKnowledge, ScenarioKnowledge, and MethodKnowledge. DataKnowledge refers to insights extracted directly from the data or through analytical methods, such as class membership from time series clustering. ScenarioKnowledge describes verified contexts, including data annotations or domain-specific process knowledge, often equating to expert-provided a priori information and can also define facts derived from inferred knowledge. MethodKnowledge encompasses effective analytical method presets or mathematical/logical equivalents of established process information. Knowledge groups and knowledge relations organise and connect knowledge items of all three categories, and common context knowledge holds for a machine, a process or a site rather than for a stretch of data."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
+    dcterms:publisher <https://w3id.org/semts/agent/alexander-grass> ;
+    dcterms:references <https://github.com/dtai-kg/MLSO>,
+        <https://ml-schema.github.io/documentation/>,
+        <https://www.qudt.org/doc/DOC_SCHEMA-QUDT.html>,
+        <https://www.w3.org/TR/owl-time/>,
+        <https://www.w3.org/TR/prov-o/>,
+        <https://www.w3.org/TR/skos-reference/>,
+        <https://www.w3.org/TR/vocab-dcat-3/> ;
+    dcterms:rights "CC BY 4.0"@en ;
+    dcterms:title "The Semantic Time Series Ontology" ;
+    vann:preferredNamespacePrefix "semts" ;
+    vann:preferredNamespaceUri "https://w3id.org/semts/ontology#" ;
+    owl:imports <http://www.w3.org/2006/time>,
+        <http://www.w3.org/ns/dcat>,
+        <http://www.w3.org/ns/prov-o#> ;
+    owl:priorVersion <https://w3id.org/semts/ontology/130#> ;
+    owl:versionIRI <https://w3id.org/semts/ontology/140#> ;
+    owl:versionInfo "1.4.0" ;
+    foaf:depiction <https://raw.githubusercontent.com/semts-ontology/SemTS/refs/heads/main/assets/images/semts_architecture_1.4.0.svg> ;
+    foaf:logo <https://raw.githubusercontent.com/semts-ontology/SemTS/78047e27e691f5ac7878d93bec2f25ab514bd06d/assets/images/logo.png> ;
+    foaf:maker <https://w3id.org/semts/agent/alexander-grass> ;
+    schema:citation <https://doi.org/10.1007/978-3-032-25159-6_10> .
+
+semts:Algorithm a owl:Class ;
+    rdfs:label "Algorithm"@en ;
+    rdfs:comment "An algorithm suggested for the linked segments. Each suggestion is its own individual; mlso:hasAlgorithmType names the algorithm. The value holds only an identifier of the algorithm. Suggested parameter values are separate semts:Hyperparameter items, grouped with the algorithm in a semts:KnowledgeGroup whose concept is a method configuration. As an mls:Algorithm, a suggestion can optionally be described further with ML-Schema, for example by an mls:Implementation that implements it."@en ;
+    rdfs:subClassOf mls:Algorithm,
+        semts:MethodKnowledge ;
+    owl:disjointWith semts:Hyperparameter .
+
+semts:ModelInstance a owl:Class ;
+    rdfs:label "Model Instance"@en ;
+    rdfs:comment "This class describes a trained model in the traditional machine learning sense. It inherits from mls:Model and serves as a knowledge entity for subsequent predictions."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom semts:KnowledgeGenerationMethod ;
+            owl:onProperty semts:knowledgeGenerationEntity ],
+        mls:Model,
+        semts:DataKnowledge ;
+    owl:disjointWith semts:SegmentDataCharacteristic,
+        semts:SegmentPrediction,
+        semts:SegmentRelation .
+
+semts:after a owl:ObjectProperty ;
+    rdfs:label "after"@en ;
+    rdfs:comment "Allen relation 'after' between two segments A and B: A starts after B ends. Inverse of before. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:after, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:before ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:after [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:after .
+
+semts:commonContextKnowledge a owl:ObjectProperty ;
+    rdfs:label "common context knowledge"@en ;
+    rdfs:comment "Links a segment, or another entity that segments describe, to context knowledge that is relevant under its conditions without being a statement about it. The property has no domain so that application profiles can attach context knowledge to such entities; in the core it is used on segments."@en ;
+    rdfs:range semts:CommonContextKnowledge ;
+    owl:propertyDisjointWith semts:multiSegmentKnowledge,
+        semts:segmentKnowledge .
+
+semts:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    rdfs:comment "Allen relation 'contains' between two segments A and B: B lies strictly within A. Inverse of during. A reasoner infers it when the matching OWL-Time relation, time:intervalContains, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:during ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalContains [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalContains .
+
+semts:correspondingOwlTimeRelation a owl:AnnotationProperty ;
+    rdfs:label "corresponding OWL-Time relation"@en ;
+    rdfs:comment "Links a SemTS Allen relation to the OWL-Time relation between segment indexes from which it follows through its property chain. The SemTS relations are deliberately not sub-properties of the OWL-Time relations: segments are datasets, not temporal entities. Most relations correspond to an OWL-Time interval relation and therefore relate segments whose index is a bounded time:Interval. before and after correspond to time:before and time:after, which also relate instants, and inside corresponds to time:inside, from an interval to an instant, so these three also relate point segments."@en .
+
+semts:datasetColumnIndex a owl:DatatypeProperty ;
+    rdfs:label "dataset column index"@en ;
+    rdfs:comment "Specifies the column index of a time series segment within a data file or database, in case a source contains multiple time series (e.g. nested dataframes). Counted from 0."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range xsd:nonNegativeInteger .
+
+semts:datasetRowIndex a owl:DatatypeProperty ;
+    rdfs:label "dataset row index"@en ;
+    rdfs:comment "Specifies the row index of a time series segment within a data file or database, in case a source contains multiple time series (e.g. nested dataframes). Counted from 0."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range xsd:nonNegativeInteger .
+
+semts:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Can be used to optionally add a description to an entity of the domain. Descriptions may carry a language tag; the shapes allow at most one description per language and at most one without a tag."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( semts:DataDimension semts:Knowledge semts:KnowledgeGenerationEntity semts:KnowledgeGenerationIO semts:KnowledgeQualityMeasure semts:TimeSeriesSegment semts:Value ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso dcterms:description ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+semts:dimensionPosition a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "dimension position"@en ;
+    rdfs:comment "Position of the dimension among the data columns, counted from 0, without the time column or index."@en ;
+    rdfs:domain semts:DataDimension ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+semts:equals a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "equals"@en ;
+    rdfs:comment "Allen relation 'equals' between two segments A and B: A and B have the same beginning and the same end. Symmetric. A reasoner infers it when the matching OWL-Time relation, time:intervalEquals, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalEquals [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalEquals .
+
+semts:finishedBy a owl:ObjectProperty ;
+    rdfs:label "finished by"@en ;
+    rdfs:comment "Allen relation 'finished by' between two segments A and B: A and B end together, and B starts after A. Inverse of finishes. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:finishes ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalFinishedBy [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalFinishedBy .
+
+semts:hasDatatype a owl:ObjectProperty ;
+    rdfs:label "has datatype"@en ;
+    rdfs:comment "The datatype of a value or data dimension: a QUDT datatype or an XML Schema datatype. An embedded value has exactly one, and its value string must fit it. XML Schema datatype IRIs such as xsd:double used as objects are fine for RDF, SPARQL and SHACL but are outside OWL 2 DL, which does not allow them as individuals; the SHACL shapes check the allowed values instead of a range."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( semts:DataDimension semts:EmbeddedValue semts:ReferencedValue ) ] .
+
+semts:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has unit"@en ;
+    rdfs:comment "Assigns a qudt:Unit instance (for example from http://qudt.org/vocab/unit/) to a DataDimension or to an instance of a Value subclass."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( semts:DataDimension semts:EmbeddedValue semts:ReferencedValue ) ] ;
+    rdfs:range qudt:Unit .
+
+semts:inputDataReference a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "input data reference"@en ;
+    rdfs:comment "Defines the relation from a Knowledge Generation Input to a Time Series Segment and thus to metadata which specifies the underlying data."@en ;
+    rdfs:domain semts:KnowledgeGenerationInput ;
+    rdfs:range semts:TimeSeriesSegment ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:inputKnowledge a owl:ObjectProperty ;
+    rdfs:label "input knowledge"@en ;
+    rdfs:comment "Similar to the Input Data Reference, this relation defines all the knowledge associated with the input of a Knowledge Generation Entity."@en ;
+    rdfs:domain semts:KnowledgeGenerationInput ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:knowledgeQualityMeasure a owl:ObjectProperty ;
+    rdfs:label "knowledge quality measure"@en ;
+    rdfs:comment "Allows to assign a quality measure to instantiated knowledge."@en ;
+    rdfs:domain semts:Knowledge ;
+    rdfs:range semts:KnowledgeQualityMeasure ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:meets a owl:ObjectProperty ;
+    rdfs:label "meets"@en ;
+    rdfs:comment "Allen relation 'meets' between two segments A and B: A ends exactly when B starts. Inverse of metBy. A reasoner infers it when the matching OWL-Time relation, time:intervalMeets, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:metBy ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalMeets [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalMeets .
+
+semts:overlappedBy a owl:ObjectProperty ;
+    rdfs:label "overlapped by"@en ;
+    rdfs:comment "Allen relation 'overlapped by' between two segments A and B: B starts before A and ends while A is going on. Inverse of overlaps. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlappedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:overlaps ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalOverlappedBy [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalOverlappedBy .
+
+semts:startedBy a owl:ObjectProperty ;
+    rdfs:label "started by"@en ;
+    rdfs:comment "Allen relation 'started by' between two segments A and B: A and B start together, and B ends before A. Inverse of starts. A reasoner infers it when the matching OWL-Time relation, time:intervalStartedBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:inverseOf semts:starts ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalStartedBy [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalStartedBy .
+
+semts:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:comment "Can be used to optionally add a title to an entity of the domain. Titles may carry a language tag; the shapes allow at most one title per language and at most one without a tag."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( semts:DataDimension semts:Knowledge semts:KnowledgeGenerationEntity semts:KnowledgeGenerationIO semts:KnowledgeQualityMeasure semts:TimeSeriesSegment semts:Value ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso dcterms:title ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+semts:columnName a owl:DatatypeProperty ;
+    rdfs:label "column name"@en ;
+    rdfs:comment "The column header of the dimension in a file, or the name of its field in a database or time series database. When both a column name and a dimension position are given, the name takes precedence."@en ;
+    rdfs:domain semts:DataDimension ;
+    rdfs:range xsd:string .
+
+semts:derivedFromInput a owl:ObjectProperty ;
+    rdfs:label "derived from input"@en ;
+    rdfs:comment "Relates knowledge directly to the knowledge or segment it was derived from: an input that the output listing the knowledge was derived from. A reasoner infers it from the input and output nodes through the property chains. Specialisation of prov:wasDerivedFrom, so PROV-only queries reach the same lineage."@en ;
+    rdfs:domain semts:Knowledge ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( semts:Knowledge semts:TimeSeriesSegment ) ] ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    owl:propertyChainAxiom ( [ owl:inverseOf semts:outputKnowledge ] semts:wasDerivedFrom semts:inputKnowledge ),
+        ( [ owl:inverseOf semts:outputKnowledge ] semts:wasDerivedFrom semts:inputDataReference ) .
+
+semts:inputRole a owl:ObjectProperty ;
+    rdfs:label "input role"@en ;
+    rdfs:comment "The role an input plays in its activity, a concept such as training data, test data or reference data from the knowledge generation vocabulary. Evaluation data is an input with the role test data."@en ;
+    rdfs:domain semts:KnowledgeGenerationInput ;
+    rdfs:range skos:Concept .
+
+semts:inside a owl:ObjectProperty ;
+    rdfs:label "inside"@en ;
+    rdfs:comment "Relates an interval segment A to a point segment B that lies strictly within A, not at its beginning or end. A reasoner infers it when time:inside holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:inside [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:inside .
+
+semts:usedInput a owl:ObjectProperty ;
+    rdfs:label "used input"@en ;
+    rdfs:comment "Relates a knowledge generation entity directly to the knowledge or segment it used as input. A reasoner infers it from the input nodes through the property chains. Specialisation of prov:used, so PROV-only queries reach the same inputs."@en ;
+    rdfs:domain semts:KnowledgeGenerationEntity ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( semts:Knowledge semts:TimeSeriesSegment ) ] ;
+    rdfs:subPropertyOf prov:used ;
+    owl:propertyChainAxiom ( semts:used semts:inputKnowledge ),
+        ( semts:used semts:inputDataReference ) .
+
+semts:validDuring a owl:ObjectProperty ;
+    rdfs:label "valid during"@en ;
+    rdfs:comment "The period in which the knowledge holds, independent of the segments it is linked to. An interval without an end holds from its beginning onwards."@en ;
+    rdfs:domain semts:Knowledge ;
+    rdfs:range time:Interval .
+
+semts:ArtificialTimeSeriesSegment a owl:Class ;
+    rdfs:label "Artificial Time Series Segment"@en ;
+    rdfs:comment "A time series segment that does not, or only partially refer to concrete time series data. It represents an artificially generated time series segment that might for instance describe the result of a forecast with a time index not being in the range of the original time series data. An artificial segment needs no distribution; it names the activity that produced it with prov:wasGeneratedBy."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom semts:ArtificialTimeSeriesSegment ;
+            owl:onProperty semts:isPartOf ],
+        semts:TimeSeriesSegment .
+
+semts:CommonContextKnowledge a owl:Class ;
+    rdfs:label "Common Context Knowledge"@en ;
+    rdfs:comment "Knowledge that represents contextual information whose proposition is not intrinsically scoped to a particular TimeSeriesSegment or a particular set of segments. It may nevertheless be associated with selected segments through commonContextKnowledge. The class is not disjoint with DataKnowledge, ScenarioKnowledge, or MethodKnowledge. Whenever this type is present, segment association must still use commonContextKnowledge rather than segmentKnowledge or multiSegmentKnowledge."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasValue ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:TimeSeriesSegment ;
+            owl:onProperty [ owl:inverseOf semts:segmentKnowledge ] ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:TimeSeriesSegment ;
+            owl:onProperty [ owl:inverseOf semts:multiSegmentKnowledge ] ],
+        semts:Knowledge .
+
+semts:Hyperparameter a owl:Class ;
+    rdfs:label "Hyperparameter"@en ;
+    rdfs:comment "A suggested value for one hyperparameter, for the linked segments. mls:specifiedBy names the hyperparameter (an mls:HyperParameter) and semts:hasValue gives the value. Settings of one configuration are grouped with their algorithm suggestion in a semts:KnowledgeGroup whose concept is a method configuration."@en ;
+    rdfs:subClassOf mls:HyperParameterSetting,
+        semts:MethodKnowledge .
+
+semts:KnowledgeComparisonMeasure a owl:Class ;
+    rdfs:label "Knowledge Comparison Measure"@en ;
+    rdfs:comment "Any knowledge that is generated by a comparison of compatible inputs. This might either be raw data or already defined knowledge. A simple example might be the result of a Euclidean distance."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:used ],
+        semts:KnowledgeGenerationEntity .
+
+semts:KnowledgeConcept a owl:Class ;
+    rdfs:label "Knowledge Concept"@en ;
+    rdfs:comment "An SKOS concept associated with the knowledge class or any corresponding subclass"@en ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( skos:Collection skos:Concept ) ] .
+
+semts:KnowledgeGenerationConcept a owl:Class ;
+    rdfs:label "Knowledge Generation Concept"@en ;
+    rdfs:comment "An SKOS concept associated with the knowledge generation entity class or any corresponding subclass"@en ;
+    rdfs:subClassOf skos:Concept .
+
+semts:KnowledgeReasoning a owl:Class ;
+    rdfs:label "Knowledge Reasoning"@en ;
+    rdfs:comment """To complement any knowledge that is generated via analytical methods, this class represents knowledge generated from reasoning processes. This also includes validation processes from human experts or results from reasoning tools.
+While many analysis results can be regarded unvalidated predictions, this class defines subsequent evaluations to further derive concrete facts or confirmations.
+A reasoning activity may have no inputs, which covers knowledge known beforehand. Knowledge taken from a document, such as a handbook, a standard or a log, then names the document as its source with prov:wasDerivedFrom."""@en ;
+    rdfs:subClassOf semts:KnowledgeGenerationEntity .
+
+semts:QualityMeasureConcept a owl:Class ;
+    rdfs:label "Quality Measure Concept"@en ;
+    rdfs:comment "An SKOS concept associated with the quality measure class"@en ;
+    rdfs:subClassOf skos:Concept .
+
+semts:SegmentDataCharacteristic a owl:Class ;
+    rdfs:label "Segment Data Characteristic"@en ;
+    rdfs:comment "Defines analytical, data-specific insights including derived statistics or other structural characteristics such as representative kernel expressions. Knowledge of this class mostly equals extracted data features."@en ;
+    rdfs:subClassOf semts:DataKnowledge ;
+    owl:disjointWith semts:SegmentPrediction,
+        semts:SegmentRelation .
+
+semts:before a owl:ObjectProperty ;
+    rdfs:label "before"@en ;
+    rdfs:comment "Allen relation 'before' between two segments A and B: A ends before B starts. Also relates point segments. A reasoner infers it when the matching OWL-Time relation, time:before, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:before [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:before .
+
+semts:during a owl:ObjectProperty ;
+    rdfs:label "during"@en ;
+    rdfs:comment "Allen relation 'during' between two segments A and B: A lies strictly within B. A reasoner infers it when the matching OWL-Time relation, time:intervalDuring, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalDuring [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalDuring .
+
+semts:finishes a owl:ObjectProperty ;
+    rdfs:label "finishes"@en ;
+    rdfs:comment "Allen relation 'finishes' between two segments A and B: A and B end together, and A starts after B. A reasoner infers it when the matching OWL-Time relation, time:intervalFinishes, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalFinishes [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalFinishes .
+
+semts:groupKnowledge a owl:ObjectProperty ;
+    rdfs:label "group knowledge"@en ;
+    rdfs:comment "References any knowledge within a particular knowledge group."@en ;
+    rdfs:domain semts:KnowledgeGroup ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:isPartOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Defines a hierarchic relationship between time series segments. The intuition of this property is to differentiate between complete time series, in a sense that it includes the data from start to end and subsegments which are reduced in time or dimensionality and thus can be considered a slice of this original data."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:knowledgeConcept a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "knowledge concept"@en ;
+    rdfs:comment "Relates a concept for a Knowledge instance. Can be used to assign concrete instances from the SemTS taxonomy."@en ;
+    rdfs:domain semts:Knowledge ;
+    rdfs:range semts:KnowledgeConcept ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:knowledgeGenerationConcept a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "knowledge generation concept"@en ;
+    rdfs:comment "Relates a concept for a Knowledge Generation instance."@en ;
+    rdfs:domain semts:KnowledgeGenerationEntity ;
+    rdfs:range semts:KnowledgeGenerationConcept .
+
+semts:metBy a owl:ObjectProperty ;
+    rdfs:label "met by"@en ;
+    rdfs:comment "Allen relation 'met by' between two segments A and B: A starts exactly when B ends. A reasoner infers it when the matching OWL-Time relation, time:intervalMetBy, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalMetBy [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalMetBy .
+
+semts:outputKnowledge a owl:ObjectProperty ;
+    rdfs:label "output knowledge"@en ;
+    rdfs:comment "Opposed to Input Knowledge, this property defines the knowledge included in the output of a Knowledge generation Entity."@en ;
+    rdfs:domain semts:KnowledgeGenerationOutput ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:overlaps a owl:ObjectProperty ;
+    rdfs:label "overlaps"@en ;
+    rdfs:comment "Allen relation 'overlaps' between two segments A and B: A starts before B and ends while B is going on. A reasoner infers it when the matching OWL-Time relation, time:intervalOverlaps, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalOverlaps [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalOverlaps .
+
+semts:qualityMeasureConcept a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "quality measure concept"@en ;
+    rdfs:comment "Defines the concept of a particular Knowledge Quality Measure."@en ;
+    rdfs:domain semts:KnowledgeQualityMeasure ;
+    rdfs:range semts:QualityMeasureConcept ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:segmentDimension a owl:ObjectProperty ;
+    rdfs:label "segment dimension"@en ;
+    rdfs:comment "Defines the dimensions associated with a Time Series Segment. Multiple dimensions indicate that the segment corresponds to a multivariate time series."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:DataDimension ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:starts a owl:ObjectProperty ;
+    rdfs:label "starts"@en ;
+    rdfs:comment "Allen relation 'starts' between two segments A and B: A and B start together, and A ends before B. A reasoner infers it when the matching OWL-Time relation, time:intervalStarts, holds between their segment indexes. SemTS does not derive OWL-Time relations from timestamps; the SHACL shapes check asserted relations against the bounds of the indexes."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:TimeSeriesSegment ;
+    owl:propertyChainAxiom ( semts:segmentIndex time:intervalStarts [ owl:inverseOf semts:segmentIndex ] ) ;
+    semts:correspondingOwlTimeRelation time:intervalStarts .
+
+semts:used a owl:ObjectProperty ;
+    rdfs:label "used"@en ;
+    rdfs:comment "Relates a KnowledgeGenerationEntity to an input it used. Specialisation of prov:used."@en ;
+    rdfs:domain semts:KnowledgeGenerationEntity ;
+    rdfs:range semts:KnowledgeGenerationInput ;
+    rdfs:subPropertyOf prov:used .
+
+semts:valueString a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "value string"@en ;
+    rdfs:comment "The string representation of a concrete EmbeddedValue. Its datatype is specified through hasDatatype."@en ;
+    rdfs:domain semts:EmbeddedValue ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+semts:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "was derived from"@en ;
+    rdfs:comment "Relates a KnowledgeGenerationOutput to the input it was derived from. Specialisation of prov:wasDerivedFrom."@en ;
+    rdfs:domain semts:KnowledgeGenerationOutput ;
+    rdfs:range semts:KnowledgeGenerationInput ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+qudt:Datatype a owl:Class ;
+    rdfs:label "QUDT Datatype"@en ;
+    rdfs:comment "A datatype in QUDT used to specify the data type of values (e.g., quantity values). Instances are defined in the QUDT datatype vocabulary, http://qudt.org/vocab/datatype/."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> ;
+    rdfs:seeAlso <http://qudt.org/doc/DOC_SCHEMA-QUDT.html#Classes> .
+
+qudt:Unit a owl:Class ;
+    rdfs:label "QUDT Unit"@en ;
+    rdfs:comment "A unit of measure (e.g., meter, second). Instances are defined in the QUDT unit vocabulary, http://qudt.org/vocab/unit/."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> ;
+    rdfs:seeAlso <http://qudt.org/doc/DOC_SCHEMA-QUDT.html#Classes> .
+
+mls:Algorithm a owl:Class ;
+    rdfs:label "MLS Algorithm"@en ;
+    rdfs:comment "An algorithm (method or procedure) described in the Machine Learning Schema, regardless of its software implementation."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:HyperParameter a owl:Class ;
+    rdfs:label "MLS Hyper Parameter"@en ;
+    rdfs:comment "A prior parameter of an implementation, set before its execution, for example the maximum tree depth of a gradient boosting implementation."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:HyperParameterSetting a owl:Class ;
+    rdfs:label "MLS Hyper Parameter Setting"@en ;
+    rdfs:comment "An entity that connects a hyperparameter (mls:specifiedBy) with the value it is set to before an execution."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:Implementation a owl:Class ;
+    rdfs:label "MLS Implementation"@en ;
+    rdfs:comment "An executable implementation of an algorithm, a script or a workflow, with a version, described in the Machine Learning Schema."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:Model a owl:Class ;
+    rdfs:label "MLS Model"@en ;
+    rdfs:comment "A learned or specified model representing the result of training or configuration."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:ModelEvaluation a owl:Class ;
+    rdfs:label "MLS Model Evaluation"@en ;
+    rdfs:comment "A value of a performance measure, such as an F1 score of 0.88. The measure itself is an mls:EvaluationMeasure, which SemTS expresses with a quality measure concept."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:Run a owl:Class ;
+    rdfs:label "MLS Run"@en ;
+    rdfs:comment "An execution of an implementation on a machine, limited in time, described in the Machine Learning Schema."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:executes a owl:ObjectProperty ;
+    rdfs:label "MLS executes"@en ;
+    rdfs:comment "Relates a run to the implementation executed in it."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:hasHyperParameter a owl:ObjectProperty ;
+    rdfs:label "MLS has hyper parameter"@en ;
+    rdfs:comment "Relates an implementation to one of its hyperparameters."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:implements a owl:ObjectProperty ;
+    rdfs:label "MLS implements"@en ;
+    rdfs:comment "Relates an information entity, such as an implementation, to the specification it conforms to, such as an algorithm."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:realizes a owl:ObjectProperty ;
+    rdfs:label "MLS realizes"@en ;
+    rdfs:comment "Relates a run to the algorithm whose specification it realizes."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mls:specifiedBy a owl:ObjectProperty ;
+    rdfs:label "MLS specified by"@en ;
+    rdfs:comment "Relates an entity to the information content entity that specifies it, for example a hyperparameter setting to its hyperparameter."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/mls> ;
+    rdfs:seeAlso <https://ml-schema.github.io/documentation/> .
+
+mlso:hasAlgorithmType a owl:ObjectProperty ;
+    rdfs:label "MLSO has algorithm type"@en ;
+    rdfs:comment "Relates an algorithm to the category of algorithms it belongs to, a concept of the MLSO algorithm taxonomy such as http://w3id.org/mlso/vocab/ml_algorithm/XGBoost. Every semts:Algorithm suggestion names its algorithm with this property."@en ;
+    rdfs:isDefinedBy <http://w3id.org/mlso> ;
+    rdfs:seeAlso <https://github.com/dtai-kg/MLSO> .
+
+time:TemporalEntity a owl:Class ;
+    rdfs:label "OWL-Time Temporal Entity"@en ;
+    rdfs:comment "An instant or an interval, as defined in OWL-Time. The index of every segment is a temporal entity."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:Interval a owl:Class ;
+    rdfs:label "OWL-Time Interval"@en ;
+    rdfs:comment "A temporal entity that has an extent, as defined in OWL-Time. Validity periods of knowledge are intervals, and a beginning or end may be left open."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:before a owl:ObjectProperty ;
+    rdfs:label "OWL-Time before"@en ;
+    rdfs:comment "OWL-Time relation between temporal entities: the first ends before the second begins. It relates instants as well as intervals."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:after a owl:ObjectProperty ;
+    rdfs:label "OWL-Time after"@en ;
+    rdfs:comment "OWL-Time relation between temporal entities: the first begins after the second ends. It is the inverse of time:before."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:inside a owl:ObjectProperty ;
+    rdfs:label "OWL-Time inside"@en ;
+    rdfs:comment "OWL-Time relation from an interval to an instant that lies within it, not at its beginning or end."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalEquals a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval equals"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both have the same beginning and the same end."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalMeets a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval meets"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first ends exactly where the second begins."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalMetBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval met by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins exactly where the second ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalOverlaps a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval overlaps"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins before the second and ends while the second is still running."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalOverlappedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval overlapped by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the second begins before the first and ends while the first is still running."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalStarts a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval starts"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both begin together, and the first ends before the second."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalStartedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval started by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both begin together, and the second ends before the first."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalDuring a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval during"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the first begins after the second begins and ends before the second ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalContains a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval contains"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: the second begins after the first begins and ends before the first ends."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalFinishes a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval finishes"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both end together, and the first begins after the second."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+time:intervalFinishedBy a owl:ObjectProperty ;
+    rdfs:label "OWL-Time interval finished by"@en ;
+    rdfs:comment "OWL-Time relation between proper intervals: both end together, and the second begins after the first."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> .
+
+dcat:Resource a owl:Class ;
+    rdfs:label "DCAT Resource"@en ;
+    rdfs:comment "A resource that a catalogue can describe, as defined in DCAT 3. SemTS uses it for the documents that knowledge is taken from."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+dcat:Dataset a owl:Class ;
+    rdfs:label "DCAT Dataset"@en ;
+    rdfs:comment "A collection of data, as defined in DCAT. A referenced value is a dataset, and its files are its distributions."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+dcat:distribution a owl:ObjectProperty ;
+    rdfs:label "DCAT distribution"@en ;
+    rdfs:comment "Links a dataset to a form in which it can be accessed, such as a downloadable file (DCAT). Every segment except an artificial one has at least one distribution."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> .
+
+prov:Entity a owl:Class ;
+    rdfs:label "PROV Entity"@en ;
+    rdfs:comment "A thing with fixed aspects whose provenance is described, as defined in PROV-O. Every SemTS knowledge item is an entity."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:Activity a owl:Class ;
+    rdfs:label "PROV Activity"@en ;
+    rdfs:comment "Something that happens over a period of time and uses or generates entities, as defined in PROV-O. Knowledge generation entities are activities."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "PROV used"@en ;
+    rdfs:comment "Relates an activity to an entity that it made use of (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:generated a owl:ObjectProperty ;
+    rdfs:label "PROV generated"@en ;
+    rdfs:comment "Relates an activity to an entity that it produced (PROV-O). It is the inverse of prov:wasGeneratedBy."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "PROV was generated by"@en ;
+    rdfs:comment "Relates an entity to the activity that produced it (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "PROV was derived from"@en ;
+    rdfs:comment "Relates an entity to another entity that it was made from, for example by transforming or updating it (PROV-O)."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> .
+
+semts:KnowledgeGenerationMethod a owl:Class ;
+    rdfs:label "Knowledge Generation Method"@en ;
+    rdfs:comment "One execution of an analytical method. Its knowledgeGenerationConcept gives the kind of method. Optionally, mls:executes names the software (an mls:Implementation, with version) and mls:realizes the algorithm. As an mls:Run, it is one concrete execution whose inputs and outputs are recorded for provenance."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:used ],
+        mls:Run,
+        semts:KnowledgeGenerationEntity .
+
+semts:KnowledgeGroup a owl:Class ;
+    rdfs:label "Knowledge Group"@en ;
+    rdfs:comment "Knowledge made of other knowledge items. It is either a collection of items that share something, such as a cluster, or a whole made of parts, such as a linear trend made of slope and intercept. The group's knowledgeConcept says which. Groups can be nested to create hierarchies. An assessment of a group does not extend to its members, and each member keeps its own segment links, generation entity and status."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:groupKnowledge ],
+        semts:Knowledge ;
+    owl:disjointWith semts:MethodKnowledge,
+        semts:ScenarioKnowledge .
+
+semts:SegmentPrediction a owl:Class ;
+    rdfs:label "Segment Prediction"@en ;
+    rdfs:comment "Defines knowledge derived from data-driven analyses. This for instance includes anomalies and predictions."@en ;
+    rdfs:subClassOf semts:DataKnowledge ;
+    owl:disjointWith semts:SegmentRelation .
+
+semts:UndirectedKnowledgeRelation a owl:Class ;
+    rdfs:label "Undirected Knowledge Relation"@en ;
+    rdfs:comment "A KnowledgeRelation with at least two unordered Knowledge participants. It does not use the directed source or target roles. Its semantic meaning is supplied through knowledgeConcept."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:knowledgeRelationTarget ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:knowledgeRelationSource ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:Knowledge ;
+            owl:onProperty semts:knowledgeRelationParticipant ],
+        semts:KnowledgeRelation .
+
+semts:generated a owl:ObjectProperty ;
+    rdfs:label "generated"@en ;
+    rdfs:comment "Relates a KnowledgeGenerationEntity to an output it generated. Specialisation of prov:generated."@en ;
+    rdfs:domain semts:KnowledgeGenerationEntity ;
+    rdfs:range semts:KnowledgeGenerationOutput ;
+    rdfs:subPropertyOf prov:generated .
+
+semts:knowledgeGenerationEntity a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "knowledge generation entity"@en ;
+    rdfs:comment "Relates the Knowledge Generation Entity, which produced this Knowledge instance. Specialisation of prov:wasGeneratedBy."@en ;
+    rdfs:domain semts:Knowledge ;
+    rdfs:range semts:KnowledgeGenerationEntity ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+semts:knowledgeRelationSource a owl:ObjectProperty ;
+    rdfs:label "knowledge relation source"@en ;
+    rdfs:comment "Relates a DirectedKnowledgeRelation to a Knowledge instance in the source-side role defined by the relation concept."@en ;
+    rdfs:domain semts:DirectedKnowledgeRelation ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf semts:knowledgeRelationParticipant .
+
+semts:knowledgeRelationTarget a owl:ObjectProperty ;
+    rdfs:label "knowledge relation target"@en ;
+    rdfs:comment "Relates a DirectedKnowledgeRelation to a Knowledge instance in the target-side role defined by the relation concept."@en ;
+    rdfs:domain semts:DirectedKnowledgeRelation ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf semts:knowledgeRelationParticipant .
+
+semts:segmentKnowledge a owl:ObjectProperty ;
+    rdfs:label "segment knowledge"@en ;
+    rdfs:comment "Relates any Knowledge available for a particular Time Series Segment."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+<https://w3id.org/semts/agent/alexander-grass> a owl:NamedIndividual,
+        foaf:Person ;
+    foaf:mbox <mailto:grass.alexan@gmail.com> ;
+    foaf:name "Alexander Graß" .
+
+semts:DirectedKnowledgeRelation a owl:Class ;
+    rdfs:label "Directed Knowledge Relation"@en ;
+    rdfs:comment "A KnowledgeRelation with one or more source Knowledge instances and one or more target Knowledge instances. Its semantic meaning is supplied through knowledgeConcept."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:Knowledge ;
+            owl:onProperty semts:knowledgeRelationSource ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:Knowledge ;
+            owl:onProperty semts:knowledgeRelationTarget ],
+        semts:KnowledgeRelation ;
+    owl:disjointWith semts:UndirectedKnowledgeRelation .
+
+semts:EmbeddedValue a owl:Class ;
+    rdfs:label "Embedded Value"@en ;
+    rdfs:comment """Refers to a value that is directly stored in the knowledge graph. Compared to referenced values, these values are rather single, non-complex values having a primitive type.
+One example could be the mean value of a univariate time series. The value is stored as a string, and its exactly one datatype (hasDatatype) says how to read it."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasDatatype ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:valueString ],
+        semts:Value ;
+    owl:disjointWith semts:ReferencedValue .
+
+semts:KnowledgeRelation a owl:Class ;
+    rdfs:label "Knowledge Relation"@en ;
+    rdfs:comment "Abstract Knowledge superclass for a semantic relationship among Knowledge instances. It is not intended for direct instantiation: every relation individual is directed or undirected. Relation meanings are expressed by a KnowledgeConcept from any suitable vocabulary. The core ontology imposes no fixed relation concept scheme."@en ;
+    rdfs:subClassOf semts:Knowledge ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( semts:DirectedKnowledgeRelation semts:UndirectedKnowledgeRelation ) ] .
+
+semts:ReferencedValue a owl:Class ;
+    rdfs:label "Referenced Value"@en ;
+    rdfs:comment "Refers to a value that is of arbitrary complexity and not directly stored in the knowledge graph. This class inherits from dcat:Resource and can be retrieved by the associated metadata. Dataset-valued resources may additionally be typed as dcat:Dataset. Examples include documents, models, images, fragments, or generated shapelet collections."@en ;
+    rdfs:subClassOf dcat:Resource,
+        semts:Value .
+
+semts:ScenarioKnowledge a owl:Class ;
+    rdfs:label "Scenario Knowledge"@en ;
+    rdfs:comment "Defines any knowledge that is associated with a particular scenario or domain. Scenario knowledge corresponds to validated expert knowledge or scenario-specific facts. It includes simple notes, predefined labels or mathematical expressions describing the underlying time series data."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasValue ],
+        semts:Knowledge .
+
+semts:SegmentRelation a owl:Class ;
+    rdfs:label "Segment Relation"@en ;
+    rdfs:comment "Defines knowledge that relates multiple segments, for example through cross-correlation or a distance measure."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "2"^^xsd:nonNegativeInteger ;
+            owl:onProperty [ owl:inverseOf semts:multiSegmentKnowledge ] ],
+        semts:DataKnowledge .
+
+semts:Value a owl:Class ;
+    rdfs:label "Value"@en ;
+    rdfs:comment "This abstract class serves as parental class of EmbeddedValue and ReferencedValue."@en .
+
+semts:knowledgeRelationParticipant a owl:ObjectProperty ;
+    rdfs:label "knowledge relation participant"@en ;
+    rdfs:comment "Relates a KnowledgeRelation to a participating Knowledge instance. It is used directly for undirected relations and is the superproperty of the directed source and target roles."@en ;
+    rdfs:domain semts:KnowledgeRelation ;
+    rdfs:range semts:Knowledge .
+
+skos:Collection a owl:Class ;
+    rdfs:label "SKOS Collection"@en ;
+    rdfs:comment "A meaningful collection of concepts in SKOS."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    rdfs:seeAlso <https://www.w3.org/TR/skos-reference/#collections> .
+
+skos:Concept a owl:Class ;
+    rdfs:label "SKOS Concept"@en ;
+    rdfs:comment "An idea or notion used to support knowledge organization, the fundamental unit of SKOS."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    rdfs:seeAlso <https://www.w3.org/TR/skos-reference/#concepts> .
+
+semts:DataKnowledge a owl:Class ;
+    rdfs:label "Data Knowledge"@en ;
+    rdfs:comment "Defines knowledge derived from data. This includes statistics, signal characteristics, and knowledge generated through data-analysis methods, such as predictions, anomalies, or cluster memberships."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasValue ],
+        semts:Knowledge ;
+    owl:disjointWith semts:KnowledgeGroup,
+        semts:MethodKnowledge,
+        semts:ScenarioKnowledge .
+
+semts:KnowledgeGenerationIO a owl:Class ;
+    rdfs:label "Knowledge Generation IO"@en ;
+    rdfs:comment "Defines any input and output of a knowledge generation entity. It inherits from prov:Entity to define instances that are used by or generated by a prov:Activity, which in turn is the parental class of a knowledge generation entity."@en ;
+    rdfs:subClassOf prov:Entity .
+
+semts:KnowledgeGenerationInput a owl:Class ;
+    rdfs:label "Knowledge Generation Input"@en ;
+    rdfs:comment "Defines the input of a knowledge generation entity. While outputs can only contain produced knowledge, inputs might either reference knowledge or raw data."@en ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( [ a owl:Restriction ;
+                        owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onProperty semts:inputDataReference ] [ a owl:Restriction ;
+                        owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onProperty semts:inputKnowledge ] ) ],
+        semts:KnowledgeGenerationIO ;
+    owl:disjointWith semts:KnowledgeGenerationOutput .
+
+semts:KnowledgeGenerationOutput a owl:Class ;
+    rdfs:label "Knowledge Generation Output"@en ;
+    rdfs:comment "Defines the output of a knowledge generation entity. Compared to inputs, outputs only allow for a reference to generated knowledge and not to raw data. This, on purpose, excludes data transformations from the overall ontology concept by only focusing on a propagation of knowledge. An output names the inputs it was derived from whenever its activity has inputs."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass semts:KnowledgeGenerationEntity ;
+            owl:onProperty [ owl:inverseOf semts:generated ] ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:outputKnowledge ],
+        semts:KnowledgeGenerationIO .
+
+semts:MethodKnowledge a owl:Class ;
+    rdfs:label "Method Knowledge"@en ;
+    rdfs:comment "Any knowledge that defines an appropriate setting, regarding a particular method that is beneficial or even optimal when analyzing a segment given a particular task."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasValue ],
+        semts:Knowledge ;
+    owl:disjointWith semts:ScenarioKnowledge .
+
+semts:KnowledgeQualityMeasure a owl:Class ;
+    rdfs:label "Knowledge Quality Measure"@en ;
+    rdfs:comment "Defines the goodness or confidence of time series knowledge associated with one or multiple segments. A quality measure is a result that carries a value, which is why this class inherits from mls:ModelEvaluation. The kind of measure, which ML-Schema calls the evaluation measure (for example F1 or accuracy), is given by qualityMeasureConcept. A quality measure is attached by the activity that generated the knowledge; a later rating is new knowledge in its own right."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:hasValue ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:qualityMeasureConcept ],
+        mls:ModelEvaluation .
+
+semts:hasValue a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has value"@en ;
+    rdfs:comment "Relationship to the Value class and thus to allow for a reference to stored data."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( semts:Knowledge semts:KnowledgeQualityMeasure ) ] ;
+    rdfs:range semts:Value ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:multiSegmentKnowledge a owl:ObjectProperty ;
+    rdfs:label "multi segment knowledge"@en ;
+    rdfs:comment "Relates each member of a jointly considered set of at least two time-series segments to the same Knowledge individual, where the proposition is meaningful or valid only with respect to that segment set collectively and cannot be represented as independent knowledge assertions for its individual members. Generation inputs are provenance and do not by themselves determine this collective scope."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range semts:Knowledge ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:DataDimension a owl:Class ;
+    rdfs:label "Data Dimension"@en ;
+    rdfs:comment "Defines a data dimension (or also referred to as feature or attribute) in a time series segment."@en .
+
+semts:KnowledgeGenerationEntity a owl:Class ;
+    rdfs:label "Knowledge Generation Entity"@en ;
+    rdfs:comment "Represents the highest entity to define the process of knowledge generation. A more specific description can be provided by subclasses or assigned concepts. This class inherits from prov:Activity and thus allows for provenance during knowledge propagation. Each entity is one concrete activity: it names the agent responsible for it with prov:wasAssociatedWith and, ideally, when it ended with prov:endedAtTime."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:generated ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:knowledgeGenerationConcept ],
+        prov:Activity .
+
+semts:Knowledge a owl:Class ;
+    rdfs:label "Knowledge"@en ;
+    rdfs:comment "Represents the highest level of any knowledge associated with time series data. Knowledge can be made more specific via subclasses or associated concepts. Knowledge is a prov:Entity generated by its knowledge generation entity, so PROV tools can follow how it was produced. Knowledge is never changed or deleted: later activities add assessments, such as directed relations that validate, reject or supersede it."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:knowledgeGenerationEntity ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:knowledgeConcept ],
+        [ a owl:Class ;
+            owl:unionOf ( [ a owl:Restriction ;
+                        owl:minCardinality "2"^^xsd:nonNegativeInteger ;
+                        owl:onProperty [ owl:inverseOf semts:multiSegmentKnowledge ] ] [ a owl:Restriction ;
+                        owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+                        owl:onProperty [ owl:inverseOf semts:multiSegmentKnowledge ] ] ) ],
+        prov:Entity .
+
+semts:segmentIndex a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "segment index"@en ;
+    rdfs:comment "Defines the index associated with a Time Series Segment. Inherits from the time:TemporalEntity."@en ;
+    rdfs:domain semts:TimeSeriesSegment ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+semts:TimeSeriesSegment a owl:Class ;
+    rdfs:label "Time Series Segment"@en ;
+    rdfs:comment "Represents a segment, also referred to as a slice, of a univariate or multivariate time series. A segment may cover the complete time series, a subinterval restricted to selected dimensions, or a single data point. The class inherits from dcat:Dataset and identifies its temporal index, represented data dimensions, distributions, and associated knowledge. Every segment except an artificial one has at least one distribution that points to the data."@en ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( [ a owl:Restriction ;
+                        owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onProperty dcat:distribution ] semts:ArtificialTimeSeriesSegment ) ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty semts:segmentIndex ],
+        dcat:Dataset .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( semts:KnowledgeComparisonMeasure semts:KnowledgeGenerationMethod semts:KnowledgeReasoning ) .
+

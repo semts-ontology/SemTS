@@ -1,0 +1,63 @@
+@prefix semts:    <https://w3id.org/semts/ontology#> .
+@prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
+@prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
+@prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix semts-qv: <https://w3id.org/semts/vocabulary/quality-measure#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:       <https://example.org/line2/> .
+
+# A detector flags the point P1 (from example 1) as an anomaly, with a confidence of 0.71 ...
+ex:P1 semts:segmentKnowledge ex:anomaly17, ex:falseAlarm .
+
+ex:anomaly17 a semts:SegmentPrediction ;
+    semts:knowledgeConcept semts-dv:Anomaly ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "vibration spike" ; semts:hasDatatype xsd:string ] ;
+    semts:knowledgeQualityMeasure ex:anomaly17-conf ;
+    semts:knowledgeGenerationEntity ex:detector .
+
+ex:anomaly17-conf a semts:KnowledgeQualityMeasure ;
+    semts:qualityMeasureConcept semts-qv:Confidence ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.71" ; semts:hasDatatype xsd:decimal ] .
+
+# ... and the operator rejects it the next morning. Nothing is changed or deleted:
+# the rejection is new knowledge, and the anomaly's status follows from the latest assessment.
+ex:falseAlarm a semts:ScenarioKnowledge ;
+    semts:knowledgeConcept semts-sv:ValidationOutcome ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "sensor reset, no anomaly" ; semts:hasDatatype xsd:string ] ;
+    semts:knowledgeGenerationEntity ex:review7 .
+
+ex:rejects17 a semts:DirectedKnowledgeRelation ;
+    semts:knowledgeConcept semts-sv:Rejects ;
+    semts:knowledgeRelationSource ex:falseAlarm ;
+    semts:knowledgeRelationTarget ex:anomaly17 ;
+    semts:knowledgeGenerationEntity ex:review7 .
+
+#region provenance
+ex:detector a semts:KnowledgeGenerationMethod ;
+    semts:knowledgeGenerationConcept semts-gv:AnomalyDetection ;
+    prov:wasAssociatedWith ex:monitoringService ;
+    prov:endedAtTime "2026-03-02T09:13:00Z"^^xsd:dateTime ;
+    semts:used ex:detector-in ;
+    semts:generated ex:detector-out .
+ex:detector-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:run42 .
+ex:detector-out a semts:KnowledgeGenerationOutput ;
+    semts:outputKnowledge ex:anomaly17 ;
+    semts:wasDerivedFrom ex:detector-in .
+
+# An assessment activity states when it ended: the latest assessment sets the status
+ex:review7 a semts:KnowledgeReasoning ;
+    semts:knowledgeGenerationConcept semts-gv:ExpertValidation ;
+    prov:wasAssociatedWith ex:operator ;
+    prov:endedAtTime "2026-03-03T07:30:00Z"^^xsd:dateTime ;
+    semts:used ex:review7-in ;
+    semts:generated ex:review7-out .
+ex:review7-in a semts:KnowledgeGenerationInput ; semts:inputKnowledge ex:anomaly17 .
+ex:review7-out a semts:KnowledgeGenerationOutput ;
+    semts:outputKnowledge ex:falseAlarm, ex:rejects17 ;
+    semts:wasDerivedFrom ex:review7-in .
+
+ex:monitoringService a prov:SoftwareAgent ; rdfs:label "condition monitoring service 3.2" .
+ex:operator a prov:Person ; rdfs:label "machine operator, line 2" .
+#endregion

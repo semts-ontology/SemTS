@@ -89,7 +89,7 @@
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-06</dct:created>
     <dct:description xml:lang="en">A domain-neutral SKOS vocabulary for quality dimensions, relational measures, and a deliberately small set of widely used evaluation metrics relevant to time-series analysis.</dct:description>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</dct:modified>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dct:modified>
     <dct:references rdf:resource="http://w3id.org/mlso/vocab/evaluation_measure"/>
     <dct:references rdf:resource="http://www.w3.org/ns/dqv#"/>
     <dct:references rdf:resource="https://w3id.org/semts/ontology#"/>
@@ -99,7 +99,7 @@
     <vann:preferredNamespaceUri>https://w3id.org/semts/vocabulary/quality-measure#</vann:preferredNamespaceUri>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <owl:versionInfo>1.3.0</owl:versionInfo>
+    <owl:versionInfo>1.4.0</owl:versionInfo>
     <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/quality-measure#QualityMeasure"/>
     <skos:scopeNote xml:lang="en">Concrete metrics are limited to broadly established forecasting, classification, clustering, similarity, distance, and correlation measures. More specialized measures should be referenced from MLST or supplied through extensions.</skos:scopeNote>
     <adms:status rdf:resource="http://purl.org/adms/status/Completed"/>

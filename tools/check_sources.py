@@ -8,17 +8,24 @@
     disjoint (S13), related disjoint from broaderTransitive (S27), exactMatch disjoint from broadMatch,
     narrowMatch and relatedMatch (S46), no broader cycles, existing broader/related/match targets in SemTS
     namespaces, consistent top concepts, unique preferred labels per scheme, the SemTS concept class of each
-    module (knowledge concepts, except generation concepts under Knowledge Generation and quality measure
-    concepts), and deprecated concepts with an existing replacement
+    module (knowledge concepts, except generation concepts under Knowledge Generation, quality measure
+    concepts and the plain SKOS concepts under Input Role), and deprecated concepts with an existing replacement
+  * labels: every rdfs:label of a SemTS ontology term is the readable form of its local name (words split at
+    capitals, classes capitalised, properties in lower case, acronyms in their usual form)
+  * reused terms: every IRI of ML-Schema, MLSO, PROV-O, OWL-Time, DCAT and the QUDT unit and datatype
+    vocabularies that the sources use exists in that vocabulary, checked against tools/reused_terms/*.txt
+  * instance data (examples, scenarios, sample data, tests): no instance IRI in the namespace of a reused
+    vocabulary (W3C, QUDT, Dublin Core, FOAF, MLSO, the SemTS ontology, vocabularies and shapes)
 
 usage: python3 tools/check_sources.py
 """
-import collections, sys
+import collections, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from semtsrdf.ttl import parse  # noqa: E402
+from semtsrdf.rdfxml import parse_rdfxml  # noqa: E402
 
 RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 RDFS = 'http://www.w3.org/2000/01/rdf-schema#'
@@ -80,9 +87,15 @@ short = lambda t: t[1].replace(SEM, '') if t[0] == 'iri' else str(t)
 METHOD = ('iri', SEM + 'vocabulary/knowledge-generation#MethodKnowledge')
 
 
+INPUT_ROLE = ('iri', SEM + 'vocabulary/knowledge-generation#InputRole')
+
+
 def want(c):
     # the knowledge generation vocabulary also holds the method knowledge branch (knowledge concepts)
+    # and the input roles (plain SKOS concepts for semts:inputRole, without a SemTS concept class)
     if '/knowledge-generation#' in c[1]:
+        if c == INPUT_ROLE or INPUT_ROLE in ancestors(c):
+            return None
         return 'KnowledgeConcept' if c == METHOD or METHOD in ancestors(c) else 'KnowledgeGenerationConcept'
     return 'QualityMeasureConcept' if '/quality-measure#' in c[1] else 'KnowledgeConcept'
 
@@ -125,8 +138,12 @@ def ancestors(c):
 
 
 for c in concepts:
-    if ('iri', SEM + 'ontology#' + want(c)) not in by[c][RDF + 'type']:
-        problems.append(('vocabulary', 'not typed semts:' + want(c), short(c)))
+    w = want(c)
+    if w is None:
+        if any(o[1].startswith(SEM + 'ontology#') for o in by[c][RDF + 'type']):
+            problems.append(('vocabulary', 'input role typed with a SemTS concept class', short(c)))
+    elif ('iri', SEM + 'ontology#' + w) not in by[c][RDF + 'type']:
+        problems.append(('vocabulary', 'not typed semts:' + w, short(c)))
     a = ancestors(c)
     if c in a:
         problems.append(('vocabulary', 'broader cycle', short(c)))
@@ -147,8 +164,85 @@ for c in concepts:
             labels[(s, o[1].lower(), o[2])].append(short(c))
 problems += [('vocabulary', f'preferred label "{k[1]}" used twice in {short(k[0])}', ', '.join(sorted(v))) for k, v in labels.items() if len(v) > 1]
 
+# ------------------------------------------------------------------ labels follow local names
+# Acronyms keep their usual form; a sequence of words is matched in lower case.
+ACRONYMS = {('io',): 'IO', ('owl', 'time'): 'OWL-Time'}
+ONTO_NS = SEM + 'ontology#'
+
+
+def readable(local, is_class):
+    words = re.findall(r'[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+', local)
+    out, i = [], 0
+    while i < len(words):
+        for seq, form in ACRONYMS.items():
+            if tuple(w.lower() for w in words[i:i + len(seq)]) == seq:
+                out.append(form); i += len(seq); break
+        else:
+            w = words[i]
+            out.append(w[:1].upper() + w[1:] if is_class else w.lower()); i += 1
+    return ' '.join(out)
+
+
+labelled = 0
+for s, kinds_ in decl.items():
+    if not s.startswith(ONTO_NS) or not kinds_ & {'C', 'OP', 'DP', 'AP'}:
+        continue
+    local = s[len(ONTO_NS):]
+    labs = [o[1] for (ss, p, o) in T if ss == ('iri', s) and p[1] == RDFS + 'label']
+    expected = readable(local, 'C' in kinds_)
+    labelled += 1
+    if not labs:
+        problems.append(('label', 'no rdfs:label', local))
+    for lab in labs:
+        if lab != expected:
+            problems.append(('label', f'label "{lab}" does not follow the local name, expected "{expected}"', local))
+
+# ------------------------------------------------------------------ data files
+DATA = (sorted((ROOT / 'examples').glob('*.ttl')) + sorted((ROOT / 'application_scenarios').glob('*.ttl'))
+        + [ROOT / 'evaluation/competency_questions/sample_instances.rdf'] + sorted((ROOT / 'tests').rglob('*.ttl')))
+
+
+def load_any(p):
+    text = p.read_text(encoding='utf-8')
+    return parse_rdfxml(text) if p.suffix in ('.rdf', '.owl') else parse(text)[0]
+
+
+data_triples = {}
+for p in DATA:
+    try:
+        data_triples[p] = load_any(p)
+    except Exception as e:  # noqa: BLE001
+        problems.append(('syntax', str(p.relative_to(ROOT)), str(e)[:200]))
+
+# ------------------------------------------------------------------ instance IRIs avoid reused namespaces
+RESERVED = ('http://www.w3.org/', 'https://www.w3.org/', 'http://qudt.org/', 'https://qudt.org/', 'http://purl.org/dc/',
+            'http://xmlns.com/foaf/', 'http://w3id.org/mlso/', 'https://w3id.org/semts/ontology', 'https://w3id.org/semts/vocabulary',
+            'https://w3id.org/semts/shapes')
+for p, triples in data_triples.items():
+    bad = sorted({s[1] for s, _, _ in triples if s[0] == 'iri' and s[1].startswith(RESERVED)})
+    problems += [('instance IRI', f'{p.relative_to(ROOT)}: instance in a reused namespace', i) for i in bad]
+
+# ------------------------------------------------------------------ reused IRIs exist in their vocabulary
+TERMS = ROOT / 'tools/reused_terms'
+known, reused_ns = set(), []
+for f in sorted(TERMS.glob('*.txt')):
+    lines = f.read_text(encoding='utf-8').splitlines()
+    reused_ns += [l.split(':', 1)[1].strip() for l in lines if l.startswith('# namespace:')]
+    known |= {l.strip() for l in lines if l.strip() and not l.startswith('#')}
+CHECKED = tuple(n for n in reused_ns if n != 'http://qudt.org/vocab/') + ('http://qudt.org/vocab/unit/', 'http://qudt.org/vocab/datatype/')
+sources = {ROOT / 'ontology/current/ontology.ttl': T, ROOT / 'evaluation/instance_validation/shacl_shapes.ttl':
+           load(ROOT / 'evaluation/instance_validation/shacl_shapes.ttl')}
+sources.update({p: load(p) for p in sorted((ROOT / 'vocabularies').glob('vocab_*.ttl'))})
+sources.update(data_triples)
+reused = 0
+for p, triples in sources.items():
+    used = {t[1] for tr in triples for t in tr if t[0] == 'iri' and t[1].startswith(CHECKED)}
+    reused += len(used)
+    problems += [('reused term', f'{p.relative_to(ROOT)}: not defined by its vocabulary', i) for i in sorted(used - known)]
+
 problems = sorted(set(problems))
 for p in problems:
     print(*p, sep=' | ')
-print(f'{len(T)} ontology triples, {len(concepts)} concepts in {len(schemes)} schemes, {len(problems)} problems')
+print(f'{len(T)} ontology triples, {labelled} labelled SemTS terms, {len(concepts)} concepts in {len(schemes)} schemes, '
+      f'{len(data_triples)} data files, {reused} uses of reused terms, {len(problems)} problems')
 sys.exit(1 if problems else 0)

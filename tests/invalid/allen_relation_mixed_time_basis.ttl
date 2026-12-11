@@ -1,0 +1,23 @@
+# Negative test (E07): an Allen relation between a segment indexed by timestamps and one indexed by sample numbers.
+# Such segments cannot be related.
+# expect: semts-sh:AllenTimeBasisShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:A a semts:TimeSeriesSegment ;
+    semts:segmentIndex [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T08:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    semts:before ex:B ;
+    dcat:distribution ex:file .
+
+ex:B a semts:TimeSeriesSegment ;
+    semts:segmentIndex [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:numericPosition 100 ] ] ;
+        time:hasEnd       [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:numericPosition 200 ] ] ] ;
+    dcat:distribution ex:file .
+
+ex:file a dcat:Distribution ; dcat:downloadURL <https://data.example.org/tests/file.csv> .

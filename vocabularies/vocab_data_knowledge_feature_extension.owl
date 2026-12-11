@@ -564,7 +564,7 @@
     <skos:editorialNote xml:lang="en">Illustrative mapping to a tsfresh feature calculator. The SemTS concept is not restricted to that implementation.</skos:editorialNote>
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge/feature-extension"/>
     <skos:prefLabel xml:lang="en">Linear trend (timewise)</skos:prefLabel>
-    <skos:scopeNote xml:lang="en">Concrete feature concept maintained only in the default-imported SemTS data-feature extension. Its semantic family is defined in the Data Knowledge core.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Concrete feature concept maintained only in the default-imported SemTS data-feature extension. Its semantic family is defined in the Data Knowledge core. As the concept of a semts:KnowledgeGroup, the group is a whole made of parts: the slope (Linear Slope) and the intercept (Linear intercept) of one regression, each a knowledge item of its own.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/data-knowledge#LongestStrikeAboveMean">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -1084,7 +1084,7 @@
     <dct:description xml:lang="en">Default-imported extension containing concrete time-series feature meanings, including general summary features and tsfresh-aligned feature calculators. Stable semantic families remain in the Data Knowledge core. The catalogue is an example of a feature extension, aligned with one feature library. It is neither complete nor normative, and further feature catalogues can extend the core in the same way.</dct:description>
     <dct:isPartOf rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge"/>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</dct:modified>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dct:modified>
     <dct:references rdf:resource="https://tsfresh.readthedocs.io/en/latest/"/>
     <dct:references rdf:resource="https://w3id.org/semts/ontology#"/>
     <dct:title xml:lang="en">SemTS Data Feature Catalogue Extension</dct:title>
@@ -1092,7 +1092,7 @@
     <vann:preferredNamespaceUri>https://w3id.org/semts/vocabulary/data-knowledge/feature-extension#</vann:preferredNamespaceUri>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <owl:versionInfo>1.3.0</owl:versionInfo>
+    <owl:versionInfo>1.4.0</owl:versionInfo>
     <skos:editorialNote xml:lang="en">Namespace policy: features published in version 1.2.0 of the Data Knowledge vocabulary keep their semts-dv IRIs so that existing data stays valid. Features added later use the semts-dfx namespace of this extension.</skos:editorialNote>
     <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge/feature-extension#DetailedTimeSeriesFeature"/>
     <skos:scopeNote xml:lang="en">The extension is structurally separate but included by default through owl:imports from the Data Knowledge core. Feature concepts are not duplicated in the core file.</skos:scopeNote>

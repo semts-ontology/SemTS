@@ -1,0 +1,42 @@
+# ML-Schema terms
+# namespace: http://www.w3.org/ns/mls#
+# source: MLSchema.ttl of https://github.com/ML-Schema/core (commit 4e1d902)
+# One IRI per line. Used by tools/check_sources.py to check that every reused IRI exists.
+http://www.w3.org/ns/mls#Algorithm
+http://www.w3.org/ns/mls#Data
+http://www.w3.org/ns/mls#DataCharacteristic
+http://www.w3.org/ns/mls#Dataset
+http://www.w3.org/ns/mls#DatasetCharacteristic
+http://www.w3.org/ns/mls#EvaluationMeasure
+http://www.w3.org/ns/mls#EvaluationProcedure
+http://www.w3.org/ns/mls#EvaluationSpecification
+http://www.w3.org/ns/mls#Experiment
+http://www.w3.org/ns/mls#Feature
+http://www.w3.org/ns/mls#FeatureCharacteristic
+http://www.w3.org/ns/mls#HyperParameter
+http://www.w3.org/ns/mls#HyperParameterSetting
+http://www.w3.org/ns/mls#Implementation
+http://www.w3.org/ns/mls#ImplementationCharacteristic
+http://www.w3.org/ns/mls#InformationEntity
+http://www.w3.org/ns/mls#Model
+http://www.w3.org/ns/mls#ModelCharacteristic
+http://www.w3.org/ns/mls#ModelEvaluation
+http://www.w3.org/ns/mls#Process
+http://www.w3.org/ns/mls#Quality
+http://www.w3.org/ns/mls#Run
+http://www.w3.org/ns/mls#Software
+http://www.w3.org/ns/mls#Study
+http://www.w3.org/ns/mls#Task
+http://www.w3.org/ns/mls#achieves
+http://www.w3.org/ns/mls#definedOn
+http://www.w3.org/ns/mls#defines
+http://www.w3.org/ns/mls#executes
+http://www.w3.org/ns/mls#hasHyperParameter
+http://www.w3.org/ns/mls#hasInput
+http://www.w3.org/ns/mls#hasOutput
+http://www.w3.org/ns/mls#hasPart
+http://www.w3.org/ns/mls#hasQuality
+http://www.w3.org/ns/mls#hasValue
+http://www.w3.org/ns/mls#implements
+http://www.w3.org/ns/mls#realizes
+http://www.w3.org/ns/mls#specifiedBy

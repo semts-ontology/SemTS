@@ -2,17 +2,21 @@
 @prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
 @prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/ecg/> .
 
-# Two heartbeats of an ECG recording, indexed by sample number
+# Two heartbeats of an ECG recording, indexed by sample number.
+# dcat:temporalResolution gives the sampling period: 360 Hz, rounded.
 ex:S3 a semts:TimeSeriesSegment ;
     semts:segmentIndex [ a time:Interval ;
         time:hasBeginning [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:hasTRS ex:sampleClock ; time:numericPosition 1200.0 ] ] ;
         time:hasEnd       [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:hasTRS ex:sampleClock ; time:numericPosition 1560.0 ] ] ] ;
     semts:segmentDimension ex:leadII ;
+    dcat:temporalResolution "PT0.002778S"^^xsd:duration ;
     dcat:distribution ex:record17 ;
     semts:multiSegmentKnowledge ex:sim34 .
 
@@ -21,6 +25,7 @@ ex:S4 a semts:TimeSeriesSegment ;
         time:hasBeginning [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:hasTRS ex:sampleClock ; time:numericPosition 4810.0 ] ] ;
         time:hasEnd       [ a time:Instant ; time:inTimePosition [ a time:TimePosition ; time:hasTRS ex:sampleClock ; time:numericPosition 5170.0 ] ] ] ;
     semts:segmentDimension ex:leadII ;
+    dcat:temporalResolution "PT0.002778S"^^xsd:duration ;
     dcat:distribution ex:record17 ;
     semts:multiSegmentKnowledge ex:sim34 .
 
@@ -28,14 +33,16 @@ ex:S4 a semts:TimeSeriesSegment ;
 ex:sim34 a semts:SegmentRelation ;
     semts:knowledgeConcept semts-dv:Similarity ;
     semts:title "DTW-based similarity" ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.87" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.87" ; semts:hasDatatype xsd:decimal ] ;
     semts:knowledgeGenerationEntity ex:dtwCompare .
 
 ex:leadII a semts:DataDimension ;
     semts:title "ECG lead II" ;
+    semts:columnName "MLII" ;
     semts:hasUnit unit:MilliV .
 
-ex:sampleClock a time:TRS .   # sample index at 360 Hz
+ex:sampleClock a time:TRS ;
+    rdfs:label "sample index of record 17" .
 
 ex:record17 a dcat:Distribution ;
     dcat:downloadURL <https://data.example.org/ecg/record17.parquet> .
@@ -43,6 +50,8 @@ ex:record17 a dcat:Distribution ;
 #region provenance
 ex:dtwCompare a semts:KnowledgeComparisonMeasure ;
     semts:knowledgeGenerationConcept semts-gv:SimilarityAnalysis ;
+    prov:wasAssociatedWith ex:beatComparison ;
+    prov:endedAtTime "2026-04-14T16:20:00Z"^^xsd:dateTime ;
     semts:used ex:dtw-inS3, ex:dtw-inS4 ;
     semts:generated ex:dtw-out .
 
@@ -52,4 +61,6 @@ ex:dtw-inS4 a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S4 .
 ex:dtw-out a semts:KnowledgeGenerationOutput ;
     semts:outputKnowledge ex:sim34 ;
     semts:wasDerivedFrom ex:dtw-inS3, ex:dtw-inS4 .
+
+ex:beatComparison a prov:SoftwareAgent ; rdfs:label "beat comparison script 1.0 (dtaidistance)" .
 #endregion
