@@ -8,7 +8,7 @@ The Turtle files are the single source of truth:
 The build writes
     ontology/current/ontology.{owl,nt,jsonld}   RDF/XML, N-Triples and JSON-LD serialisations
     ontology/current/index.html                 forwards browsers to the specification on the website
-    ontology/versioned/<v>/ontology.*           the same files for the versioned IRI (v = 130 for 1.3.0)
+    ontology/versioned/<v>/ontology.*           the same files for the versioned IRI (v = 140 for 1.4.0)
     ontology/versioned/<v>/webvowl/             the WebVOWL graph (site/vendor/webvowl with generated data)
     vocabularies/vocab_*.owl                    RDF/XML serialisations of the vocabularies
     application_scenarios/scenario*.rdf         RDF/XML serialisations of the scenarios
@@ -54,11 +54,15 @@ VOCABS = [  # key, file, kind
     ('gv', 'vocab_knowledge_generation.ttl', 'core'),
     ('qv', 'vocab_quality_measure.ttl', 'core'),
 ]
-# Earlier versions documented with WIDOCO (kept unchanged under ontology/versioned/)
-WIDOCO_VERSIONS = [('1.2.0', '120', '2025-12-04'), ('1.1.0', '110', '2025-08-04'), ('1.0.1', '101', '2025-05-13'), ('0.5.1', '051', '2025-04-25')]
+# Earlier versions, newest first, kept unchanged under ontology/versioned/: from 1.3.0 a frozen copy of the
+# website (written by --snapshot), up to 1.2.0 the WIDOCO documentation
+PREVIOUS_VERSIONS = [('1.3.0', '130', '2026-11-18', 'website'), ('1.2.0', '120', '2025-12-04', 'widoco'),
+                     ('1.1.0', '110', '2025-08-04', 'widoco'), ('1.0.1', '101', '2025-05-13', 'widoco'),
+                     ('0.5.1', '051', '2025-04-25', 'widoco')]
 
 KNOWN_NS = OrderedDict([
     ('https://w3id.org/semts/ontology#', 'semts'),
+    ('https://w3id.org/semts/shapes#', 'semts-sh'),
     ('https://w3id.org/semts/vocabulary/data-knowledge/feature-extension#', 'semts-dfx'),
     ('https://w3id.org/semts/vocabulary/data-knowledge#', 'semts-dv'),
     ('https://w3id.org/semts/vocabulary/scenario-knowledge/manufacturing#', 'semts-msv'),
@@ -66,6 +70,7 @@ KNOWN_NS = OrderedDict([
     ('https://w3id.org/semts/vocabulary/knowledge-generation#', 'semts-gv'),
     ('https://w3id.org/semts/vocabulary/quality-measure#', 'semts-qv'),
     ('http://w3id.org/mlso/vocab/', 'mlst:'),
+    ('http://w3id.org/mlso/', 'mlso'),
     ('http://www.w3.org/ns/prov#', 'prov'),
     ('http://www.w3.org/ns/dcat#', 'dcat'),
     ('http://www.w3.org/2006/time#', 'time'),
@@ -238,12 +243,12 @@ def ontology_data(path, prior_path):
     v = (meta['version'] or '').replace('.', '')
     meta['serialisations'] = {f: f'ontology/versioned/{v}/ontology.{f}' for f in ('ttl', 'owl', 'nt', 'jsonld')}
     meta['webvowl'] = f'ontology/versioned/{v}/webvowl/index.html'
-    meta['previous'] = [{'version': a, 'iri': f'https://w3id.org/semts/ontology/{b}#', 'docs': f'ontology/versioned/{b}/index.html', 'date': date,
+    meta['previous'] = [{'version': a, 'iri': f'https://w3id.org/semts/ontology/{b}#', 'docs': f'ontology/versioned/{b}/index.html', 'date': date, 'kind': kind,
                          'changes': f'ontology/versioned/{b}/index.html#changes' if '#changes' in read(ROOT / f'ontology/versioned/{b}/index.html').replace('id="changes"', '#changes') else None,
                          'ttl': f'ontology/versioned/{b}/ontology.ttl' if (ROOT / f'ontology/versioned/{b}/ontology.ttl').exists() else None,
                          'webvowl': f'ontology/versioned/{b}/webvowl/index.html' if (ROOT / f'ontology/versioned/{b}/webvowl').exists() else None,
                          'oops': f'ontology/versioned/{b}/OOPSevaluation/oopsEval.html' if (ROOT / f'ontology/versioned/{b}/OOPSevaluation').exists() else None}
-                        for a, b, date in WIDOCO_VERSIONS if (ROOT / f'ontology/versioned/{b}').exists()]
+                        for a, b, date, kind in PREVIOUS_VERSIONS if (ROOT / f'ontology/versioned/{b}').exists() and a != meta['version']]
 
     classes, props, annos, individuals = {}, {}, {}, {}
     chars = ['Functional', 'InverseFunctional', 'Transitive', 'Symmetric', 'Asymmetric', 'Reflexive', 'Irreflexive']
@@ -411,8 +416,11 @@ def shapes_data():
         msgs += [m for pb in sg.objs(s, SH + 'property') for m in [lit(sg, pb, SH + 'message')] if m]
         sparql = sg.objs(s, SH + 'sparql')
         msgs += [m for sb in sparql for m in [lit(sg, sb, SH + 'message')] if m]
+        severities = {curie(x[1]) for x in [*sg.objs(s, SH + 'severity')] + [y for pb in sg.objs(s, SH + 'property') for y in sg.objs(pb, SH + 'severity')]}
         shapes.append({'id': curie(s[1]), 'targets': targets, 'messages': msgs, 'sparql': len(sparql),
-                       'properties': len(sg.objs(s, SH + 'property'))})
+                       'properties': len(sg.objs(s, SH + 'property')),
+                       'description': lit(sg, s, SH + 'description'),
+                       'warning': 'sh:Warning' in severities or curie(SH + 'Warning') in severities})
     return shapes
 
 

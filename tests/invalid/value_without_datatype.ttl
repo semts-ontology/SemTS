@@ -1,0 +1,6 @@
+# Negative test (S04): an embedded value without a datatype.
+# expect: semts-sh:EmbeddedValueShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:value a semts:EmbeddedValue ; semts:valueString "0.42" .

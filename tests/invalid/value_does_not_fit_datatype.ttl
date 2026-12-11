@@ -1,0 +1,9 @@
+# Negative test (S04): value strings that do not fit their datatypes.
+# expect: semts-sh:EmbeddedValueShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:notADecimal a semts:EmbeddedValue ; semts:valueString "abc" ; semts:hasDatatype xsd:decimal .
+ex:notAFloat a semts:EmbeddedValue ; semts:valueString "1,5" ; semts:hasDatatype <http://qudt.org/vocab/datatype/FLOAT-DP> .
+ex:notADuration a semts:EmbeddedValue ; semts:valueString "5 minutes" ; semts:hasDatatype xsd:duration .

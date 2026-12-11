@@ -1,0 +1,7 @@
+# Negative test (E08): two descriptions without a language tag on one node.
+# expect: semts-sh:DescriptionShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix ex:    <https://example.org/tests/> .
+
+ex:spindleTemp a semts:DataDimension ;
+    semts:description "Temperature of the main spindle", "Measured at the front bearing" .

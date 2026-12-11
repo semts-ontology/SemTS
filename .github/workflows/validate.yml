@@ -15,9 +15,9 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r tools/requirements.txt
-      - name: Check the Turtle sources (syntax, OWL declarations, SKOS integrity)
+      - name: Check the Turtle sources (syntax, OWL declarations, SKOS integrity, labels, reused terms, instance IRIs)
         run: python tools/check_sources.py
-      - name: Validate examples, scenarios and sample data with the SHACL shapes
+      - name: Validate examples, scenarios and sample data with the SHACL shapes, and run the negative tests
         run: python tools/validate.py --repository
       - name: Run the competency questions
         run: python evaluation/competency_questions/evaluation_runner.py --all --require-results
@@ -25,3 +25,42 @@ jobs:
         run: |
           python tools/build.py
           git diff --exit-code || { echo "Generated files are out of date: run python tools/build.py and commit the result."; exit 1; }
+
+  # The two jobs below need the network (imported ontologies, external links). They report
+  # problems without failing the workflow; drop continue-on-error once they have run green.
+  reasoner:
+    name: OWL 2 DL profile and consistency (ROBOT, HermiT)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download ROBOT
+        run: curl -sSfL -o robot.jar https://github.com/ontodev/robot/releases/latest/download/robot.jar
+      - name: OWL 2 DL profile of the ontology and each vocabulary module
+        run: |
+          status=0
+          for f in ontology/current/ontology.ttl vocabularies/vocab_*.ttl; do
+            echo "== $f"
+            java -jar robot.jar validate-profile --input "$f" --profile DL --output profile.txt || { cat profile.txt; status=1; }
+          done
+          exit $status
+      - name: Consistency and satisfiable classes with HermiT
+        run: java -jar robot.jar reason --input ontology/current/ontology.ttl --reasoner HermiT --output reasoned.owl
+
+  links:
+    name: Links in the ontology, vocabularies and documentation
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r tools/requirements.txt
+      - name: Check that rdfs:seeAlso, dcterms:references and Markdown links resolve
+        run: python tools/check_links.py

@@ -1,6 +1,10 @@
 @prefix semts:    <https://w3id.org/semts/ontology#> .
 @prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
 @prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:       <https://example.org/line2/> .
 
 # One knowledge item, linked to each segment individually:
@@ -11,21 +15,42 @@ ex:S2 semts:segmentKnowledge ex:risingTrend .
 ex:risingTrend a semts:SegmentDataCharacteristic ;
     semts:knowledgeConcept semts-dv:TrendProperty ;
     semts:title "rising trend" ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ] ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "rising" ; semts:hasDatatype xsd:string ] ;
     semts:knowledgeGenerationEntity ex:trendRun .
 
-# A second, more specific characteristic for S1 only
-ex:S1 semts:segmentKnowledge ex:slopeS1 .
+# The linear trend of S1 is one result with two parts: a knowledge group of slope and intercept.
+# Each part has its own concept (from the feature extension) and a typed value with its unit.
+ex:S1 semts:segmentKnowledge ex:trendS1, ex:slopeS1, ex:interceptS1 .
+
+ex:trendS1 a semts:KnowledgeGroup ;
+    semts:knowledgeConcept semts-dv:LinearTrendTimewise ;
+    semts:title "linear temperature trend" ;
+    semts:groupKnowledge ex:slopeS1, ex:interceptS1 ;
+    semts:knowledgeGenerationEntity ex:trendRun .
 
 ex:slopeS1 a semts:SegmentDataCharacteristic ;
-    semts:knowledgeConcept semts-dv:LinearSlope ;      # from the feature extension
-    semts:title "slope in °C per minute" ;
-    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "0.42" ] ;
+    semts:knowledgeConcept semts-dv:LinearSlope ;
+    semts:title "temperature slope" ;
+    semts:hasValue [ a semts:EmbeddedValue ;
+        semts:valueString "0.42" ;
+        semts:hasDatatype xsd:decimal ;
+        semts:hasUnit unit:DEG_C-PER-MIN ] ;
+    semts:knowledgeGenerationEntity ex:trendRun .
+
+ex:interceptS1 a semts:SegmentDataCharacteristic ;
+    semts:knowledgeConcept semts-dv:LinearIntercept ;
+    semts:title "temperature at the start of S1" ;
+    semts:hasValue [ a semts:EmbeddedValue ;
+        semts:valueString "61.3" ;
+        semts:hasDatatype xsd:decimal ;
+        semts:hasUnit unit:DEG_C ] ;
     semts:knowledgeGenerationEntity ex:trendRun .
 
 #region provenance
 ex:trendRun a semts:KnowledgeGenerationMethod ;
     semts:knowledgeGenerationConcept semts-gv:TemporalFeatureExtraction ;
+    prov:wasAssociatedWith ex:featurePipeline ;
+    prov:endedAtTime "2026-03-02T10:05:00Z"^^xsd:dateTime ;
     semts:used ex:trendRun-inS1, ex:trendRun-inS2 ;
     semts:generated ex:trendRun-out .
 
@@ -33,6 +58,8 @@ ex:trendRun-inS1 a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:
 ex:trendRun-inS2 a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S2 .
 
 ex:trendRun-out a semts:KnowledgeGenerationOutput ;
-    semts:outputKnowledge ex:risingTrend, ex:slopeS1 ;
+    semts:outputKnowledge ex:risingTrend, ex:trendS1, ex:slopeS1, ex:interceptS1 ;
     semts:wasDerivedFrom ex:trendRun-inS1, ex:trendRun-inS2 .
+
+ex:featurePipeline a prov:SoftwareAgent ; rdfs:label "feature pipeline 2.3" .
 #endregion

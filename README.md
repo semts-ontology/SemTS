@@ -11,6 +11,7 @@
   <a href="https://semts-ontology.github.io/SemTS/#ontology">Ontology</a> &nbsp;|&nbsp;
   <a href="https://semts-ontology.github.io/SemTS/#vocabularies">Vocabularies</a> &nbsp;|&nbsp;
   <a href="https://semts-ontology.github.io/SemTS/#examples">Examples</a> &nbsp;|&nbsp;
+  <a href="https://semts-ontology.github.io/SemTS/#profiles">Application profiles</a> &nbsp;|&nbsp;
   <a href="https://semts-ontology.github.io/SemTS/#reference">Specification</a> &nbsp;|&nbsp;
   <a href="https://semts-ontology.github.io/SemTS/#cite">Cite</a>
 </p>
@@ -25,16 +26,17 @@ SemTS is an ontology to semantically structure insights gained from multivariate
 
 ## Architecture
 
-[![SemTS 1.3.0 architecture](assets/images/semts_architecture_1.3.0.png)](https://semts-ontology.github.io/SemTS/#ontology)
+[![SemTS 1.4.0 architecture](assets/images/semts_architecture_1.4.0.png)](https://semts-ontology.github.io/SemTS/#ontology)
 
-Version 1.3.0. In the [interactive diagram](https://semts-ontology.github.io/SemTS/#ontology) on the website, select a class or a property to see its definition, axioms and SHACL rules. The diagram of version 1.2.0 is [assets/images/semts.svg](assets/images/semts.svg).
+Version 1.4.0. In the [interactive diagram](https://semts-ontology.github.io/SemTS/#ontology) on the website, select a class or a property to see its definition, axioms and SHACL rules. The diagram of version 1.2.0 is [assets/images/semts.svg](assets/images/semts.svg).
 
 ## Namespace and versions
 
 - Prefix: `semts`
 - Namespace and ontology IRI: [https://w3id.org/semts/ontology#](https://w3id.org/semts/ontology#)
-- Current version (1.3.0): [https://w3id.org/semts/ontology](https://w3id.org/semts/ontology), also `https://w3id.org/semts/ontology/130`
-- Earlier versions: `https://w3id.org/semts/ontology/{version}` with `120`, `110`, `101` and `051`
+- Current version (1.4.0): [https://w3id.org/semts/ontology](https://w3id.org/semts/ontology), also `https://w3id.org/semts/ontology/140`
+- Earlier versions: `https://w3id.org/semts/ontology/{version}` with `130`, `120`, `110`, `101` and `051`
+- SHACL shapes: namespace `https://w3id.org/semts/shapes#` (prefix `semts-sh`), version `https://w3id.org/semts/shapes/140`
 
 All SemTS identifiers (ontology, vocabularies, shapes) are under [https://w3id.org/semts/](https://w3id.org/semts/). The ontology IRI leads browsers to the documentation and RDF clients to the ontology in RDF/XML, Turtle, JSON-LD or N-Triples.
 
@@ -44,20 +46,25 @@ The ontology says what kind of knowledge something is. Six SKOS vocabularies say
 
 All concepts with their definitions and mappings are in the [vocabulary documentation](https://semts-ontology.github.io/SemTS/#vocabularies).
 
+## Application profiles
+
+SemTS works alongside the standards of the domains it is used in. The [application profiles page](https://semts-ontology.github.io/SemTS/#profiles) describes how SemTS data fits with SOSA/SSN (sensors and observed properties), DCAT-AP (publishing segments in data portals) and ML-Schema with MLSO (reproducible machine learning runs), and lists further candidates such as CSVW, Croissant, DQV, the Asset Administration Shell, Brick and SAREF. The profiles are planned as separate modules with their own shapes; 1.4.0 prepares them, for example by removing the domain of `semts:commonContextKnowledge`.
+
 ## Repository
 
 | Path | Content |
 |---|---|
 | `ontology/current/ontology.ttl` | The ontology, the source of all other serialisations |
-| `ontology/versioned/{version}/` | Released versions: WIDOCO documentation up to 1.2.0, a frozen copy of the website from 1.3.0 |
+| `ontology/versioned/{version}/` | Released versions: WIDOCO documentation up to 1.2.0, a frozen copy of the website and all serialisations from 1.3.0 |
 | `vocabularies/` | The vocabulary modules (`.ttl` source, `.owl` generated) |
 | `evaluation/instance_validation/` | SHACL shapes |
+| `tests/invalid/` | Negative tests: data that must fail validation with a named shape ([README](tests/README.md)) |
 | `evaluation/competency_questions/` | Competency questions, sample data and the runner |
-| `examples/` | The nine examples shown on the website, as Turtle files ([README](examples/README.md)) |
+| `examples/` | The ten examples shown on the website, as Turtle files ([README](examples/README.md)) |
 | `application_scenarios/` | Application scenarios from research and industry projects ([scenarios.md](application_scenarios/scenarios.md)) |
 | `requirements/` | Requirements derived from interviews and expert discussions, and how SemTS addresses them |
 | `site/` | Sources of the website and the vendored WebVOWL ([how the site is built](site/README.md)) |
-| `tools/` | Build, validation and source checks |
+| `tools/` | Build, validation and source checks, and the term lists of reused vocabularies (`tools/reused_terms/`) |
 | `index.html`, `data/` | The website, generated |
 
 ## Publications and citation
@@ -86,6 +93,7 @@ Please cite as follows:
 
 ## Changelog
 
+- 12/11/26: Version 1.4.0: ML-Schema alignment corrected, typed and checked values, agents and sources, validity periods, append-only assessments, checks of Allen relations against timestamps, negative tests, modelling patterns and application profiles on the website. See [CHANGELOG.md](CHANGELOG.md), including the migration table, and [Changes in 1.4.0](https://semts-ontology.github.io/SemTS/#changes)
 - 11/18/26: Version 1.3.0 of the ontology, SHACL shapes and modular vocabularies, with a new website generated from the sources. See [CHANGELOG.md](CHANGELOG.md) and [Changes in 1.3.0](https://semts-ontology.github.io/SemTS/#changes)
 - 12/04/25: Updated version (1.2.0). Detailed changes are tracked in the documentation + updated vocabularies
 - 08/04/25: Updated version (1.1.0). Detailed changes are tracked in the documentation

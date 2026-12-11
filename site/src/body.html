@@ -8,7 +8,7 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main"></nav>
     <div class="head-right">
-      <span class="version">Ontology 1.3.0</span>
+      <span class="version">Ontology 1.4.0</span>
       <a class="gh" href="https://github.com/semts-ontology/SemTS"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
     </div>
@@ -29,7 +29,7 @@
         <a class="btn btn-secondary" href="#vocabularies">Browse the vocabularies</a>
       </div>
       <ul class="facts">
-        <li>Version 1.3.0</li>
+        <li>Version 1.4.0</li>
         <li>OWL 2 ontology with SHACL shapes</li>
         <li data-concept-count>SKOS vocabularies in 6 modules</li>
         <li>CC BY 4.0</li>
@@ -88,7 +88,7 @@
         <h3>Combined, each makes the other more useful</h3>
         <ul>
           <li>An operating limit stated by an expert becomes the threshold of an anomaly detector, and the detector's result points back to the limit it used as input knowledge.</li>
-          <li>A detected anomaly is confirmed or rejected by an expert. The confirmation is knowledge in its own right, with the anomaly as its input.</li>
+          <li>A detected anomaly is confirmed or rejected by an expert. The verdict is knowledge in its own right, with the anomaly as its input, and the anomaly's current status follows from the latest verdict.</li>
           <li>Relations connect a computed result to the assumption it supports or contradicts, so outdated assumptions surface instead of being silently overwritten.</li>
           <li>Both kinds share the same segments, concepts and provenance model: one query returns everything known about an interval, whatever its source.</li>
         </ul>
@@ -116,7 +116,7 @@
         </div>
         <div class="layer-col" style="--c: var(--gen)">
           <h3>Knowledge generation</h3>
-          <p>Every knowledge item names the activity that produced it, with that activity's inputs and outputs, so results can be traced and fed into later analyses. Built on PROV-O and ML-Schema.</p>
+          <p>Every knowledge item names the run that produced it, with that run's inputs, outputs and responsible agent, so results can be traced and fed into later analyses. Built on PROV-O and ML-Schema.</p>
           <ul class="termlist" data-terms="semts:KnowledgeGenerationEntity semts:KnowledgeGenerationMethod semts:KnowledgeComparisonMeasure semts:KnowledgeReasoning" style="--c: var(--gen); --t: var(--gen-t)"></ul>
         </div>
       </div>
@@ -182,10 +182,10 @@
   <div class="wrap">
     <div class="page-head">
       <h1>Ontology architecture</h1>
-      <p class="lede">SemTS 1.3.0 has <span data-count="classes"></span> classes and <span data-count="props"></span> properties in three layers. Select a class or a property to see its definition, axioms and the SHACL rules that apply to it. The complete graph, drawn with WebVOWL, is part of the <a href="#spec-vowl-h">specification</a>.</p>
+      <p class="lede">SemTS 1.4.0 has <span data-count="classes"></span> classes and <span data-count="props"></span> properties in three layers. Select a class or a property to see its definition, axioms and the SHACL rules that apply to it. The complete graph, drawn with WebVOWL, is part of the <a href="#spec-vowl-h">specification</a>.</p>
     </div>
     <div class="arch-tools">
-      <button class="btn btn-secondary btn-small" id="arch-new" aria-pressed="false">Highlight what is new in 1.3.0</button>
+      <button class="btn btn-secondary btn-small" id="arch-new" aria-pressed="false">Highlight what is new in 1.4.0</button>
       <button class="btn btn-secondary btn-small" id="arch-reset">Clear selection</button>
       <button class="btn btn-secondary btn-small" id="arch-copy">Copy diagram as SVG</button>
     </div>
@@ -203,31 +203,32 @@
           <tbody>
             <tr><td><code>semts:segmentKnowledge</code></td><td>The knowledge holds for each linked segment on its own.</td><td>Any number of segments.</td><td><a href="#ex-segment-knowledge">Rising trend on S1 and S2</a></td></tr>
             <tr><td><code>semts:multiSegmentKnowledge</code></td><td>The knowledge is only meaningful for the set of segments together.</td><td>None or at least two segments. A segment relation needs two.</td><td><a href="#ex-multi-segment">Similarity of two heartbeats</a></td></tr>
-            <tr><td><code>semts:commonContextKnowledge</code><span class="badge-new">new</span></td><td>Context that is relevant under the segment's conditions but is not a statement about the segment.</td><td>Common context knowledge may not be linked with the other two properties.</td><td><a href="#ex-common-context">Default machine temperature</a></td></tr>
+            <tr><td><code>semts:commonContextKnowledge</code></td><td>Context that is relevant under the segment's conditions but is not a statement about the segment.</td><td>Common context knowledge may not be linked with the other two properties. The property has no domain, so <a href="#profiles">application profiles</a> can also attach context to a machine or a site.</td><td><a href="#ex-common-context">Default machine temperature</a></td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-head"><div><h2>Highlights of version 1.3.0</h2></div></div>
+      <div class="section-head"><div><h2>Highlights of version 1.4.0</h2></div><a class="btn btn-secondary btn-small" href="#changes">All changes</a></div>
       <ul class="changes prose" style="max-width: 80ch">
-        <li><strong>Knowledge relations</strong> <span class="badge-new">new</span><br><span class="muted">An abstract <code>KnowledgeRelation</code> that is either directed (source and target) or undirected (two or more participants). The meaning comes from a concept, for example <code>semts-sv:Causes</code> or <code>semts-dv:Correlation</code>.</span></li>
-        <li><strong>Common context knowledge</strong> <span class="badge-new">new</span><br><span class="muted">Knowledge that is attached to segments as context without being scoped to them, linked through <code>commonContextKnowledge</code>.</span></li>
-        <li><strong>Allen's interval relations</strong><br><span class="muted">Thirteen relations between segments, each defined by a property chain over the segment index and the matching OWL-Time relation. The shapes check that an asserted relation is backed by the indexes.</span></li>
-        <li><strong>Stricter temporal indexes</strong><br><span class="muted">A segment has exactly one index: an instant, or an interval with one beginning and one end, both as timestamps or both as numeric positions, with the beginning strictly first.</span></li>
-        <li><strong>Modular vocabularies</strong><br><span class="muted">Data and scenario knowledge are split into stable cores and extension modules. The knowledge generation and quality measure vocabularies are aligned with MLST.</span></li>
+        <li><strong>Append-only assessments</strong> <span class="badge-new">new</span><br><span class="muted">Knowledge is never changed: later activities validate, reject or supersede it with directed relations, and the current status follows from the latest one.</span></li>
+        <li><strong>Provenance for PROV tools</strong> <span class="badge-new">new</span><br><span class="muted">Knowledge is a <code>prov:Entity</code>, every activity names its agent, and property chains give direct <code>prov:used</code> and <code>prov:wasDerivedFrom</code> links.</span></li>
+        <li><strong>Typed, checked values</strong><br><span class="muted">Every embedded value has one QUDT or XML Schema datatype, and the shapes check that its string fits.</span></li>
+        <li><strong>Time relations checked against the data</strong><br><span class="muted">Asserted Allen relations and parts are checked against the bounds of the indexes, and <code>before</code>, <code>after</code> and the new <code>inside</code> also relate point segments.</span></li>
+        <li><strong>ML-Schema alignment</strong><br><span class="muted">Generation methods are runs, hyperparameter suggestions are settings that name their parameter, and quality measures are model evaluations.</span></li>
+        <li><strong>Sources, validity periods and input roles</strong> <span class="badge-new">new</span><br><span class="muted">Knowledge from documents names its source, <code>validDuring</code> says when knowledge holds, and inputs can be marked as training or test data.</span></li>
       </ul>
     </div>
 
     <div class="section">
-      <div class="section-head"><div><h2>Standards SemTS builds on</h2><p>SemTS imports OWL-Time, DCAT and PROV-O and reuses classes from QUDT, ML-Schema and SKOS instead of redefining them.</p></div></div>
+      <div class="section-head"><div><h2>Standards SemTS builds on</h2><p>SemTS imports OWL-Time, DCAT and PROV-O and reuses classes from QUDT, ML-Schema, MLSO and SKOS instead of redefining them. Further vocabularies, such as SOSA, come in through <a href="#profiles">application profiles</a>.</p></div></div>
       <div class="reuse">
         <div><h4>DCAT 3</h4><p>Segments are <code>dcat:Dataset</code>s with distributions that point to the raw data. Referenced values are <code>dcat:Resource</code>s.</p></div>
         <div><h4>OWL-Time</h4><p>Segment indexes are temporal entities. Allen relations between segments follow from the relations between their indexes.</p></div>
-        <div><h4>PROV-O</h4><p>Generation entities are activities, inputs and outputs are entities, and <code>used</code>, <code>generated</code> and <code>wasDerivedFrom</code> specialise PROV.</p></div>
-        <div><h4>QUDT</h4><p>Units and datatypes of dimensions and values.</p></div>
-        <div><h4>ML-Schema</h4><p>Algorithms, hyperparameters, models, implementations and evaluation measures.</p></div>
+        <div><h4>PROV-O</h4><p>Generation entities are activities with agents, knowledge, inputs and outputs are entities, and <code>used</code>, <code>generated</code>, <code>wasDerivedFrom</code> and <code>knowledgeGenerationEntity</code> specialise PROV.</p></div>
+        <div><h4>QUDT</h4><p>Units, and datatypes of dimensions and values next to XML Schema datatypes.</p></div>
+        <div><h4>ML-Schema</h4><p>Runs, algorithms, hyperparameter settings, models and model evaluations, with optional detail on implementations.</p></div>
         <div><h4>SKOS</h4><p>All vocabularies are SKOS concept schemes. Ontology classes point to concepts through three hook properties.</p></div>
       </div>
     </div>
@@ -253,9 +254,10 @@
             <tr><td><code>semts:DataKnowledge</code> and its subclasses</td><td><code>knowledgeConcept</code></td><td><button class="term" data-mod="dv">semts-dv</button></td><td><button class="term" data-mod="dfx">semts-dfx</button> example feature catalogue, included by default</td></tr>
             <tr><td><code>semts:ScenarioKnowledge</code></td><td><code>knowledgeConcept</code></td><td><button class="term" data-mod="sv">semts-sv</button></td><td><button class="term" data-mod="msv">semts-msv</button> example manufacturing module, opt-in</td></tr>
             <tr><td><code>semts:KnowledgeRelation</code></td><td><code>knowledgeConcept</code></td><td>Relation concepts in <button class="term" data-mod="dv">semts-dv</button> and <button class="term" data-mod="sv">semts-sv</button></td><td>Scope notes say whether a concept is meant for directed or undirected use</td></tr>
-            <tr><td><code>semts:KnowledgeGroup</code></td><td><code>knowledgeConcept</code></td><td>Any, typically <button class="term" data-concept="semts-dv:Clustering">semts-dv:Clustering</button> or <button class="term" data-concept="semts-dv:Cluster">semts-dv:Cluster</button></td><td></td></tr>
-            <tr><td><code>semts:MethodKnowledge</code>, <code>semts:Algorithm</code>, <code>semts:Hyperparameter</code></td><td><code>knowledgeConcept</code></td><td><button class="term" data-mod="gv">semts-gv</button>, branch Method Knowledge</td><td>The recommended algorithm itself is classified with <code>mlso:hasAlgorithmType</code></td></tr>
+            <tr><td><code>semts:KnowledgeGroup</code></td><td><code>knowledgeConcept</code></td><td>Any, typically <button class="term" data-concept="semts-dv:Clustering">semts-dv:Clustering</button> or <button class="term" data-concept="semts-dv:Cluster">semts-dv:Cluster</button> for collections, <button class="term" data-concept="semts-dv:LinearTrendTimewise">semts-dv:LinearTrendTimewise</button> or <button class="term" data-concept="semts-gv:MethodConfiguration">semts-gv:MethodConfiguration</button> for wholes made of parts</td><td>Scope notes say whether a group concept is a collection or a whole</td></tr>
+            <tr><td><code>semts:MethodKnowledge</code>, <code>semts:Algorithm</code>, <code>semts:Hyperparameter</code></td><td><code>knowledgeConcept</code></td><td><button class="term" data-mod="gv">semts-gv</button>, branch Method Knowledge</td><td>The suggested algorithm itself is classified with <code>mlso:hasAlgorithmType</code>, a setting names its parameter with <code>mls:specifiedBy</code></td></tr>
             <tr><td><code>semts:KnowledgeGenerationEntity</code></td><td><code>knowledgeGenerationConcept</code></td><td><button class="term" data-mod="gv">semts-gv</button></td><td>Mapped to MLST task types and learning methods</td></tr>
+            <tr><td><code>semts:KnowledgeGenerationInput</code></td><td><code>inputRole</code></td><td><button class="term" data-mod="gv">semts-gv</button>, branch <button class="term" data-concept="semts-gv:InputRole">Input Role</button></td><td>Training, test and reference data</td></tr>
             <tr><td><code>semts:KnowledgeQualityMeasure</code></td><td><code>qualityMeasureConcept</code></td><td><button class="term" data-mod="qv">semts-qv</button></td><td>Mapped to MLST evaluation measures</td></tr>
           </tbody>
         </table>
@@ -291,11 +293,92 @@
   <div class="wrap">
     <div class="page-head">
       <h1>Examples</h1>
-      <p class="lede">Nine small graphs, each with a picture and the Turtle behind it. All of them conform to the SemTS 1.3.0 shapes, including the provenance the shapes require, which is folded away until you open it. Terms in the code link to their definitions.</p>
+      <p class="lede">Ten small graphs, each with a picture and the Turtle behind it. All of them conform to the SemTS 1.4.0 shapes, including the provenance the shapes require, which is folded away until you open it. Terms in the code link to their definitions.</p>
     </div>
     <div class="ex-layout">
       <nav class="ex-index" aria-label="Examples"><ol id="ex-index"></ol></nav>
       <div id="ex-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ APPLICATION PROFILES -->
+<section class="page" data-page="profiles" aria-label="Application profiles">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Application profiles</h1>
+      <p class="lede">The SemTS core stays domain-neutral. An application profile combines it with one external vocabulary for a kind of data or a community, such as sensor observations, open-data portals or machine-learning experiments, without changing the core.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div><h2>What a profile is</h2><p>Profiles follow the model of DCAT-AP, which profiles DCAT for European data portals.</p></div></div>
+      <div class="notes-grid">
+        <div class="prose">
+          <p><strong>A module of its own.</strong> A profile has its own namespace under <code>https://w3id.org/semts/profile/</code>, its own term declarations, SHACL shapes and documentation, and a version of its own that names the SemTS version it builds on.</p>
+          <p><strong>Adds, never removes.</strong> A profile states how SemTS classes and properties relate to the external vocabulary and can make shapes stricter. It cannot remove an axiom or relax a shape of the core, so data that conforms to a profile also conforms to SemTS.</p>
+          <p><strong>Declared in the data.</strong> A graph names the profiles it follows with <code>dcterms:conformsTo</code>. Validators load the core shapes together with the shapes of each named profile.</p>
+          <p><strong>Prepared in 1.4.</strong> <code>semts:commonContextKnowledge</code> no longer has a domain, so a profile can attach context knowledge to a machine, a sensor or a site without a reasoner concluding that it is a segment. <code>segmentKnowledge</code> and <code>multiSegmentKnowledge</code> keep their domain, because their knowledge is about stretches of data.</p>
+        </div>
+        <div data-code="pr-pattern"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div><h2>Recommended first</h2><p>Three profiles extend what SemTS already does most directly. None is published yet: this page records the plan and the hooks each one uses, so that data written today can follow a profile later.</p></div></div>
+      <div class="profiles">
+        <article class="profile">
+          <div class="profile-head"><h3>Sensor observations: SOSA and SSN</h3><span class="tag" style="--c:var(--dat);--t:var(--dat-t)">data</span></div>
+          <p class="muted small">W3C and OGC Semantic Sensor Network ontology, 2017 Recommendation and the 2023 edition in progress (namespace <code>sosa:</code>, <code>ssn:</code>)</p>
+          <p>Says what a dimension measures, on which feature, with which sensor. Segments become observation collections of a machine or a site, data dimensions name their observed property, and context knowledge about the machine, such as its default temperature, is attached to the machine itself. This is where the SOSA bridge and context knowledge on machines of the 1.4 review (items F04 and F05) will go.</p>
+          <dl class="kv"><dt>SemTS hooks</dt><dd><code>DataDimension</code>, <code>TimeSeriesSegment</code>, <code>commonContextKnowledge</code> without domain</dd>
+            <dt>The profile adds</dt><dd>Correspondences such as segment ↔ <code>sosa:ObservationCollection</code> (new in the 2023 edition), shapes that require an observed property per dimension and a feature of interest per complete series, and context knowledge on <code>sosa:FeatureOfInterest</code></dd>
+            <dt>Note</dt><dd>The 2023 edition deprecates <code>sosa:ObservableProperty</code> in favour of <code>sosa:Property</code>; the profile follows the edition that is a Recommendation when it is published.</dd></dl>
+          <div data-code="pr-sosa"></div>
+        </article>
+        <article class="profile">
+          <div class="profile-head"><h3>Data portals: DCAT-AP</h3><span class="tag" style="--c:var(--dat);--t:var(--dat-t)">data</span></div>
+          <p class="muted small">DCAT Application Profile for data portals in Europe, SEMIC, version 3.0.1 (namespace <code>dcat:</code> with DCAT-AP shapes)</p>
+          <p>Makes segment catalogues harvestable by data portals such as data.europa.eu. Segments are already <code>dcat:Dataset</code>s with distributions, so the profile mainly adds what DCAT-AP requires of a published dataset, and groups the segments of one recording as a dataset series.</p>
+          <dl class="kv"><dt>SemTS hooks</dt><dd><code>TimeSeriesSegment ⊑ dcat:Dataset</code>, <code>dcat:distribution</code>, <code>ReferencedValue ⊑ dcat:Resource</code>, <code>dcat:temporalResolution</code></dd>
+            <dt>The profile adds</dt><dd>Shapes that require <code>dcterms:title</code>, <code>dcterms:description</code>, a publisher and a licence on published segments and distributions, <code>dcat:DatasetSeries</code> for recordings split into segments, and the DCAT-AP controlled vocabularies for file types and themes</dd>
+            <dt>Note</dt><dd><code>semts:title</code> and <code>semts:description</code> stay SemTS data properties; the profile requires the <code>dcterms</code> terms in addition, because OWL 2 DL does not allow a data property under an annotation property.</dd></dl>
+          <div data-code="pr-dcatap"></div>
+        </article>
+        <article class="profile">
+          <div class="profile-head"><h3>Machine learning experiments: ML-Schema and MLSO</h3><span class="tag" style="--c:var(--gen);--t:var(--gen-t)">generation</span></div>
+          <p class="muted small">W3C ML Schema Community Group, ML-Schema core (namespace <code>mls:</code>), with the MLSO taxonomies (MLST)</p>
+          <p>For analyses that must be reproducible: every run names the software it executed and its version, every hyperparameter it used, the task and the data, and every evaluation names its measure. Since 1.4 the core classes are aligned with ML-Schema, so the profile mainly turns the optional detail into requirements.</p>
+          <dl class="kv"><dt>SemTS hooks</dt><dd><code>KnowledgeGenerationMethod ⊑ mls:Run</code>, <code>Algorithm ⊑ mls:Algorithm</code>, <code>Hyperparameter ⊑ mls:HyperParameterSetting</code>, <code>KnowledgeQualityMeasure ⊑ mls:ModelEvaluation</code>, <code>ModelInstance ⊑ mls:Model</code></dd>
+            <dt>The profile adds</dt><dd>Shapes that require <code>mls:executes</code> with a versioned <code>mls:Implementation</code>, the settings of each run as <code>mls:hasInput</code>, the task with <code>mls:achieves</code>, and the evaluation measure of each quality measure; an import of ML-Schema, so a reasoner applies its axioms</dd>
+            <dt>Note</dt><dd>Values stay in <code>semts:hasValue</code>; the profile does not use <code>mls:hasValue</code>.</dd></dl>
+          <div data-code="pr-mls"></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div><h2>Further candidates</h2><p>Useful for particular data or communities. Each would follow the same pattern.</p></div></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th style="width:21%">Profile</th><th style="width:27%">Vocabulary</th><th>What it would add</th><th style="width:20%">SemTS hooks</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tabular files</strong></td><td>CSV on the Web (CSVW), W3C Recommendation 2015</td><td>A machine-readable description of each file: its columns, their names, datatypes and units, and which column holds the time. It formalises the SemTS column conventions for files.</td><td><code>columnName</code>, <code>dimensionPosition</code>, <code>hasDatatype</code>, <code>dcat:Distribution</code></td></tr>
+            <tr><td><strong>ML-ready datasets</strong></td><td>Croissant 1.1, MLCommons (schema.org based)</td><td>Exports segments as datasets that machine-learning loaders read directly, with record sets and fields derived from the dimensions, and the responsible-AI fields of Croissant RAI.</td><td><code>TimeSeriesSegment</code>, <code>DataDimension</code>, <code>columnName</code></td></tr>
+            <tr><td><strong>Data quality</strong></td><td>Data Quality Vocabulary (DQV), W3C Note 2016</td><td>Quality of the data itself, such as completeness or the share of missing samples per segment, as quality measurements with a metric, next to the quality of knowledge that SemTS records.</td><td><code>KnowledgeQualityMeasure</code>, <code>qualityMeasureConcept</code>, segments as <code>dcat:Dataset</code></td></tr>
+            <tr><td><strong>Industrial assets</strong></td><td>Asset Administration Shell, IDTA 02008 Time Series Data submodel</td><td>Links segments to the time series segments of an asset's digital twin, and attaches context knowledge to the asset.</td><td><code>TimeSeriesSegment</code>, <code>dcat:distribution</code>, <code>commonContextKnowledge</code></td></tr>
+            <tr><td><strong>Buildings</strong></td><td>Brick schema with its reference schema (<code>ref:TimeseriesReference</code>)</td><td>Connects segments to Brick points and equipment, and the distribution of a segment to the time series database that stores the point.</td><td><code>dcat:distribution</code>, <code>columnName</code>, <code>commonContextKnowledge</code></td></tr>
+            <tr><td><strong>Smart industry and energy</strong></td><td>ETSI SAREF with SAREF4INMA (industry and manufacturing) and SAREF4ENER</td><td>Devices, measurements and production equipment in IoT settings. It can build on the SOSA profile through the SSN-SAREF alignment of the 2023 edition.</td><td>as for SOSA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div><h2>What stays in the core</h2></div></div>
+      <div class="prose" style="max-width: 80ch">
+        <p>Vocabularies that every SemTS graph needs remain part of the core: OWL-Time for indexes, DCAT for segments and distributions, PROV-O for provenance, QUDT and XML Schema for units and datatypes, SKOS for the vocabularies, and the ML-Schema classes that SemTS classes specialise. A profile is for an external model that only some users need, and that would otherwise make the core depend on it.</p>
+        <p>Want a profile for your domain, or to help with one of the candidates? <a href="https://github.com/semts-ontology/SemTS/issues">Open an issue on GitHub</a> or <a href="#contact">get in touch</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -334,12 +417,12 @@
         </li>
         <li>
           <h3>Attach knowledge with a concept</h3>
-          <p class="muted">Pick the class for the kind of knowledge and a concept for its meaning. Data, scenario and method knowledge carry exactly one value.</p>
+          <p class="muted">Pick the class for the kind of knowledge and a concept for its meaning. Data, scenario and method knowledge carry exactly one value, and an embedded value has exactly one datatype.</p>
           <div data-code="gs-knowledge"></div>
         </li>
         <li>
           <h3>Record how it was produced</h3>
-          <p class="muted">Every knowledge item names one generation entity. The entity uses inputs and generates outputs that list the knowledge.</p>
+          <p class="muted">Every knowledge item names one generation entity: the run or other activity that produced it. The entity names its agent, uses inputs and generates outputs that list the knowledge.</p>
           <div data-code="gs-provenance"></div>
         </li>
         <li>
@@ -352,7 +435,134 @@
           <p class="muted">Because feature concepts point to their core family, a query for the family also finds every concrete feature.</p>
           <div data-code="gs-query"></div>
         </li>
+        <li>
+          <h3>Go further</h3>
+          <p class="muted">The <a href="#patterns">modelling patterns</a> show how to relate segments in time, assess knowledge, record sources and settings, and describe files. <a href="#profiles">Application profiles</a> connect SemTS to vocabularies such as SOSA, DCAT-AP and ML-Schema.</p>
+        </li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DOCS: MODELLING PATTERNS -->
+<section class="page" data-page="patterns" aria-label="Modelling patterns">
+  <div class="wrap docs">
+    <nav class="docs-nav" data-docs-nav aria-label="Documentation"></nav>
+    <div class="docs-body">
+      <div class="page-head">
+        <h1>Modelling patterns</h1>
+        <p class="lede">How to express common situations with SemTS, and how to query them. Every pattern uses only the ontology and its vocabularies; the examples show each one in a complete graph.</p>
+      </div>
+      <ul class="pt-toc" id="pt-toc"></ul>
+
+      <h2 class="spec-h" id="pt-time">Relate segments in time</h2>
+      <div class="prose">
+        <p>SemTS defines Allen's interval relations between segments, from <code>before</code> to <code>equals</code>, and <code>inside</code> from an interval segment to a point segment. Each relation has a property chain over the segment index, so a reasoner infers it when the matching OWL-Time relation holds between the indexes. SemTS does not derive OWL-Time relations from timestamps: assert the OWL-Time relation or the SemTS relation yourself. The shapes then check every asserted relation, between segments or between their indexes, against the bounds of the indexes.</p>
+        <p><code>before</code> and <code>after</code> correspond to <code>time:before</code> and <code>time:after</code>, which also relate instants, so they hold for point segments too. Both segments must use the same time basis: both timestamps, or numeric positions with the same TRS. Two numeric positions without a TRS count as the same basis.</p>
+      </div>
+      <div data-code="pt-allen"></div>
+      <div class="tbl-wrap" style="margin-top:16px"><table class="tbl"><thead><tr><th style="width:34%">Relation of A to B</th><th>Holds when A = [a1, a2] and B = [b1, b2]; an instant has a1 = a2</th></tr></thead><tbody>
+        <tr><td><code>before</code> / <code>after</code></td><td>a2 &lt; b1 / b2 &lt; a1</td></tr>
+        <tr><td><code>meets</code> / <code>metBy</code></td><td>a2 = b1 / b2 = a1</td></tr>
+        <tr><td><code>overlaps</code> / <code>overlappedBy</code></td><td>a1 &lt; b1 &lt; a2 &lt; b2 / b1 &lt; a1 &lt; b2 &lt; a2</td></tr>
+        <tr><td><code>starts</code> / <code>startedBy</code></td><td>a1 = b1 and a2 &lt; b2 / a1 = b1 and b2 &lt; a2</td></tr>
+        <tr><td><code>during</code> / <code>contains</code></td><td>b1 &lt; a1 and a2 &lt; b2 / a1 &lt; b1 and b2 &lt; a2</td></tr>
+        <tr><td><code>finishes</code> / <code>finishedBy</code></td><td>a2 = b2 and b1 &lt; a1 / a2 = b2 and a1 &lt; b1</td></tr>
+        <tr><td><code>equals</code> (symmetric)</td><td>a1 = b1 and a2 = b2</td></tr>
+        <tr><td><code>inside</code>, from an interval to a point</td><td>a1 &lt; b1 = b2 &lt; a2</td></tr>
+      </tbody></table></div>
+      <p class="small muted">A part also lies within its direct parent: the shapes check that a segment linked with <code>isPartOf</code> lies within the bounds of its parent and uses only dimensions the parent lists.</p>
+
+      <h2 class="spec-h" id="pt-values">Values and datatypes</h2>
+      <div class="prose">
+        <p>An embedded value is a string with exactly one datatype that says how to read it: a QUDT datatype or an XML Schema datatype. The shapes check that the string fits its datatype, so a cast in SPARQL never fails silently. Units come from QUDT.</p>
+        <p>A value that refers to another resource, such as the medoid of a cluster, is a string of type <code>xsd:anyURI</code>, and <code>IRI()</code> turns it back into a link. For categories, prefer a specific concept as the knowledge concept where a vocabulary has one.</p>
+      </div>
+      <div data-code="pt-values"></div>
+      <div class="tbl-wrap" style="margin-top:16px"><table class="tbl"><thead><tr><th style="width:44%">Datatypes</th><th>Accepted strings</th></tr></thead><tbody>
+        <tr><td><code>xsd:integer</code>, <code>xsd:int</code>, <code>xsd:long</code>, QUDT <code>INTEGER</code>, and <code>xsd:nonNegativeInteger</code></td><td>an optional sign and digits, such as <code>-12</code>; no minus sign for non-negative integers</td></tr>
+        <tr><td><code>xsd:decimal</code>, QUDT <code>DECIMAL</code></td><td>a decimal number without exponent, such as <code>0.42</code></td></tr>
+        <tr><td><code>xsd:double</code>, <code>xsd:float</code>, QUDT <code>FLOAT-DP</code>, <code>FLOAT-SP</code></td><td>a decimal number with optional exponent, such as <code>2.5e-3</code>, or <code>INF</code>, <code>-INF</code>, <code>NaN</code></td></tr>
+        <tr><td><code>xsd:boolean</code>, QUDT <code>BOOLEAN</code></td><td><code>true</code>, <code>false</code>, <code>1</code>, <code>0</code></td></tr>
+        <tr><td><code>xsd:dateTimeStamp</code>, <code>xsd:dateTime</code></td><td>an ISO 8601 date and time; a time zone is required for <code>dateTimeStamp</code></td></tr>
+        <tr><td><code>xsd:duration</code></td><td>an ISO 8601 duration, such as <code>PT5M</code></td></tr>
+        <tr><td><code>xsd:anyURI</code></td><td>an absolute IRI, starting with a scheme and a colon</td></tr>
+        <tr><td><code>xsd:string</code>, QUDT <code>STRING</code></td><td>any string</td></tr>
+      </tbody></table></div>
+      <p class="small muted">Other datatypes are accepted with a warning that the value is not checked. An XML Schema datatype IRI used as an object is fine for RDF, SPARQL and SHACL but is outside OWL 2 DL; check data with SHACL and an OWL RL reasoner, and the ontology with a DL reasoner.</p>
+
+      <h2 class="spec-h" id="pt-groups">Results with several parts</h2>
+      <div class="prose">
+        <p>A result with several parts, such as a linear trend made of slope and intercept, is a knowledge group of single-valued items, each with its own concept. Bulk results such as arrays, models or files are one referenced value instead.</p>
+        <p>A group is either a <strong>collection</strong> of items that share something, such as a cluster and its members, or a <strong>whole</strong> made of parts, such as a linear trend or a method configuration. The group's concept says which. Each item keeps its own segment links, generation entity and status, and an assessment of a whole does not extend to its parts.</p>
+      </div>
+      <div data-code="pt-groups"></div>
+
+      <h2 class="spec-h" id="pt-methods">Methods, settings and runs</h2>
+      <div class="prose">
+        <p>Each algorithm suggestion is its own <code>semts:Algorithm</code> that names the algorithm with <code>mlso:hasAlgorithmType</code>; its value holds only an identifier. Each suggested parameter value is a <code>semts:Hyperparameter</code> that names its parameter with <code>mls:specifiedBy</code>. A knowledge group with the concept Method Configuration bundles an algorithm with its settings. A later tuning run creates new settings and a new group that supersedes the old one, and both groups can share the algorithm item.</p>
+        <p>A generation entity is one run: it lists the inputs and outputs of that execution. Its concept gives the kind of method. ML-Schema detail is optional: <code>mls:executes</code> names the software with its version and <code>mls:realizes</code> the algorithm. To find knowledge by algorithm, follow <code>(mls:realizes|mls:executes/mls:implements)</code>.</p>
+      </div>
+      <div data-code="pt-methods"></div>
+
+      <h2 class="spec-h" id="pt-agents">Agents and the three times</h2>
+      <div class="prose">
+        <p>Every generation entity names the agent responsible for it with <code>prov:wasAssociatedWith</code>: a person (<code>prov:Person</code>), software including pipelines and LLM agents (<code>prov:SoftwareAgent</code>, with name and version in the label), or an organisation. The measured machine is not an agent. If the producer is unknown, name the organisation that publishes the data. Activities state when they ended with <code>prov:endedAtTime</code>; assessments must.</p>
+        <p>Three times are kept apart: the <strong>data time</strong> is the segment index, the <strong>validity time</strong> is the optional period in which the knowledge holds (<code>semts:validDuring</code>; an interval without an end holds from its beginning on), and the <strong>recording time</strong> is the end time of the generating activity.</p>
+      </div>
+      <div data-code="pt-agents"></div>
+
+      <h2 class="spec-h" id="pt-sources">Sources of knowledge</h2>
+      <div class="prose">
+        <p>Inputs are knowledge or raw data. Knowledge taken from a handbook, a standard or a log is generated by a reasoning activity, which may have no inputs, and names the document as its source with <code>prov:wasDerivedFrom</code>, pointing to a <code>dcat:Resource</code> for the document or a part of it. The shapes warn when knowledge from a reasoning activity without inputs names no source. A referenced value's own DCAT description is about the file holding the value, not about where the knowledge came from.</p>
+      </div>
+      <div data-code="pt-sources"></div>
+
+      <h2 class="spec-h" id="pt-assess">Assess knowledge</h2>
+      <div class="prose">
+        <p>Knowledge is never changed or deleted. A later activity adds an assessment: a directed knowledge relation from the assessing knowledge to the assessed item, generated by any generation entity, such as an expert's review, a recomputation or a tuning run. Its concept sets the effect on the status of the target. The current status of an item is the concept of the latest assessment that targets it, ordered by the end time of the generating activity; without an assessment the item is unassessed, and two assessments with the same time are a conflict to report.</p>
+      </div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:44%">Concept of the assessment</th><th>Status of the target</th></tr></thead><tbody>
+        <tr><td><code>semts-sv:Validates</code></td><td>confirmed</td></tr>
+        <tr><td><code>semts-sv:Rejects</code></td><td>rejected</td></tr>
+        <tr><td><code>semts-sv:Supersedes</code></td><td>replaced by the source, after recomputation, correction or tuning</td></tr>
+        <tr><td><code>semts-sv:Supports</code>, <code>semts-sv:Contradicts</code></td><td>unchanged: evidence for or against the target, not a verdict</td></tr>
+      </tbody></table></div>
+      <div class="prose" style="margin-top:14px">
+        <p>Confidence stays separate: a quality measure such as Confidence rates an item but does not change its status. A quality measure is attached by the activity that generated the item; a later rating, such as an expert's confidence, is new knowledge with its own quality measure. The data a measure was computed on is an input of the generating activity with the role <code>semts-gv:TestData</code>.</p>
+      </div>
+      <div data-code="pt-assess"></div>
+
+      <h2 class="spec-h" id="pt-prov">Provenance with PROV-O</h2>
+      <div class="prose">
+        <p>Knowledge is a <code>prov:Entity</code>, and <code>knowledgeGenerationEntity</code> specialises <code>prov:wasGeneratedBy</code>. The input and output nodes stay; two property chains add direct links, <code>semts:usedInput</code> from an activity to what it used and <code>semts:derivedFromInput</code> from knowledge to what it was derived from. They specialise <code>prov:used</code> and <code>prov:wasDerivedFrom</code>, so tools that only know PROV reach the same lineage after OWL RL reasoning. Without a reasoner, follow the input and output nodes.</p>
+      </div>
+      <div data-code="pt-prov"></div>
+
+      <h2 class="spec-h" id="pt-directed">Directed relations between segments</h2>
+      <div class="prose">
+        <p>Each segment links its own knowledge item, and a directed knowledge relation runs from the source item to the target item. The relation can carry a value, such as a lag, and quality measures. <code>multiSegmentKnowledge</code> stays the choice for undirected measures such as a distance or a similarity. When the segments have no knowledge of their own, as in a Granger test between two whole series, the pattern needs a stand-in item per segment.</p>
+      </div>
+      <div data-code="pt-directed"></div>
+
+      <h2 class="spec-h" id="pt-files">Files, columns and sampling</h2>
+      <div class="prose">
+        <p>A file has one time column, its first column unless the distribution's description says otherwise. <code>dimensionPosition</code> counts the data columns from 0 and does not count the time column, as in a dataframe whose index is the time. <code>columnName</code> gives the column header in a file or the field name in a database; when both are given, the name takes precedence. Numeric positions count data rows from 0, without the header, and timestamps in the file use the segment's time basis. For a time series database, the distribution identifies the series, the segment index gives the time range and <code>columnName</code> the field.</p>
+        <p>Segments are <code>dcat:Dataset</code>s, so <code>dcat:temporalResolution</code> gives the nominal sampling period as an <code>xsd:duration</code>. For irregular sampling, leave it out or give the typical spacing and say so in <code>semts:description</code>. Durations are decimal, so rates such as 360 Hz are rounded.</p>
+      </div>
+      <div data-code="pt-files"></div>
+
+      <h2 class="spec-h" id="pt-derived">Derived data</h2>
+      <div class="prose">
+        <p>Preprocessing of raw data stays outside SemTS. A resampled copy can be another distribution of the same segment, since DCAT allows distributions that differ in resolution, each with its own <code>dcat:temporalResolution</code>. Inputs point to segments, not to distributions, so when it matters which copy an analysis used, the resampled copy becomes a segment of its own. Data with changed values, such as normalised or filtered data, is always a new segment linked to the raw one with <code>prov:wasDerivedFrom</code>, and knowledge computed on it names that segment as input.</p>
+      </div>
+      <div data-code="pt-derived"></div>
+
+      <h2 class="spec-h" id="pt-forecast">Forecast segments</h2>
+      <div class="prose">
+        <p>A forecast horizon has no data yet, so it is an artificial segment. It needs no distribution, but names the run that produced it with <code>prov:wasGeneratedBy</code>. The forecast values stay in the referenced value of the forecast knowledge.</p>
+      </div>
+      <div data-code="pt-forecast"></div>
     </div>
   </div>
 </section>
@@ -398,7 +608,7 @@
       <ul class="prose" id="spec-refs"></ul>
 
       <h2 class="spec-h">Changes from the last version</h2>
-      <p class="prose">The term-by-term comparison with version 1.2.0 and the migration notes are on <a href="#changes">Changes in 1.3.0</a>.</p>
+      <p class="prose">The term-by-term comparison with version 1.3.0 and the migration notes are on <a href="#changes">Changes in 1.4.0</a>.</p>
 
       <h2 class="spec-h">Acknowledgements</h2>
       <p class="prose">Versions up to 1.2.0 were documented with <a href="https://github.com/dgarijo/Widoco">WIDOCO</a> by Daniel Garijo, whose cross-reference section builds on <a href="https://essepuntato.it/lode/">LODE</a> by Silvio Peroni. This page follows their structure.</p>
@@ -431,9 +641,9 @@
     <div class="docs-body">
       <div class="page-head">
         <h1>Validation</h1>
-        <p class="lede">The SHACL shapes turn the ontology's intent into checks: cardinalities, value types, disjointness, consistent indexes and complete provenance. They are grouped here by what they protect.</p>
+        <p class="lede">The SHACL shapes turn the ontology's intent into checks: cardinalities, value types, disjointness, time relations that hold for the data, and complete provenance. They are grouped here by what they protect.</p>
       </div>
-      <p class="prose">Run them with any processor for <a href="https://www.w3.org/TR/shacl/">SHACL</a> Core and SHACL-SPARQL. The repository uses <a href="https://github.com/RDFLib/pySHACL">pySHACL</a> on <a href="https://github.com/RDFLib/rdflib">RDFLib</a>: <code>python tools/validate.py my-data.ttl</code> loads the shapes, the ontology and all vocabularies, and checks the examples, scenarios and sample data with <code>--repository</code>.</p>
+      <p class="prose">Run them with any processor for <a href="https://www.w3.org/TR/shacl/">SHACL</a> Core and SHACL-SPARQL. The repository uses <a href="https://github.com/RDFLib/pySHACL">pySHACL</a> on <a href="https://github.com/RDFLib/rdflib">RDFLib</a>: <code>python tools/validate.py my-data.ttl</code> loads the shapes, the ontology and all vocabularies. With <code>--repository</code> it checks the examples, scenarios and sample data, and runs the negative tests in <code>tests/invalid/</code>, each of which must fail with the shape it names. Shapes marked <span class="warn-tag">warning</span> report recommendations without making data invalid. From 1.4.0 the shapes have their own namespace, <code>https://w3id.org/semts/shapes#</code>.</p>
       <div id="shape-groups"></div>
     </div>
   </div>
@@ -512,45 +722,73 @@
 </section>
 
 <!-- ================================================================ DOCS: CHANGES -->
-<section class="page" data-page="changes" aria-label="Changes in 1.3.0">
+<section class="page" data-page="changes" aria-label="Changes in 1.4.0">
   <div class="wrap docs">
     <nav class="docs-nav" data-docs-nav aria-label="Documentation"></nav>
     <div class="docs-body">
       <div class="page-head">
-        <h1>Changes in 1.3.0</h1>
-        <p class="lede">What is new, what was corrected, and what data written for 1.2.0 needs before it validates.</p>
+        <h1>Changes in 1.4.0</h1>
+        <p class="lede">1.4.0 fixes the modelling errors found in the review of 1.3.0, makes validation check what the documentation says it checks, and adds knowledge sources, validity periods and append-only assessments. No SemTS term was renamed or removed. Validation is stricter, so some data written for 1.3.0 needs updates before it validates.</p>
       </div>
 
       <h2 class="spec-h">New in the model</h2>
       <ul class="changes prose">
-        <li><strong>Knowledge relations.</strong> <code>KnowledgeRelation</code> with a directed and an undirected subclass relates knowledge items, for example a cause and its effect. The meaning comes from a relation concept.</li>
-        <li><strong>Common context knowledge.</strong> Knowledge that holds for a machine, a process or a site rather than for a stretch of data is linked with <code>commonContextKnowledge</code> instead of <code>segmentKnowledge</code>.</li>
-        <li><strong>Modular vocabularies.</strong> Each knowledge area has a core vocabulary, with extension modules for concrete features (<code>semts-dfx</code>) and domains (<code>semts-msv</code>). New in this release: knowledge generation (<code>semts-gv</code>, which also holds the concepts for method knowledge) and quality measures (<code>semts-qv</code>).</li>
-        <li><strong>Documentation from the source.</strong> This website, the specification and all serialisations are generated from the Turtle files by <code>tools/build.py</code>. WIDOCO is no longer needed.</li>
+        <li><strong>Append-only assessments.</strong> Knowledge is never changed. Later activities validate, reject (new concept <code>semts-sv:Rejects</code>) or supersede it with directed relations, and the current status follows from the latest one. See <a href="#pt-assess">Assess knowledge</a> and <a href="#ex-assessment">example 10</a>.</li>
+        <li><strong>Provenance that PROV tools can follow.</strong> Knowledge is a <code>prov:Entity</code>, <code>knowledgeGenerationEntity</code> specialises <code>prov:wasGeneratedBy</code>, and the new properties <code>usedInput</code> and <code>derivedFromInput</code> give direct links through property chains.</li>
+        <li><strong>Agents and sources.</strong> Every activity names its agent. Reasoning activities may have no inputs, and knowledge taken from a document names it with <code>prov:wasDerivedFrom</code>.</li>
+        <li><strong>Validity periods and input roles.</strong> <code>validDuring</code> states when knowledge holds, and <code>inputRole</code> marks training, test and reference data.</li>
+        <li><strong>Typed, checked values.</strong> Every embedded value has exactly one datatype, QUDT or XML Schema, and the shapes check that its string fits.</li>
+        <li><strong>Point segments in time.</strong> <code>before</code> and <code>after</code> also relate instants, and the new <code>inside</code> relates an interval to a point. <code>equals</code> is symmetric. Asserted relations and parts are checked against the bounds of the indexes.</li>
+        <li><strong>Files and columns.</strong> <code>columnName</code>, documented column conventions, and the sampling period through <code>dcat:temporalResolution</code>.</li>
+        <li><strong>Application profiles.</strong> <code>commonContextKnowledge</code> lost its domain so that <a href="#profiles">application profiles</a> can attach context knowledge to machines or sites.</li>
+        <li><strong>Documentation.</strong> A <a href="#patterns">modelling patterns</a> page, an <a href="#profiles">application profiles</a> page and a tenth example.</li>
       </ul>
 
-      <h2 class="spec-h">Corrections that affect existing data</h2>
+      <h2 class="spec-h">Corrections</h2>
       <ul class="changes prose">
-        <li><strong>Timestamps carry a time zone.</strong> Instants use <code>time:inXSDDateTimeStamp</code> with an <code>xsd:dateTimeStamp</code> value instead of <code>time:inXSDDateTime</code>.</li>
-        <li><strong>QUDT 2 and 3 identifiers.</strong> The QUDT schema namespace is <code>http://qudt.org/schema/qudt/</code>. Datatypes come from <code>http://qudt.org/vocab/datatype/</code>, for example <code>FLOAT-DP</code>, <code>BOOLEAN</code> or <code>STRING</code>.</li>
-        <li><strong>Generation and quality concepts come from the SemTS vocabularies.</strong> An algorithm is not a knowledge generation concept: the task goes in <code>knowledgeGenerationConcept</code> (for example <code>semts-gv:AnomalyDetection</code>) and the algorithm is linked with <code>mls:implements</code>. Quality measures use <code>semts-qv</code> concepts, which map to MLSO.</li>
-        <li><strong>Every knowledge item names its generation entity</strong>, including expert annotations and labels shipped with a dataset.</li>
-        <li><strong>Allen relations are no longer sub-properties of the OWL-Time relations.</strong> The property chains still infer them from the segment indexes, and <code>correspondingOwlTimeRelation</code> records the matching OWL-Time relation. <code>isPartOf</code> is transitive but no longer irreflexive, which OWL 2 DL does not allow together.</li>
-        <li><strong>Referenced values are DCAT resources.</strong> Point to the file through a <code>dcat:Distribution</code> and type the value as <code>dcat:Dataset</code> when it is a dataset.</li>
+        <li><strong>ML-Schema alignment.</strong> <code>Hyperparameter</code> specialises <code>mls:HyperParameterSetting</code> (the superclass <code>mls:Hyperparameter</code> does not exist in ML-Schema), <code>KnowledgeQualityMeasure</code> specialises <code>mls:ModelEvaluation</code>, and <code>KnowledgeGenerationMethod</code> specialises <code>mls:Run</code> instead of <code>mls:Implementation</code>. Algorithm suggestions name their algorithm with <code>mlso:hasAlgorithmType</code>; settings are separate items grouped in a method configuration.</li>
+        <li><strong>Allen relations.</strong> The documentation says that a reasoner infers them from OWL-Time relations between the indexes, not that SemTS computes them from timestamps. The 1.3.0 checks only tested that a matching OWL-Time relation was asserted.</li>
+        <li><strong>Titles and descriptions</strong> may carry language tags, and a node may have one title per language.</li>
+        <li><strong>Labels</strong> follow the local names, and the shapes have their own namespace, <code>https://w3id.org/semts/shapes#</code> (<code>semts-sh:</code>).</li>
+        <li><strong>Forecast segments</strong> need no distribution. <strong>Sample data</strong> uses IRIs under <code>https://w3id.org/semts/examples/sample/</code>.</li>
       </ul>
 
-      <details class="chg"><summary>All updates for data written for 1.2.0</summary>
-      <div class="tbl-wrap"><table class="tbl tbl-mig"><thead><tr><th>In 1.2.0 data</th><th>In 1.3.0</th><th>Why</th></tr></thead><tbody><tr><td><code>time:inXSDDateTime "2024-01-15T21:00:00"^^xsd:dateTime</code></td><td><code>time:inXSDDateTimeStamp "2024-01-15T21:00:00Z"^^xsd:dateTimeStamp</code></td><td>The shapes require a time zone so that timestamps can be ordered and Allen relations checked</td></tr><tr><td><code>time:DateTimeInterval</code> as segment index</td><td><code>time:Interval</code> (or <code>time:ProperInterval</code>) with <code>time:hasBeginning</code> and <code>time:hasEnd</code></td><td><code>DateTimeInterval</code> is defined by a date-time description, which SemTS indexes do not have</td></tr><tr><td>an interval whose beginning equals its end</td><td>a <code>time:Instant</code></td><td>Interval bounds must be strictly ordered</td></tr><tr><td><code>semts:dimensionPosition 0</code> (an <code>xsd:integer</code>)</td><td><code>semts:dimensionPosition "0"^^xsd:int</code></td><td>The range is <code>xsd:int</code> with minimum 0</td></tr><tr><td><code>http://qudt.org/schema/qudt#…</code>, <code>qudt:FLOAT</code>, <code>qudt:RealDoublePrecisionType</code>, <code>qudt:StringType</code>, <code>qudt:BYTE</code>, <code>http://qudt.org/3.1.1/schema/qudt#FloatingPointEncodingType</code></td><td>QUDT 2/3 identifiers: schema <code>http://qudt.org/schema/qudt/</code>, datatypes from <code>http://qudt.org/vocab/datatype/</code>, for example <code>FLOAT-DP</code>, <code>FLOAT-SP</code>, <code>BOOLEAN</code>, <code>STRING</code>, <code>INTEGER</code></td><td>The hash namespace is the retired QUDT 1 schema. Datatypes are instances of the datatype vocabulary, not schema classes</td></tr><tr><td><code>qudt:TimeSeriesArray</code> on a referenced value</td><td>leave <code>hasDatatype</code> out, or describe the file with <code>dcat:mediaType</code></td><td>There is no such QUDT datatype</td></tr><tr><td><code>semts:knowledgeGenerationConcept mlso-algo:AutoEncoder</code> (an algorithm)</td><td><code>semts:knowledgeGenerationConcept semts-gv:AnomalyDetection</code>, plus <code>mls:implements ex:alg</code> on the method and <code>ex:alg a mls:Algorithm</code> with <code>mlso:hasAlgorithmType &lt;http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder&gt;</code></td><td>The generation concept names the task. The algorithm is an <code>mls:Algorithm</code> implemented by the method (a <code>mls:Implementation</code>)</td></tr><tr><td>custom generation concepts (<code>ManualAnnotationConcept</code>, <code>TSFreshConcept</code>, <code>CorrelationConcept</code>)</td><td><code>semts-gv:ExpertAnnotation</code>, <code>semts-gv:StatisticalFeatureExtraction</code> or <code>semts-gv:FeatureExtraction</code>, <code>semts-gv:CorrelationAnalysis</code></td><td>A shared vocabulary makes generation processes comparable across graphs</td></tr><tr><td><code>semts:qualityMeasureConcept mlso-em:root_mean_squared_error</code></td><td><code>semts:qualityMeasureConcept semts-qv:RootMeanSquaredError</code> (mapped to MLSO with <code>skos:exactMatch</code>)</td><td>Quality measure concepts must be <code>semts:QualityMeasureConcept</code>s. The MLSO prefix <code>…/evaluation_measure#</code> also did not exist (MLSO uses <code>…/evaluation_measure/</code>)</td></tr><tr><td>knowledge without <code>semts:knowledgeGenerationEntity</code> (for example dataset labels)</td><td>add a generation entity, for example a <code>semts:KnowledgeReasoning</code> with <code>semts-gv:ExpertAnnotation</code></td><td>Every knowledge item names exactly one generation entity</td></tr><tr><td>segment data characteristics without <code>knowledgeConcept</code></td><td>a concept, for example <code>semts-dfx:LinearTrend</code> for the p-value, r value or standard error of tsfresh <code>linear_trend</code></td><td>Every knowledge item has exactly one concept</td></tr><tr><td>a segment-independent fact (for example a default cycle time) attached with <code>segmentKnowledge</code></td><td>type it also as <code>semts:CommonContextKnowledge</code> and attach it with <code>semts:commonContextKnowledge</code></td><td>The proposition is not about that stretch of data</td></tr><tr><td>a semts:ReferencedValue with <code>dcat:downloadURL</code></td><td>type the value <code>semts:ReferencedValue</code> and <code>dcat:Dataset</code>, and link it with <code>dcat:distribution</code> to a <code>dcat:Distribution</code> that has the <code>dcat:downloadURL</code></td><td><code>ReferencedValue</code> is now a <code>dcat:Resource</code>, and <code>dcat:downloadURL</code> belongs to distributions</td></tr><tr><td><code>semts:distribution</code>, <code>dcat:mediaType "text/csv"</code></td><td><code>dcat:distribution</code>, <code>dcat:mediaType &lt;https://www.iana.org/assignments/media-types/text/csv&gt;</code></td><td><code>semts:distribution</code> was never defined, and DCAT media types are IANA resources</td></tr><tr><td>relative IRIs such as <code>&lt;localhost/data/x.csv&gt;</code></td><td>absolute IRIs</td><td>Relative IRIs resolve against the file location and are not portable</td></tr><tr><td>one <code>KnowledgeGenerationInput</code> with two <code>inputDataReference</code>s</td><td>one input per referenced segment</td><td><code>inputDataReference</code> is functional</td></tr><tr><td>a knowledge item that holds for two segments jointly attached to a segment that only covers part of the data (for example a correlation between temperature and wear attached to the complete series)</td><td>one segment per dimension, both linked with <code>multiSegmentKnowledge</code></td><td>Segment relations relate the segments they are about</td></tr><tr><td><code>rdfs:subPropertyOf time:intervalBefore</code> inferred for <code>semts:before</code> (and the other Allen relations)</td><td>query <code>time:intervalBefore</code> between the segment indexes, or use <code>semts:before</code></td><td>The sub-property axioms were removed (see below). The property chains are unchanged</td></tr></tbody></table></div>
+      <details class="chg" open><summary>All updates for data written for 1.3.0</summary>
+      <div class="tbl-wrap"><table class="tbl tbl-mig"><thead><tr><th>In 1.3.0 data</th><th>In 1.4.0</th><th>Why</th></tr></thead><tbody>
+        <tr><td>a generation entity without <code>prov:wasAssociatedWith</code></td><td>add the agent: a <code>prov:Person</code>, <code>prov:SoftwareAgent</code> or <code>prov:Organization</code>; for an unknown producer, the organisation that publishes the data</td><td>Every activity names who or what is responsible for it</td></tr>
+        <tr><td>an activity that generates a validates, rejects or supersedes relation without <code>prov:endedAtTime</code></td><td>add <code>prov:endedAtTime "…"^^xsd:dateTime</code>; other activities get a warning without it</td><td>Assessments are ordered by time to derive the current status</td></tr>
+        <tr><td><code>[ a semts:EmbeddedValue ; semts:valueString "0.42" ]</code></td><td><code>[ a semts:EmbeddedValue ; semts:valueString "0.42" ; semts:hasDatatype xsd:decimal ]</code>, and strings that fit their datatype</td><td>A value is read through exactly one datatype, QUDT or XML Schema</td></tr>
+        <tr><td>a <code>time:Instant</code> without position as segment index or interval bound</td><td>a timestamp or a numeric position</td><td>Segments without positions cannot be ordered</td></tr>
+        <tr><td>an Allen relation that does not hold for the bounds, or between segments on different time bases</td><td>correct or remove it</td><td>Asserted relations are now checked against the indexes</td></tr>
+        <tr><td>a part that lies outside its parent, or uses a dimension its parent does not list</td><td>correct the index, the dimensions or the <code>isPartOf</code> link</td><td>Parts lie within their parent</td></tr>
+        <tr><td><code>ex:useXGBoost a semts:Algorithm ; semts:hasValue [ … "XGBoost, max depth 6, 300 trees" ]</code></td><td>add <code>mlso:hasAlgorithmType</code>, keep only the identifier in the value, and move each parameter into a <code>semts:Hyperparameter</code> with <code>mls:specifiedBy</code>, grouped with the algorithm</td><td>Algorithm suggestions and settings are separate, comparable items</td></tr>
+        <tr><td><code>semts:Hyperparameter</code> named by <code>semts:title</code></td><td><code>mls:specifiedBy ex:max_depth</code> with <code>ex:max_depth a mls:HyperParameter</code></td><td>The setting names its parameter</td></tr>
+        <tr><td>an artificial segment without <code>prov:wasGeneratedBy</code></td><td>add the run that produced it; it may drop its distribution</td><td>Forecast segments have no data of their own</td></tr>
+        <tr><td>queries with <code>?entity mls:implements ?algorithm</code> on generation entities</td><td><code>?entity (mls:realizes|mls:executes/mls:implements) ?algorithm</code></td><td>Generation entities are runs</td></tr>
+        <tr><td>tools that refer to shape IRIs such as <code>semts:DataDimensionShape</code></td><td><code>semts-sh:DataDimensionShape</code></td><td>Shapes have their own namespace</td></tr>
+        <tr><td><code>semts:dimensionPosition</code> counting the time column</td><td>positions counted among the data columns from 0</td><td>The column convention is now documented</td></tr>
+        <tr><td>stand-in inputs for knowledge known beforehand</td><td>optionally remove them and name the source with <code>prov:wasDerivedFrom</code></td><td>Reasoning activities need no inputs</td></tr>
+        <tr><td><code>"0"^^xsd:int</code> positions and indexes, one untagged title, <code>commonContextKnowledge</code> on segments</td><td>nothing to change</td><td>Integer types were widened, titles may carry language tags, and the property lost its domain</td></tr>
+      </tbody></table></div>
       </details>
 
+      <h2 class="spec-h">Labels that changed</h2>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Term</th><th>1.3.0</th><th>1.4.0</th></tr></thead><tbody>
+        <tr><td><code>semts:Algorithm</code></td><td>Algorithm Recommendation</td><td>Algorithm</td></tr>
+        <tr><td><code>semts:Hyperparameter</code></td><td>Parameter Recommendation</td><td>Hyperparameter</td></tr>
+        <tr><td><code>semts:datasetRowIndex</code></td><td>row index</td><td>dataset row index</td></tr>
+        <tr><td><code>semts:datasetColumnIndex</code></td><td>column index</td><td>dataset column index</td></tr>
+      </tbody></table></div>
+
+      <h2 class="spec-h">New vocabulary concepts</h2>
+      <p class="muted">The relation concept <code>semts-sv:Rejects</code>, and the input roles <code>semts-gv:TrainingData</code>, <code>semts-gv:TestData</code> and <code>semts-gv:ReferenceData</code> under <code>semts-gv:InputRole</code>. Scope notes now say how assessment concepts affect status, which group concepts are collections or wholes, and how algorithm and hyperparameter suggestions are written. All modules carry version 1.4.0.</p>
+
       <h2 class="spec-h">Deprecated vocabulary concepts</h2>
-      <p class="muted">The IRIs stay resolvable and are marked <code>owl:deprecated</code>. Use the replacement in new data.</p>
+      <p class="muted">No concept was deprecated in 1.4.0. These were deprecated earlier; the IRIs stay resolvable and are marked <code>owl:deprecated</code>. Use the replacement in new data.</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Concept</th><th>Replaced by</th><th>Reason</th></tr></thead><tbody id="chg-deprecated"></tbody></table></div>
-      <p class="muted">No concept IRI published in 1.2.0 was dropped. The concrete features of the data knowledge vocabulary moved to the feature extension file and keep their <code>semts-dv</code> IRIs, so existing data stays valid. These preferred labels changed:</p>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Concept</th><th>1.2.0</th><th>1.3.0</th></tr></thead><tbody><tr><td><code>semts-dv:Causality</code></td><td>Causality</td><td>Causal Relation (alternative label: Causality)</td></tr><tr><td><code>semts-dv:Classification</code></td><td>Classification</td><td>Classification Result</td></tr><tr><td><code>semts-dv:Clustering</code></td><td>Clustering</td><td>Clustering Result</td></tr><tr><td><code>semts-dv:Segmentation</code></td><td>Segmentation</td><td>Segmentation Result</td></tr><tr><td><code>semts-dv:Motif</code></td><td>Motif Collection</td><td>Motif Group</td></tr><tr><td><code>semts-dv:Pattern</code></td><td>Pattern</td><td>Pattern Group</td></tr><tr><td><code>semts-sv:Forecast</code></td><td>Forecast</td><td>Scenario Forecast</td></tr><tr><td><code>semts-sv:RUL</code></td><td>RUL</td><td>Remaining Useful Life</td></tr><tr><td><code>semts-sv:Correlation</code></td><td>Correlation</td><td>correlated with</td></tr><tr><td><code>semts-sv:Dependency</code></td><td>Dependency</td><td>depends on</td></tr></tbody></table></div>
 
       <h2 class="spec-h">Earlier versions</h2>
-      <p class="muted">For versions 1.0.1 to 1.2.0, the changes are listed under “Changes from last version” in the WIDOCO documentation of that version. 0.5.1 was the first published version. <a href="https://github.com/semts-ontology/SemTS/blob/main/CHANGELOG.md">CHANGELOG.md</a> summarises all releases.</p>
+      <p class="muted">The changes in 1.3.0 are on <a id="chg-130" href="ontology/versioned/130/index.html#changes">Changes in 1.3.0</a> in the archived documentation of that version. For versions 1.0.1 to 1.2.0, the changes are listed under “Changes from last version” in the WIDOCO documentation of that version. 0.5.1 was the first published version. <a href="https://github.com/semts-ontology/SemTS/blob/main/CHANGELOG.md">CHANGELOG.md</a> summarises all releases.</p>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Version</th><th>Released</th><th>Changes</th><th>Documentation</th><th>Files and IRI</th></tr></thead><tbody id="chg-earlier"></tbody></table></div>
 
       <h2 class="spec-h">Ontology terms compared with <span id="chg-prior"></span></h2>
@@ -573,9 +811,9 @@
       <a class="brand" href="#home" style="margin-bottom:10px"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:26px;height:26px"><path d="M7 5H3v22h4M25 5h4v22h-4" fill="none" stroke="#14233D" stroke-width="2.4"/><path d="M7.5 21l3.8-5.2 3.6 2.8 4.2-8.6 5 6.4" fill="none" stroke="#2B7855" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19.2" cy="8.2" r="2.7" fill="#1F5BAF"/></svg>SemTS</a>
       <p>The Semantic Time Series Ontology. Ontology and vocabularies are published under CC BY 4.0.</p>
     </div>
-    <div><h4>Model</h4><ul><li><a href="#ontology">Ontology</a></li><li><a href="#vocabularies">Vocabularies</a></li><li><a href="#examples">Examples</a></li><li><a href="#applications">Applications</a></li></ul></div>
-    <div><h4>Docs</h4><ul><li><a href="#get-started">Get started</a></li><li><a href="#reference">Specification</a></li><li><a href="#validation">Validation</a></li><li><a href="#cite">Publications</a></li><li><a href="#spec-software">Software used</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/semts-ontology/SemTS">GitHub repository</a></li><li><a href="https://w3id.org/semts/ontology#">Ontology IRI</a></li><li><a href="#changes">Changes in 1.3.0</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Model</h4><ul><li><a href="#ontology">Ontology</a></li><li><a href="#vocabularies">Vocabularies</a></li><li><a href="#examples">Examples</a></li><li><a href="#profiles">Application profiles</a></li><li><a href="#applications">Applications</a></li></ul></div>
+    <div><h4>Docs</h4><ul><li><a href="#get-started">Get started</a></li><li><a href="#patterns">Modelling patterns</a></li><li><a href="#reference">Specification</a></li><li><a href="#validation">Validation</a></li><li><a href="#cite">Publications</a></li><li><a href="#spec-software">Software used</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/semts-ontology/SemTS">GitHub repository</a></li><li><a href="https://w3id.org/semts/ontology#">Ontology IRI</a></li><li><a href="#changes">Changes in 1.4.0</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
   <div class="wrap foot-note">
     <p>The documentation on this site was generated with the help of AI.</p>

@@ -1,0 +1,2057 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix semts-sh: <https://w3id.org/semts/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/semts/shapes> a owl:Ontology ;
+    dct:title "SemTS SHACL shapes"@en ;
+    dct:description "SHACL Core and SHACL-SPARQL shapes for validating SemTS 1.4.0 instance data. Subclasses are listed explicitly in sh:or lists so that the shapes also work when the ontology is not loaded into the data graph. Load the SemTS ontology into the data graph (or validate with RDFS inference) to also catch instances typed only with external classes. Shapes with severity sh:Warning report recommendations; all other results are violations. From 1.4.0 the shapes have their own namespace, https://w3id.org/semts/shapes#."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:references <https://w3id.org/semts/ontology/140#> ;
+    owl:priorVersion <https://w3id.org/semts/shapes/130> ;
+    owl:versionIRI <https://w3id.org/semts/shapes/140> ;
+    owl:versionInfo "1.4.0" .
+
+#################################################################
+# Segments and time
+#################################################################
+
+semts-sh:SegmentNodeShape a sh:NodeShape ;
+    sh:message "The node must be a semts:TimeSeriesSegment or semts:ArtificialTimeSeriesSegment" ;
+    sh:or ( [ sh:class semts:TimeSeriesSegment ] [ sh:class semts:ArtificialTimeSeriesSegment ] ) .
+
+semts-sh:TimeSeriesSegmentShape a sh:NodeShape ;
+    sh:property [ sh:description "Each segment has exactly one temporal index: an instant with one position, or an interval with strictly ordered bounds." ;
+            sh:maxCount 1 ;
+            sh:message "segmentIndex must contain exactly one time:Instant with a position, or a valid bounded time:Interval" ;
+            sh:minCount 1 ;
+            sh:name "segment index" ;
+            sh:or ( [ sh:class time:Instant ; sh:node semts-sh:InstantPositionShape ] [ sh:node semts-sh:IntervalWithBoundsShape ] ) ;
+            sh:path semts:segmentIndex ],
+        [ sh:class semts:DataDimension ;
+            sh:message "segmentDimension must point to a semts:DataDimension" ;
+            sh:name "segment dimension" ;
+            sh:path semts:segmentDimension ],
+        [ sh:class dcat:Distribution ;
+            sh:message "dcat:distribution must point to a dcat:Distribution" ;
+            sh:name "distribution" ;
+            sh:path dcat:distribution ],
+        [ sh:datatype xsd:duration ;
+            sh:maxCount 1 ;
+            sh:message "dcat:temporalResolution must be a single xsd:duration, the nominal sampling period" ;
+            sh:name "temporal resolution" ;
+            sh:path dcat:temporalResolution ],
+        [ sh:maxCount 1 ;
+            sh:message "Dataset column index must be one integer ≥ 0 (xsd:integer, xsd:int or xsd:nonNegativeInteger)" ;
+            sh:minInclusive 0 ;
+            sh:name "dataset column index" ;
+            sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:int ] [ sh:datatype xsd:nonNegativeInteger ] ) ;
+            sh:path semts:datasetColumnIndex ],
+        [ sh:maxCount 1 ;
+            sh:message "Dataset row index must be one integer ≥ 0 (xsd:integer, xsd:int or xsd:nonNegativeInteger)" ;
+            sh:minInclusive 0 ;
+            sh:name "dataset row index" ;
+            sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:int ] [ sh:datatype xsd:nonNegativeInteger ] ) ;
+            sh:path semts:datasetRowIndex ],
+        [ sh:message "segmentKnowledge must point to semts:Knowledge or one of its subclasses" ;
+            sh:name "segment knowledge" ;
+            sh:or ( [ sh:class semts:Knowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+            sh:path semts:segmentKnowledge ],
+        [ sh:message "multiSegmentKnowledge must point to semts:Knowledge or one of its subclasses" ;
+            sh:name "multi segment knowledge" ;
+            sh:or ( [ sh:class semts:Knowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+            sh:path semts:multiSegmentKnowledge ],
+        [ sh:description "Part-of relationship must reference other segments" ;
+            sh:message "isPartOf must point to a segment instance" ;
+            sh:name "is part of" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:isPartOf ] ;
+    sh:sparql [ sh:message "A segment with segment-scoped DataKnowledge must have at least one semts:DataDimension" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT $this
+WHERE {
+  FILTER NOT EXISTS { $this semts:segmentDimension ?dimension . }
+  { $this semts:segmentKnowledge ?root . }
+  UNION
+  { $this semts:multiSegmentKnowledge ?root . }
+  ?root semts:groupKnowledge* ?knowledge .
+  ?knowledge rdf:type ?knowledgeClass .
+  FILTER (
+    ?knowledgeClass IN (
+      semts:DataKnowledge,
+      semts:ModelInstance,
+      semts:SegmentDataCharacteristic,
+      semts:SegmentPrediction,
+      semts:SegmentRelation
+    )
+    || EXISTS { ?knowledgeClass rdfs:subClassOf+ semts:DataKnowledge . }
+  )
+}""" ] ;
+    sh:targetClass semts:ArtificialTimeSeriesSegment,
+        semts:TimeSeriesSegment .
+
+semts-sh:SegmentDistributionShape a sh:NodeShape ;
+    sh:description "Every segment except an artificial one points to its data through at least one distribution." ;
+    sh:message "Segment must have at least one dcat:Distribution, unless it is a semts:ArtificialTimeSeriesSegment" ;
+    sh:or ( [ sh:class semts:ArtificialTimeSeriesSegment ] [ sh:property [ sh:minCount 1 ; sh:path dcat:distribution ] ] ) ;
+    sh:targetClass semts:TimeSeriesSegment .
+
+semts-sh:ArtificialTimeSeriesSegmentShape a sh:NodeShape ;
+    sh:property [ sh:class semts:ArtificialTimeSeriesSegment ;
+            sh:description "Artificial segments can only be part of other artificial segments" ;
+            sh:message "ArtificialTimeSeriesSegment isPartOf must point only to semts:ArtificialTimeSeriesSegment" ;
+            sh:name "is part of" ;
+            sh:path semts:isPartOf ],
+        [ sh:description "An artificial segment names the run that produced it" ;
+            sh:message "ArtificialTimeSeriesSegment must name the knowledge generation entity that produced it with prov:wasGeneratedBy" ;
+            sh:minCount 1 ;
+            sh:name "was generated by" ;
+            sh:or ( [ sh:class semts:KnowledgeGenerationEntity ] [ sh:class semts:KnowledgeComparisonMeasure ] [ sh:class semts:KnowledgeGenerationMethod ] [ sh:class semts:KnowledgeReasoning ] ) ;
+            sh:path prov:wasGeneratedBy ] ;
+    sh:targetClass semts:ArtificialTimeSeriesSegment .
+
+semts-sh:TransitiveArtificialPartOfShape a sh:NodeShape ;
+    sh:property [ sh:class semts:ArtificialTimeSeriesSegment ;
+            sh:message "Every direct or indirect parent of an ArtificialTimeSeriesSegment must also be artificial." ;
+            sh:path [ sh:oneOrMorePath semts:isPartOf ] ] ;
+    sh:targetClass semts:ArtificialTimeSeriesSegment .
+
+semts-sh:PreventCircularPartOfShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Circular part-of relationships are not allowed" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+SELECT $this
+WHERE {
+  $this semts:isPartOf+ $this .
+}""" ] ;
+    sh:targetClass semts:ArtificialTimeSeriesSegment,
+        semts:TimeSeriesSegment .
+
+semts-sh:PartWithinParentShape a sh:NodeShape ;
+    sh:description "A part lies within its direct parent in time, on the same time basis, and uses only dimensions of the parent if the parent lists dimensions. Checking the direct parent is enough, because the check then holds along every chain of parts." ;
+    sh:sparql [ sh:message "A segment that isPartOf another segment must lie within the parent's index bounds" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?parent
+WHERE {
+  $this semts:isPartOf ?parent ;
+        semts:segmentIndex ?ia .
+  ?parent semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b1 <= ?a1 && ?a2 <= ?b2))
+}""" ],
+        [ sh:message "A segment and the segment it isPartOf must use the same time basis: both timestamps, or numeric positions with the same TRS" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+SELECT $this ?parent
+WHERE {
+  $this semts:isPartOf ?parent ;
+        semts:segmentIndex ?ia .
+  ?parent semts:segmentIndex ?ib .
+  OPTIONAL { ?ia time:hasBeginning?/time:inTimePosition/time:hasTRS ?atrs }
+  OPTIONAL { ?ib time:hasBeginning?/time:inTimePosition/time:hasTRS ?btrs }
+  FILTER (
+    (EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?xa } && NOT EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?xb })
+    || (NOT EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?ya } && EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?yb })
+    || (NOT EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?za } && NOT EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?zb }
+        && COALESCE(STR(?atrs), "") != COALESCE(STR(?btrs), ""))
+  )
+}""" ],
+        [ sh:message "A part may only use dimensions of its parent, if the parent lists dimensions" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+SELECT $this ?parent ?dimension
+WHERE {
+  $this semts:isPartOf ?parent ;
+        semts:segmentDimension ?dimension .
+  FILTER EXISTS { ?parent semts:segmentDimension ?parentDimension . }
+  FILTER NOT EXISTS { ?parent semts:segmentDimension ?dimension . }
+}""" ] ;
+    sh:targetSubjectsOf semts:isPartOf .
+
+semts-sh:IntervalWithBoundsShape a sh:NodeShape ;
+    sh:class time:Interval ;
+    sh:description "A SemTS interval index uses exactly one beginning and end. Both bounds use either xsd:dateTimeStamp or numeric positions (xsd:decimal or xsd:integer), and the beginning strictly precedes the end." ;
+    sh:or ( [ sh:property [ sh:datatype xsd:dateTimeStamp ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path ( time:hasBeginning time:inXSDDateTimeStamp ) ],
+                    [ sh:datatype xsd:dateTimeStamp ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path ( time:hasEnd time:inXSDDateTimeStamp ) ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+                        sh:path ( time:hasBeginning time:inTimePosition time:numericPosition ) ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+                        sh:path ( time:hasEnd time:inTimePosition time:numericPosition ) ] ] ) ;
+    sh:property [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path time:hasBeginning ],
+        [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path time:hasEnd ] ;
+    sh:sparql [ sh:message "The interval beginning numeric position must be smaller than the interval end numeric position." ;
+            sh:select """PREFIX time: <http://www.w3.org/2006/time#>
+SELECT $this ?begin ?end
+WHERE {
+  $this time:hasBeginning/time:inTimePosition/time:numericPosition ?begin ;
+        time:hasEnd/time:inTimePosition/time:numericPosition ?end .
+  FILTER (?begin >= ?end)
+}""" ],
+        [ sh:message "The interval beginning must be earlier than the interval end." ;
+            sh:select """PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?begin ?end
+WHERE {
+  $this time:hasBeginning/time:inXSDDateTimeStamp ?b ;
+        time:hasEnd/time:inXSDDateTimeStamp ?e .
+  BIND (xsd:dateTime(STR(?b)) AS ?begin)
+  BIND (xsd:dateTime(STR(?e)) AS ?end)
+  FILTER (?begin >= ?end)
+}""" ] .
+
+semts-sh:InstantPositionShape a sh:NodeShape ;
+    sh:description "An instant used as a segment index or as an interval bound has exactly one position: an xsd:dateTimeStamp, or a time position with a numeric position." ;
+    sh:message "A time:Instant needs exactly one position: one time:inXSDDateTimeStamp (xsd:dateTimeStamp) or one time:inTimePosition with a time:numericPosition (xsd:decimal or xsd:integer)" ;
+    sh:targetObjectsOf time:hasBeginning,
+        time:hasEnd ;
+    sh:xone ( [ sh:datatype xsd:dateTimeStamp ;
+                sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:path time:inXSDDateTimeStamp ] [ sh:maxCount 1 ;
+                sh:minCount 1 ;
+                sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+                sh:path ( time:inTimePosition time:numericPosition ) ] ) .
+
+semts-sh:ValidDuringShape a sh:NodeShape ;
+    sh:property [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:message "validDuring must point to one time:Interval with at least a beginning or an end, each with at most one instant" ;
+            sh:name "valid during" ;
+            sh:node semts-sh:ValidityIntervalShape ;
+            sh:path semts:validDuring ] ;
+    sh:targetSubjectsOf semts:validDuring .
+
+semts-sh:ValidityIntervalShape a sh:NodeShape ;
+    sh:or ( [ sh:property [ sh:minCount 1 ; sh:path time:hasBeginning ] ] [ sh:property [ sh:minCount 1 ; sh:path time:hasEnd ] ] ) ;
+    sh:property [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:path time:hasBeginning ],
+        [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:path time:hasEnd ] ;
+    sh:sparql [ sh:message "The beginning of a validity period must be earlier than its end." ;
+            sh:select """PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this
+WHERE {
+  {
+    $this time:hasBeginning/time:inXSDDateTimeStamp ?b ;
+          time:hasEnd/time:inXSDDateTimeStamp ?e .
+    BIND (xsd:dateTime(STR(?b)) AS ?begin)
+    BIND (xsd:dateTime(STR(?e)) AS ?end)
+  }
+  UNION
+  {
+    $this time:hasBeginning/time:inTimePosition/time:numericPosition ?begin ;
+          time:hasEnd/time:inTimePosition/time:numericPosition ?end .
+  }
+  FILTER (?begin >= ?end)
+}""" ] .
+
+# Allen relations: an asserted relation, between segments or between segment indexes, must hold for the bounds
+# of the indexes. Bounds come from time:inXSDDateTimeStamp (compared as xsd:dateTime) or from numeric positions
+# with the same TRS; an instant counts as an interval whose beginning and end are its own position.
+
+semts-sh:BeforeIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "before must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:before ] ;
+    sh:sparql [ sh:message "An asserted semts:before relation must hold for the bounds of the two segment indexes: A ends before B begins." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:before ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 < ?b1))
+}""" ] ;
+    sh:targetSubjectsOf semts:before .
+
+semts-sh:AfterIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "after must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:after ] ;
+    sh:sparql [ sh:message "An asserted semts:after relation must hold for the bounds of the two segment indexes: A begins after B ends." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:after ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b2 < ?a1))
+}""" ] ;
+    sh:targetSubjectsOf semts:after .
+
+semts-sh:MeetsIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "meets must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:meets ] ;
+    sh:sparql [ sh:message "An asserted semts:meets relation must hold for the bounds of the two segment indexes: A ends exactly when B begins." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:meets ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b1))
+}""" ] ;
+    sh:targetSubjectsOf semts:meets .
+
+semts-sh:MetByIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "metBy must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:metBy ] ;
+    sh:sparql [ sh:message "An asserted semts:metBy relation must hold for the bounds of the two segment indexes: A begins exactly when B ends." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:metBy ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b2 = ?a1))
+}""" ] ;
+    sh:targetSubjectsOf semts:metBy .
+
+semts-sh:OverlapsIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "overlaps must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:overlaps ] ;
+    sh:sparql [ sh:message "An asserted semts:overlaps relation must hold for the bounds of the two segment indexes: A begins before B and ends while B is going on." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:overlaps ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b1 < ?a2 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf semts:overlaps .
+
+semts-sh:OverlappedByIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "overlappedBy must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:overlappedBy ] ;
+    sh:sparql [ sh:message "An asserted semts:overlappedBy relation must hold for the bounds of the two segment indexes: B begins before A and ends while A is going on." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:overlappedBy ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b1 < ?a1 && ?a1 < ?b2 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf semts:overlappedBy .
+
+semts-sh:StartsIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "starts must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:starts ] ;
+    sh:sparql [ sh:message "An asserted semts:starts relation must hold for the bounds of the two segment indexes: A and B begin together and A ends first." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:starts ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf semts:starts .
+
+semts-sh:StartedByIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "startedBy must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:startedBy ] ;
+    sh:sparql [ sh:message "An asserted semts:startedBy relation must hold for the bounds of the two segment indexes: A and B begin together and B ends first." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:startedBy ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf semts:startedBy .
+
+semts-sh:DuringIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "during must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:during ] ;
+    sh:sparql [ sh:message "An asserted semts:during relation must hold for the bounds of the two segment indexes: A lies strictly within B." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:during ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b1 < ?a1 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf semts:during .
+
+semts-sh:ContainsIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "contains must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:contains ] ;
+    sh:sparql [ sh:message "An asserted semts:contains relation must hold for the bounds of the two segment indexes: B lies strictly within A." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:contains ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf semts:contains .
+
+semts-sh:FinishesIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "finishes must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:finishes ] ;
+    sh:sparql [ sh:message "An asserted semts:finishes relation must hold for the bounds of the two segment indexes: A and B end together and A begins later." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:finishes ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b2 && ?b1 < ?a1))
+}""" ] ;
+    sh:targetSubjectsOf semts:finishes .
+
+semts-sh:FinishedByIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "finishedBy must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:finishedBy ] ;
+    sh:sparql [ sh:message "An asserted semts:finishedBy relation must hold for the bounds of the two segment indexes: A and B end together and B begins later." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:finishedBy ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b2 && ?a1 < ?b1))
+}""" ] ;
+    sh:targetSubjectsOf semts:finishedBy .
+
+semts-sh:EqualsIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "equals must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:equals ] ;
+    sh:sparql [ sh:message "An asserted semts:equals relation must hold for the bounds of the two segment indexes: A and B have the same beginning and end." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:equals ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?a2 = ?b2))
+}""" ] ;
+    sh:targetSubjectsOf semts:equals .
+
+semts-sh:InsideIndexConsistencyShape a sh:NodeShape ;
+    sh:node semts-sh:SegmentNodeShape ;
+    sh:property [ sh:message "inside must point to a segment instance" ;
+            sh:node semts-sh:SegmentNodeShape ;
+            sh:path semts:inside ],
+        [ sh:class time:Instant ;
+            sh:message "inside must point to a point segment, whose index is a time:Instant" ;
+            sh:path ( semts:inside semts:segmentIndex ) ] ;
+    sh:sparql [ sh:message "An asserted semts:inside relation must hold for the bounds of the two segment indexes: the point B lies strictly within A." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this semts:inside ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  {
+    ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    ?ia time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?ib time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf semts:inside .
+
+semts-sh:TimeBeforeIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:before relation between two segment indexes must hold for their bounds: A ends before B begins." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:before ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 < ?b1))
+}""" ] ;
+    sh:targetSubjectsOf time:before .
+
+semts-sh:TimeAfterIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:after relation between two segment indexes must hold for their bounds: A begins after B ends." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:after ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b2 < ?a1))
+}""" ] ;
+    sh:targetSubjectsOf time:after .
+
+semts-sh:TimeIntervalMeetsIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalMeets relation between two segment indexes must hold for their bounds: A ends exactly when B begins." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalMeets ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalMeets .
+
+semts-sh:TimeIntervalMetByIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalMetBy relation between two segment indexes must hold for their bounds: A begins exactly when B ends." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalMetBy ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b2 = ?a1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalMetBy .
+
+semts-sh:TimeIntervalOverlapsIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalOverlaps relation between two segment indexes must hold for their bounds: A begins before B and ends while B is going on." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalOverlaps ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b1 < ?a2 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalOverlaps .
+
+semts-sh:TimeIntervalOverlappedByIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalOverlappedBy relation between two segment indexes must hold for their bounds: B begins before A and ends while A is going on." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalOverlappedBy ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b1 < ?a1 && ?a1 < ?b2 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalOverlappedBy .
+
+semts-sh:TimeIntervalStartsIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalStarts relation between two segment indexes must hold for their bounds: A and B begin together and A ends first." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalStarts ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalStarts .
+
+semts-sh:TimeIntervalStartedByIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalStartedBy relation between two segment indexes must hold for their bounds: A and B begin together and B ends first." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalStartedBy ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalStartedBy .
+
+semts-sh:TimeIntervalDuringIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalDuring relation between two segment indexes must hold for their bounds: A lies strictly within B." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalDuring ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b1 < ?a1 && ?a2 < ?b2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalDuring .
+
+semts-sh:TimeIntervalContainsIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalContains relation between two segment indexes must hold for their bounds: B lies strictly within A." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalContains ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalContains .
+
+semts-sh:TimeIntervalFinishesIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalFinishes relation between two segment indexes must hold for their bounds: A and B end together and A begins later." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalFinishes ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b2 && ?b1 < ?a1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalFinishes .
+
+semts-sh:TimeIntervalFinishedByIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalFinishedBy relation between two segment indexes must hold for their bounds: A and B end together and B begins later." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalFinishedBy ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 = ?b2 && ?a1 < ?b1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalFinishedBy .
+
+semts-sh:TimeIntervalEqualsIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalEquals relation between two segment indexes must hold for their bounds: A and B have the same beginning and end." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalEquals ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 = ?b1 && ?a2 = ?b2))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalEquals .
+
+semts-sh:TimeInsideIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:inside relation between two segment indexes must hold for their bounds: the point B lies strictly within A." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:inside ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a1 < ?b1 && ?b2 < ?a2))
+}""" ] ;
+    sh:targetSubjectsOf time:inside .
+
+semts-sh:TimeIntervalBeforeIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalBefore relation between two segment indexes must hold for their bounds: A ends before B begins." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalBefore ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?a2 < ?b1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalBefore .
+
+semts-sh:TimeIntervalAfterIndexConsistencyShape a sh:NodeShape ;
+    sh:sparql [ sh:message "An asserted time:intervalAfter relation between two segment indexes must hold for their bounds: A begins after B ends." ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?other
+WHERE {
+  $this time:intervalAfter ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  {
+    $this time:hasBeginning?/time:inXSDDateTimeStamp ?a1s ; time:hasEnd?/time:inXSDDateTimeStamp ?a2s .
+    ?other time:hasBeginning?/time:inXSDDateTimeStamp ?b1s ; time:hasEnd?/time:inXSDDateTimeStamp ?b2s .
+    BIND (xsd:dateTime(STR(?a1s)) AS ?a1)
+    BIND (xsd:dateTime(STR(?a2s)) AS ?a2)
+    BIND (xsd:dateTime(STR(?b1s)) AS ?b1)
+    BIND (xsd:dateTime(STR(?b2s)) AS ?b2)
+  }
+  UNION
+  {
+    $this time:hasBeginning?/time:inTimePosition ?a1p ; time:hasEnd?/time:inTimePosition ?a2p .
+    ?other time:hasBeginning?/time:inTimePosition ?b1p ; time:hasEnd?/time:inTimePosition ?b2p .
+    ?a1p time:numericPosition ?a1 . ?a2p time:numericPosition ?a2 .
+    ?b1p time:numericPosition ?b1 . ?b2p time:numericPosition ?b2 .
+    OPTIONAL { ?a1p time:hasTRS ?atrs }
+    OPTIONAL { ?b1p time:hasTRS ?btrs }
+    FILTER (COALESCE(STR(?atrs), "") = COALESCE(STR(?btrs), ""))
+  }
+  FILTER (!(?b2 < ?a1))
+}""" ] ;
+    sh:targetSubjectsOf time:intervalAfter .
+
+semts-sh:AllenTimeBasisShape a sh:NodeShape ;
+    sh:description "Segments related by an Allen relation, and segment indexes related by an OWL-Time relation, must use the same time basis: both timestamps, or numeric positions with the same TRS. Two numeric positions without a TRS count as the same basis." ;
+    sh:sparql [ sh:message "Segments related by an Allen relation must use the same time basis: both timestamps, or numeric positions with the same TRS" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+SELECT $this ?other
+WHERE {
+  $this (semts:before|semts:after|semts:meets|semts:metBy|semts:overlaps|semts:overlappedBy|semts:starts|semts:startedBy|semts:during|semts:contains|semts:finishes|semts:finishedBy|semts:equals|semts:inside) ?other ;
+        semts:segmentIndex ?ia .
+  ?other semts:segmentIndex ?ib .
+  OPTIONAL { ?ia time:hasBeginning?/time:inTimePosition/time:hasTRS ?atrs }
+  OPTIONAL { ?ib time:hasBeginning?/time:inTimePosition/time:hasTRS ?btrs }
+  FILTER (
+    (EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?xa } && NOT EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?xb })
+    || (NOT EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?ya } && EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?yb })
+    || (NOT EXISTS { ?ia time:hasBeginning?/time:inXSDDateTimeStamp ?za } && NOT EXISTS { ?ib time:hasBeginning?/time:inXSDDateTimeStamp ?zb }
+        && COALESCE(STR(?atrs), "") != COALESCE(STR(?btrs), ""))
+  )
+}""" ],
+        [ sh:message "Segment indexes related by an OWL-Time relation must use the same time basis: both timestamps, or numeric positions with the same TRS" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+SELECT $this ?other
+WHERE {
+  $this (time:before|time:after|time:intervalMeets|time:intervalMetBy|time:intervalOverlaps|time:intervalOverlappedBy|time:intervalStarts|time:intervalStartedBy|time:intervalDuring|time:intervalContains|time:intervalFinishes|time:intervalFinishedBy|time:intervalEquals|time:inside|time:intervalBefore|time:intervalAfter) ?other .
+  ?segmentA semts:segmentIndex $this .
+  ?segmentB semts:segmentIndex ?other .
+  OPTIONAL { $this time:hasBeginning?/time:inTimePosition/time:hasTRS ?atrs }
+  OPTIONAL { ?other time:hasBeginning?/time:inTimePosition/time:hasTRS ?btrs }
+  FILTER (
+    (EXISTS { $this time:hasBeginning?/time:inXSDDateTimeStamp ?xa } && NOT EXISTS { ?other time:hasBeginning?/time:inXSDDateTimeStamp ?xb })
+    || (NOT EXISTS { $this time:hasBeginning?/time:inXSDDateTimeStamp ?ya } && EXISTS { ?other time:hasBeginning?/time:inXSDDateTimeStamp ?yb })
+    || (NOT EXISTS { $this time:hasBeginning?/time:inXSDDateTimeStamp ?za } && NOT EXISTS { ?other time:hasBeginning?/time:inXSDDateTimeStamp ?zb }
+        && COALESCE(STR(?atrs), "") != COALESCE(STR(?btrs), ""))
+  )
+}""" ] ;
+    sh:targetSubjectsOf semts:before, semts:after, semts:meets, semts:metBy, semts:overlaps, semts:overlappedBy, semts:starts, semts:startedBy, semts:during, semts:contains, semts:finishes, semts:finishedBy, semts:equals, semts:inside,
+        time:before, time:after, time:intervalMeets, time:intervalMetBy, time:intervalOverlaps, time:intervalOverlappedBy, time:intervalStarts, time:intervalStartedBy, time:intervalDuring, time:intervalContains, time:intervalFinishes, time:intervalFinishedBy, time:intervalEquals, time:inside, time:intervalBefore, time:intervalAfter .
+
+#################################################################
+# Knowledge
+#################################################################
+
+semts-sh:KnowledgeShape a sh:NodeShape ;
+    sh:property [ sh:class semts:KnowledgeConcept ;
+            sh:description "Each knowledge instance must have exactly one concept" ;
+            sh:maxCount 1 ;
+            sh:message "knowledgeConcept must be exactly one semts:KnowledgeConcept" ;
+            sh:minCount 1 ;
+            sh:name "knowledge concept" ;
+            sh:path semts:knowledgeConcept ],
+        [ sh:maxCount 1 ;
+            sh:message "hasValue must be at most one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:name "has value" ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ],
+        [ sh:class semts:KnowledgeQualityMeasure ;
+            sh:message "knowledgeQualityMeasure must point to a semts:KnowledgeQualityMeasure" ;
+            sh:name "knowledge quality measure" ;
+            sh:path semts:knowledgeQualityMeasure ],
+        [ sh:maxCount 1 ;
+            sh:message "knowledgeGenerationEntity must identify exactly one semts:KnowledgeGenerationEntity or supported subclass" ;
+            sh:minCount 1 ;
+            sh:name "knowledge generation entity" ;
+            sh:or ( [ sh:class semts:KnowledgeGenerationEntity ] [ sh:class semts:KnowledgeComparisonMeasure ] [ sh:class semts:KnowledgeGenerationMethod ] [ sh:class semts:KnowledgeReasoning ] ) ;
+            sh:path semts:knowledgeGenerationEntity ] ;
+    sh:targetClass semts:Knowledge,
+        semts:CommonContextKnowledge,
+        semts:KnowledgeRelation,
+        semts:DirectedKnowledgeRelation,
+        semts:UndirectedKnowledgeRelation,
+        semts:DataKnowledge,
+        semts:ScenarioKnowledge,
+        semts:MethodKnowledge,
+        semts:KnowledgeGroup,
+        semts:ModelInstance,
+        semts:SegmentDataCharacteristic,
+        semts:SegmentPrediction,
+        semts:SegmentRelation,
+        semts:Algorithm,
+        semts:Hyperparameter .
+
+semts-sh:KnowledgeMultiSegmentShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Knowledge must be associated with 0 or 2+ segments via multiSegmentKnowledge" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT $this
+WHERE {
+  OPTIONAL { ?segment semts:multiSegmentKnowledge $this ; rdf:type/rdfs:subClassOf* semts:TimeSeriesSegment . }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?segment) = 1)""" ] ;
+    sh:targetClass semts:Knowledge,
+        semts:CommonContextKnowledge,
+        semts:KnowledgeRelation,
+        semts:DirectedKnowledgeRelation,
+        semts:UndirectedKnowledgeRelation,
+        semts:DataKnowledge,
+        semts:ScenarioKnowledge,
+        semts:MethodKnowledge,
+        semts:KnowledgeGroup,
+        semts:ModelInstance,
+        semts:SegmentDataCharacteristic,
+        semts:SegmentPrediction,
+        semts:Algorithm,
+        semts:Hyperparameter .
+
+semts-sh:DataKnowledgeShape a sh:NodeShape ;
+    sh:property [ sh:description "Data knowledge must have exactly one value" ;
+            sh:maxCount 1 ;
+            sh:message "DataKnowledge must have exactly one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:minCount 1 ;
+            sh:name "has value" ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ] ;
+    sh:targetClass semts:DataKnowledge .
+
+semts-sh:ScenarioKnowledgeShape a sh:NodeShape ;
+    sh:property [ sh:description "Scenario knowledge must have exactly one value" ;
+            sh:maxCount 1 ;
+            sh:message "ScenarioKnowledge must have exactly one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:minCount 1 ;
+            sh:name "has value" ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ] ;
+    sh:targetClass semts:ScenarioKnowledge .
+
+semts-sh:MethodKnowledgeShape a sh:NodeShape ;
+    sh:property [ sh:description "Method knowledge must have exactly one value" ;
+            sh:maxCount 1 ;
+            sh:message "MethodKnowledge must have exactly one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:minCount 1 ;
+            sh:name "has value" ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ] ;
+    sh:targetClass semts:MethodKnowledge .
+
+semts-sh:AlgorithmShape a sh:NodeShape ;
+    sh:property [ sh:description "An algorithm suggestion names its algorithm with an MLSO algorithm type" ;
+            sh:maxCount 1 ;
+            sh:message "semts:Algorithm must have exactly one mlso:hasAlgorithmType, an IRI such as http://w3id.org/mlso/vocab/ml_algorithm/XGBoost" ;
+            sh:minCount 1 ;
+            sh:name "has algorithm type" ;
+            sh:nodeKind sh:IRI ;
+            sh:path mlso:hasAlgorithmType ] ;
+    sh:targetClass semts:Algorithm .
+
+semts-sh:HyperparameterShape a sh:NodeShape ;
+    sh:property [ sh:class mls:HyperParameter ;
+            sh:description "A hyperparameter suggestion names its hyperparameter" ;
+            sh:maxCount 1 ;
+            sh:message "semts:Hyperparameter must have exactly one mls:specifiedBy pointing to an mls:HyperParameter" ;
+            sh:minCount 1 ;
+            sh:name "specified by" ;
+            sh:path mls:specifiedBy ] ;
+    sh:targetClass semts:Hyperparameter .
+
+semts-sh:MethodConfigurationShape a sh:NodeShape ;
+    sh:description "Checked only when an implementation is given: in a method configuration group, the hyperparameter of each setting belongs to an implementation of an algorithm of the same group." ;
+    sh:severity sh:Warning ;
+    sh:sparql [ sh:message "In a method configuration group, each setting's hyperparameter should be a parameter (mls:hasHyperParameter) of an implementation that implements an algorithm of the same group" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#>
+PREFIX mls: <http://www.w3.org/ns/mls#>
+SELECT $this ?setting ?parameter
+WHERE {
+  $this semts:knowledgeConcept semts-gv:MethodConfiguration ;
+        semts:groupKnowledge ?setting .
+  ?setting a semts:Hyperparameter ;
+           mls:specifiedBy ?parameter .
+  FILTER EXISTS {
+    $this semts:groupKnowledge ?algorithm .
+    ?algorithm a semts:Algorithm .
+    ?implementation mls:implements ?algorithm .
+  }
+  FILTER NOT EXISTS {
+    $this semts:groupKnowledge ?algorithm2 .
+    ?algorithm2 a semts:Algorithm .
+    ?implementation2 mls:implements ?algorithm2 ;
+                     mls:hasHyperParameter ?parameter .
+  }
+}""" ] ;
+    sh:targetClass semts:KnowledgeGroup .
+
+semts-sh:CommonContextKnowledgeShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "CommonContextKnowledge must have exactly one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ],
+        [ sh:maxCount 0 ;
+            sh:message "CommonContextKnowledge must not be the object of semts:segmentKnowledge" ;
+            sh:path [ sh:inversePath semts:segmentKnowledge ] ],
+        [ sh:maxCount 0 ;
+            sh:message "CommonContextKnowledge must not be the object of semts:multiSegmentKnowledge" ;
+            sh:path [ sh:inversePath semts:multiSegmentKnowledge ] ] ;
+    sh:targetClass semts:CommonContextKnowledge .
+
+semts-sh:CommonContextKnowledgeLinkShape a sh:NodeShape ;
+    sh:description "Every value of commonContextKnowledge is common context knowledge. The subject is not checked, so that application profiles can attach context knowledge to entities other than segments." ;
+    sh:property [ sh:class semts:CommonContextKnowledge ;
+            sh:message "commonContextKnowledge must point to a valid semts:CommonContextKnowledge instance" ;
+            sh:name "common context knowledge" ;
+            sh:node semts-sh:CommonContextKnowledgeShape ;
+            sh:path semts:commonContextKnowledge ] ;
+    sh:targetSubjectsOf semts:commonContextKnowledge .
+
+semts-sh:KnowledgeGroupShape a sh:NodeShape ;
+    sh:property [ sh:description "Knowledge group must contain at least one knowledge item" ;
+            sh:message "groupKnowledge must include at least one semts:Knowledge or subclass" ;
+            sh:minCount 1 ;
+            sh:name "group knowledge" ;
+            sh:or ( [ sh:class semts:Knowledge ] [ sh:class semts:CommonContextKnowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+            sh:path semts:groupKnowledge ] ;
+    sh:targetClass semts:KnowledgeGroup .
+
+semts-sh:KnowledgeRelationShape a sh:NodeShape ;
+    sh:message "KnowledgeRelation is abstract: every relation must conform to exactly one of DirectedKnowledgeRelation or UndirectedKnowledgeRelation" ;
+    sh:property [ sh:class semts:Knowledge ;
+            sh:message "Every knowledgeRelationParticipant must be semts:Knowledge or a subclass" ;
+            sh:path semts:knowledgeRelationParticipant ] ;
+    sh:targetClass semts:KnowledgeRelation ;
+    sh:xone ( [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] ) .
+
+semts-sh:DirectedKnowledgeRelationShape a sh:NodeShape ;
+    sh:property [ sh:class semts:Knowledge ;
+            sh:message "DirectedKnowledgeRelation must have at least one semts:Knowledge source" ;
+            sh:minCount 1 ;
+            sh:path semts:knowledgeRelationSource ],
+        [ sh:class semts:Knowledge ;
+            sh:message "DirectedKnowledgeRelation must have at least one semts:Knowledge target" ;
+            sh:minCount 1 ;
+            sh:path semts:knowledgeRelationTarget ],
+        [ sh:class semts:Knowledge ;
+            sh:message "Every knowledgeRelationParticipant must be semts:Knowledge or a subclass" ;
+            sh:path semts:knowledgeRelationParticipant ] ;
+    sh:targetClass semts:DirectedKnowledgeRelation .
+
+semts-sh:UndirectedKnowledgeRelationShape a sh:NodeShape ;
+    sh:property [ sh:class semts:Knowledge ;
+            sh:message "UndirectedKnowledgeRelation must have at least two distinct semts:Knowledge participants" ;
+            sh:minCount 2 ;
+            sh:path semts:knowledgeRelationParticipant ],
+        [ sh:maxCount 0 ;
+            sh:message "UndirectedKnowledgeRelation must not use knowledgeRelationSource" ;
+            sh:path semts:knowledgeRelationSource ],
+        [ sh:maxCount 0 ;
+            sh:message "UndirectedKnowledgeRelation must not use knowledgeRelationTarget" ;
+            sh:path semts:knowledgeRelationTarget ] ;
+    sh:targetClass semts:UndirectedKnowledgeRelation .
+
+semts-sh:SegmentRelationShape a sh:NodeShape ;
+    sh:sparql [ sh:message "SegmentRelation must be associated with at least 2 segments via semts:multiSegmentKnowledge" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT $this
+WHERE {
+  $this rdf:type/rdfs:subClassOf* semts:SegmentRelation .
+  OPTIONAL { ?segment semts:multiSegmentKnowledge $this ; rdf:type/rdfs:subClassOf* semts:TimeSeriesSegment . }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?segment) < 2)""" ] ;
+    sh:targetClass semts:SegmentRelation .
+
+semts-sh:ModelInstanceShape a sh:NodeShape ;
+    sh:property [ sh:class semts:KnowledgeGenerationMethod ;
+            sh:description "Model instances should be generated by knowledge generation methods" ;
+            sh:message "ModelInstance knowledgeGenerationEntity must be a semts:KnowledgeGenerationMethod" ;
+            sh:name "knowledge generation entity" ;
+            sh:path semts:knowledgeGenerationEntity ] ;
+    sh:targetClass semts:ModelInstance .
+
+semts-sh:KnowledgeConceptShape a sh:NodeShape ;
+    sh:message "KnowledgeConcept must also be a skos:Concept or skos:Collection" ;
+    sh:or ( [ sh:class skos:Concept ] [ sh:class skos:Collection ] ) ;
+    sh:targetClass semts:KnowledgeConcept ;
+    sh:targetObjectsOf semts:knowledgeConcept .
+
+#################################################################
+# Generation and provenance
+#################################################################
+
+semts-sh:KnowledgeGenerationEntityShape a sh:NodeShape ;
+    sh:property [ sh:class semts:KnowledgeGenerationConcept ;
+            sh:maxCount 1 ;
+            sh:message "KnowledgeGenerationEntity must have exactly one semts:KnowledgeGenerationConcept" ;
+            sh:minCount 1 ;
+            sh:name "knowledge generation concept" ;
+            sh:path semts:knowledgeGenerationConcept ],
+        [ sh:class semts:KnowledgeGenerationInput ;
+            sh:message "used must point to a semts:KnowledgeGenerationInput" ;
+            sh:name "used" ;
+            sh:path semts:used ],
+        [ sh:class semts:KnowledgeGenerationOutput ;
+            sh:description "Must generate at least one output" ;
+            sh:message "KnowledgeGenerationEntity must generate at least one semts:KnowledgeGenerationOutput" ;
+            sh:minCount 1 ;
+            sh:name "generated" ;
+            sh:path semts:generated ],
+        [ sh:description "Every activity names the agent responsible for it: a person, software (including pipelines and LLM agents) or an organisation. The classes are listed because validation runs without inference." ;
+            sh:message "KnowledgeGenerationEntity must name at least one agent with prov:wasAssociatedWith: a prov:Agent, prov:Person, prov:SoftwareAgent or prov:Organization" ;
+            sh:minCount 1 ;
+            sh:name "was associated with" ;
+            sh:or ( [ sh:class prov:Agent ] [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ] [ sh:class prov:Organization ] ) ;
+            sh:path prov:wasAssociatedWith ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "prov:endedAtTime must be a single xsd:dateTime" ;
+            sh:name "ended at time" ;
+            sh:path prov:endedAtTime ] ;
+    sh:targetClass semts:KnowledgeGenerationEntity,
+        semts:KnowledgeComparisonMeasure,
+        semts:KnowledgeGenerationMethod,
+        semts:KnowledgeReasoning .
+
+semts-sh:KnowledgeGenerationInputRequiredShape a sh:NodeShape ;
+    sh:description "Analytical methods and comparisons use at least one input. Reasoning activities may have none, which covers knowledge known beforehand." ;
+    sh:property [ sh:message "KnowledgeGenerationMethod and KnowledgeComparisonMeasure must use at least one semts:KnowledgeGenerationInput" ;
+            sh:minCount 1 ;
+            sh:name "used" ;
+            sh:path semts:used ] ;
+    sh:targetClass semts:KnowledgeComparisonMeasure,
+        semts:KnowledgeGenerationMethod .
+
+semts-sh:AssessmentTimeShape a sh:NodeShape ;
+    sh:description "An assessment activity generates a directed relation that validates, rejects or supersedes knowledge. Its end time orders the assessments of an item, from which the item's current status is derived." ;
+    sh:sparql [ sh:message "An activity that generates a validates, rejects or supersedes relation must state prov:endedAtTime" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this ?assessment
+WHERE {
+  ?assessment semts:knowledgeGenerationEntity $this ;
+              a semts:DirectedKnowledgeRelation ;
+              semts:knowledgeConcept ?concept .
+  FILTER (?concept IN (semts-sv:Validates, semts-sv:Rejects, semts-sv:Supersedes))
+  FILTER NOT EXISTS { $this prov:endedAtTime ?time . }
+}""" ] ;
+    sh:targetClass semts:KnowledgeGenerationEntity,
+        semts:KnowledgeComparisonMeasure,
+        semts:KnowledgeGenerationMethod,
+        semts:KnowledgeReasoning .
+
+semts-sh:KnowledgeGenerationEndTimeShape a sh:NodeShape ;
+    sh:property [ sh:message "KnowledgeGenerationEntity should state when it ended with prov:endedAtTime" ;
+            sh:minCount 1 ;
+            sh:name "ended at time" ;
+            sh:path prov:endedAtTime ;
+            sh:severity sh:Warning ] ;
+    sh:severity sh:Warning ;
+    sh:targetClass semts:KnowledgeGenerationEntity,
+        semts:KnowledgeComparisonMeasure,
+        semts:KnowledgeGenerationMethod,
+        semts:KnowledgeReasoning .
+
+semts-sh:KnowledgeSourceShape a sh:NodeShape ;
+    sh:description "Knowledge from a reasoning activity without inputs, such as facts from a handbook, should name its source with prov:wasDerivedFrom." ;
+    sh:severity sh:Warning ;
+    sh:sparql [ sh:message "Knowledge generated by a reasoning activity without inputs should name its source with prov:wasDerivedFrom, for example a dcat:Resource for a document" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this ?knowledge
+WHERE {
+  ?knowledge semts:knowledgeGenerationEntity $this .
+  FILTER NOT EXISTS { $this semts:used ?input . }
+  FILTER NOT EXISTS { ?knowledge prov:wasDerivedFrom ?source . }
+}""" ] ;
+    sh:targetClass semts:KnowledgeReasoning .
+
+semts-sh:KnowledgeGenerationInputShape a sh:NodeShape ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path semts:inputDataReference ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path semts:inputKnowledge ] ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "inputDataReference must be a semts:TimeSeriesSegment or subclass (including semts:ArtificialTimeSeriesSegment)" ;
+            sh:name "input data reference" ;
+            sh:or ( [ sh:class semts:TimeSeriesSegment ] [ sh:class semts:ArtificialTimeSeriesSegment ] ) ;
+            sh:path semts:inputDataReference ],
+        [ sh:message "inputKnowledge must be semts:Knowledge or any of its subclasses" ;
+            sh:name "input knowledge" ;
+            sh:or ( [ sh:class semts:Knowledge ] [ sh:class semts:CommonContextKnowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+            sh:path semts:inputKnowledge ],
+        [ sh:class skos:Concept ;
+            sh:message "inputRole must point to a skos:Concept, such as semts-gv:TrainingData, semts-gv:TestData or semts-gv:ReferenceData" ;
+            sh:name "input role" ;
+            sh:path semts:inputRole ] ;
+    sh:targetClass semts:KnowledgeGenerationInput .
+
+semts-sh:KnowledgeGenerationOutputShape a sh:NodeShape ;
+    sh:property [ sh:description "Output must contain at least one knowledge item" ;
+            sh:message "outputKnowledge must include semts:Knowledge or any of its subclasses" ;
+            sh:minCount 1 ;
+            sh:name "output knowledge" ;
+            sh:or ( [ sh:class semts:Knowledge ] [ sh:class semts:CommonContextKnowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+            sh:path semts:outputKnowledge ],
+        [ sh:class semts:KnowledgeGenerationInput ;
+            sh:message "wasDerivedFrom must point to a semts:KnowledgeGenerationInput" ;
+            sh:name "was derived from" ;
+            sh:path semts:wasDerivedFrom ],
+        [ sh:class semts:KnowledgeGenerationEntity ;
+            sh:message "KnowledgeGenerationOutput must be generated by at least one semts:KnowledgeGenerationEntity" ;
+            sh:minCount 1 ;
+            sh:name "generating entity" ;
+            sh:path [ sh:inversePath semts:generated ] ] ;
+    sh:sparql [ sh:message "Every outputKnowledge item must identify an activity that generated this KnowledgeGenerationOutput" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+SELECT $this ?knowledge ?generator
+WHERE {
+  $this semts:outputKnowledge ?knowledge .
+  ?knowledge semts:knowledgeGenerationEntity ?generator .
+  FILTER NOT EXISTS { ?generator semts:generated $this . }
+}""" ],
+        [ sh:message "Every wasDerivedFrom input must be used by the declared generator of each outputKnowledge item" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+SELECT $this ?knowledge ?generator ?input
+WHERE {
+  $this semts:outputKnowledge ?knowledge ;
+        semts:wasDerivedFrom ?input .
+  ?knowledge semts:knowledgeGenerationEntity ?generator .
+  FILTER NOT EXISTS { ?generator semts:used ?input . }
+}""" ],
+        [ sh:message "An output of an activity that has inputs must name at least one input it was derived from (semts:wasDerivedFrom)" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+SELECT $this ?generator
+WHERE {
+  ?generator semts:generated $this ;
+             semts:used ?input .
+  FILTER NOT EXISTS { $this semts:wasDerivedFrom ?anyInput . }
+}""" ] ;
+    sh:targetClass semts:KnowledgeGenerationOutput .
+
+semts-sh:KnowledgeGenerationConceptShape a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:message "KnowledgeGenerationConcept must also be a skos:Concept" ;
+    sh:targetClass semts:KnowledgeGenerationConcept ;
+    sh:targetObjectsOf semts:knowledgeGenerationConcept .
+
+#################################################################
+# Quality
+#################################################################
+
+semts-sh:KnowledgeQualityMeasureShape a sh:NodeShape ;
+    sh:property [ sh:class semts:QualityMeasureConcept ;
+            sh:maxCount 1 ;
+            sh:message "KnowledgeQualityMeasure must have exactly one semts:QualityMeasureConcept" ;
+            sh:minCount 1 ;
+            sh:name "quality measure concept" ;
+            sh:path semts:qualityMeasureConcept ],
+        [ sh:description "Quality measure must have exactly one value" ;
+            sh:maxCount 1 ;
+            sh:message "KnowledgeQualityMeasure must have exactly one semts:EmbeddedValue or semts:ReferencedValue" ;
+            sh:minCount 1 ;
+            sh:name "has value" ;
+            sh:or ( [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+            sh:path semts:hasValue ] ;
+    sh:targetClass semts:KnowledgeQualityMeasure .
+
+semts-sh:QualityMeasureConceptShape a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:message "QualityMeasureConcept must also be a skos:Concept" ;
+    sh:targetClass semts:QualityMeasureConcept ;
+    sh:targetObjectsOf semts:qualityMeasureConcept .
+
+#################################################################
+# Values, units and dimensions
+#################################################################
+
+semts-sh:EmbeddedValueShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Embedded value must have exactly one string representation" ;
+            sh:maxCount 1 ;
+            sh:message "EmbeddedValue must have exactly one valueString (string)" ;
+            sh:minCount 1 ;
+            sh:name "value string" ;
+            sh:path semts:valueString ],
+        [ sh:maxCount 1 ;
+            sh:message "hasUnit must point to a QUDT unit: an IRI from http://qudt.org/vocab/unit/ or an instance of qudt:Unit" ;
+            sh:name "has unit" ;
+            sh:or ( [ sh:class qudt:Unit ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/unit/" ] ) ;
+            sh:path semts:hasUnit ],
+        [ sh:description "The datatype says how to read the value string, and the string must fit it" ;
+            sh:maxCount 1 ;
+            sh:message "EmbeddedValue must have exactly one hasDatatype: a QUDT datatype (an IRI from http://qudt.org/vocab/datatype/ or an instance of qudt:Datatype) or an XML Schema datatype (an IRI from http://www.w3.org/2001/XMLSchema#)" ;
+            sh:minCount 1 ;
+            sh:name "has datatype" ;
+            sh:or ( [ sh:class qudt:Datatype ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/datatype/" ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://www[.]w3[.]org/2001/XMLSchema#" ] ) ;
+            sh:path semts:hasDatatype ] ;
+    sh:sparql [ sh:message "The value string must be an integer, an optional sign followed by digits, because its datatype is an integer type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:integer, xsd:int, xsd:long, <http://qudt.org/vocab/datatype/INTEGER>)
+          && !regex(?string, "^[+-]?[0-9]+$"))
+}""" ],
+        [ sh:message "The value string must be a non-negative integer, digits without a minus sign, because its datatype is a non-negative integer type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:nonNegativeInteger)
+          && !regex(?string, "^[+]?[0-9]+$"))
+}""" ],
+        [ sh:message "The value string must be a decimal number without exponent, such as 0.42, because its datatype is a decimal type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:decimal, <http://qudt.org/vocab/datatype/DECIMAL>)
+          && !regex(?string, "^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)$"))
+}""" ],
+        [ sh:message "The value string must be a decimal number with optional exponent, such as 2.5e-3, or INF, -INF, NaN, because its datatype is a floating-point number type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:double, xsd:float, <http://qudt.org/vocab/datatype/FLOAT-DP>, <http://qudt.org/vocab/datatype/FLOAT-SP>)
+          && !regex(?string, "^([+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?|[+-]?INF|NaN)$"))
+}""" ],
+        [ sh:message "The value string must be true, false, 1 or 0, because its datatype is a boolean type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:boolean, <http://qudt.org/vocab/datatype/BOOLEAN>)
+          && !regex(?string, "^(true|false|1|0)$"))
+}""" ],
+        [ sh:message "The value string must be an ISO 8601 date and time with a time zone, because its datatype is a date and time with time zone type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:dateTimeStamp)
+          && !regex(?string, "^-?[0-9]{4,}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"))
+}""" ],
+        [ sh:message "The value string must be an ISO 8601 date and time, because its datatype is a date and time type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:dateTime)
+          && !regex(?string, "^-?[0-9]{4,}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+}""" ],
+        [ sh:message "The value string must be an ISO 8601 duration such as PT5M, because its datatype is a duration type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:duration)
+          && (!regex(?string, "^-?P([0-9]+Y)?([0-9]+M)?([0-9]+D)?(T([0-9]+H)?([0-9]+M)?([0-9]+([.][0-9]+)?S)?)?$") || regex(?string, "^-?P$") || regex(?string, "T$")))
+}""" ],
+        [ sh:message "The value string must be an absolute IRI that starts with a scheme and a colon, because its datatype is an absolute IRI type" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?string ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype IN (xsd:anyURI)
+          && !regex(?string, "^[A-Za-z][A-Za-z0-9+.-]*:[^ ]+$"))
+}""" ] ;
+    sh:targetClass semts:EmbeddedValue .
+
+semts-sh:UncheckedDatatypeShape a sh:NodeShape ;
+    sh:description "The value strings of the most common QUDT and XML Schema datatypes are checked. For other datatypes the value is not checked." ;
+    sh:severity sh:Warning ;
+    sh:sparql [ sh:message "The value string is not checked, because its datatype is not one of the datatypes the shapes know how to check" ;
+            sh:select """PREFIX semts: <https://w3id.org/semts/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this ?datatype
+WHERE {
+  $this semts:valueString ?string ;
+        semts:hasDatatype ?datatype .
+  FILTER (?datatype NOT IN (xsd:integer, xsd:int, xsd:long, <http://qudt.org/vocab/datatype/INTEGER>, xsd:nonNegativeInteger, xsd:decimal, <http://qudt.org/vocab/datatype/DECIMAL>, xsd:double, xsd:float, <http://qudt.org/vocab/datatype/FLOAT-DP>, <http://qudt.org/vocab/datatype/FLOAT-SP>, xsd:boolean, <http://qudt.org/vocab/datatype/BOOLEAN>, xsd:dateTimeStamp, xsd:dateTime, xsd:duration, xsd:anyURI, xsd:string, <http://qudt.org/vocab/datatype/STRING>))
+}""" ] ;
+    sh:targetClass semts:EmbeddedValue .
+
+semts-sh:EmbeddedValueDisjointShape a sh:NodeShape ;
+    sh:message "EmbeddedValue cannot be an instance of ReferencedValue" ;
+    sh:not [ sh:class semts:ReferencedValue ] ;
+    sh:targetClass semts:EmbeddedValue .
+
+semts-sh:ReferencedValueShape a sh:NodeShape ;
+    sh:class dcat:Resource ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "hasUnit must point to a QUDT unit: an IRI from http://qudt.org/vocab/unit/ or an instance of qudt:Unit" ;
+            sh:name "has unit" ;
+            sh:or ( [ sh:class qudt:Unit ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/unit/" ] ) ;
+            sh:path semts:hasUnit ],
+        [ sh:maxCount 1 ;
+            sh:message "hasDatatype must point to one QUDT datatype or XML Schema datatype" ;
+            sh:name "has datatype" ;
+            sh:or ( [ sh:class qudt:Datatype ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/datatype/" ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://www[.]w3[.]org/2001/XMLSchema#" ] ) ;
+            sh:path semts:hasDatatype ] ;
+    sh:targetClass semts:ReferencedValue .
+
+semts-sh:DataDimensionShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Dimension position must be one integer ≥ 0 (xsd:integer, xsd:int or xsd:nonNegativeInteger), counted among the data columns without the time column" ;
+            sh:minInclusive 0 ;
+            sh:name "dimension position" ;
+            sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:int ] [ sh:datatype xsd:nonNegativeInteger ] ) ;
+            sh:path semts:dimensionPosition ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "columnName must be a single string, the column header or field name" ;
+            sh:name "column name" ;
+            sh:path semts:columnName ],
+        [ sh:maxCount 1 ;
+            sh:message "hasUnit must point to a QUDT unit: an IRI from http://qudt.org/vocab/unit/ or an instance of qudt:Unit" ;
+            sh:name "has unit" ;
+            sh:or ( [ sh:class qudt:Unit ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/unit/" ] ) ;
+            sh:path semts:hasUnit ],
+        [ sh:maxCount 1 ;
+            sh:message "hasDatatype must point to one QUDT datatype or XML Schema datatype" ;
+            sh:name "has datatype" ;
+            sh:or ( [ sh:class qudt:Datatype ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://qudt[.]org/vocab/datatype/" ] [ sh:nodeKind sh:IRI ; sh:pattern "^http://www[.]w3[.]org/2001/XMLSchema#" ] ) ;
+            sh:path semts:hasDatatype ] ;
+    sh:targetClass semts:DataDimension .
+
+semts-sh:HasDatatypeDomainShape a sh:NodeShape ;
+    sh:message "hasDatatype can only be used with DataDimension, EmbeddedValue, or ReferencedValue" ;
+    sh:or ( [ sh:class semts:DataDimension ] [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+    sh:targetSubjectsOf semts:hasDatatype .
+
+semts-sh:HasUnitDomainShape a sh:NodeShape ;
+    sh:message "hasUnit can only be used with DataDimension, EmbeddedValue, or ReferencedValue" ;
+    sh:or ( [ sh:class semts:DataDimension ] [ sh:class semts:EmbeddedValue ] [ sh:class semts:ReferencedValue ] ) ;
+    sh:targetSubjectsOf semts:hasUnit .
+
+semts-sh:HasValueDomainShape a sh:NodeShape ;
+    sh:message "hasValue can only be used with Knowledge/KnowledgeQualityMeasure or any listed subclasses of Knowledge" ;
+    sh:or ( [ sh:class semts:KnowledgeQualityMeasure ] [ sh:class semts:Knowledge ] [ sh:class semts:CommonContextKnowledge ] [ sh:class semts:KnowledgeRelation ] [ sh:class semts:DirectedKnowledgeRelation ] [ sh:class semts:UndirectedKnowledgeRelation ] [ sh:class semts:DataKnowledge ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:MethodKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:ModelInstance ] [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] ) ;
+    sh:targetSubjectsOf semts:hasValue .
+
+#################################################################
+# Titles and descriptions
+#################################################################
+
+semts-sh:TitleShape a sh:NodeShape ;
+    sh:property [ sh:description "Titles are strings, optionally with a language tag: at most one per language and at most one without a tag" ;
+            sh:message "title must be a string or a language-tagged string, with at most one title per language and at most one without a language tag" ;
+            sh:name "title" ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path semts:title ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:datatype xsd:string ] ;
+            sh:uniqueLang true ] ;
+    sh:targetSubjectsOf semts:title .
+
+semts-sh:DescriptionShape a sh:NodeShape ;
+    sh:property [ sh:description "Descriptions are strings, optionally with a language tag: at most one per language and at most one without a tag" ;
+            sh:message "description must be a string or a language-tagged string, with at most one description per language and at most one without a language tag" ;
+            sh:name "description" ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path semts:description ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedValueShape [ sh:datatype xsd:string ] ;
+            sh:uniqueLang true ] ;
+    sh:targetSubjectsOf semts:description .
+
+#################################################################
+# Disjointness
+#################################################################
+
+semts-sh:AlgorithmDisjointShape a sh:NodeShape ;
+    sh:message "Algorithm cannot be an instance of Hyperparameter" ;
+    sh:not [ sh:class semts:Hyperparameter ] ;
+    sh:targetClass semts:Algorithm .
+
+semts-sh:DataKnowledgeDisjointShape a sh:NodeShape ;
+    sh:message "DataKnowledge cannot also be an instance of MethodKnowledge (including Algorithm/Hyperparameter), ScenarioKnowledge, KnowledgeGroup, TimeSeriesSegment, or ArtificialTimeSeriesSegment." ;
+    sh:not [ sh:or ( [ sh:class semts:MethodKnowledge ] [ sh:class semts:Algorithm ] [ sh:class semts:Hyperparameter ] [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:TimeSeriesSegment ] [ sh:class semts:ArtificialTimeSeriesSegment ] ) ] ;
+    sh:targetClass semts:DataKnowledge,
+        semts:ModelInstance,
+        semts:SegmentDataCharacteristic,
+        semts:SegmentPrediction,
+        semts:SegmentRelation .
+
+semts-sh:MethodKnowledgeDisjointShape a sh:NodeShape ;
+    sh:message "MethodKnowledge (including Algorithm/Hyperparameter) cannot also be an instance of ScenarioKnowledge, KnowledgeGroup, TimeSeriesSegment, or ArtificialTimeSeriesSegment." ;
+    sh:not [ sh:or ( [ sh:class semts:ScenarioKnowledge ] [ sh:class semts:KnowledgeGroup ] [ sh:class semts:TimeSeriesSegment ] [ sh:class semts:ArtificialTimeSeriesSegment ] ) ] ;
+    sh:targetClass semts:Algorithm,
+        semts:Hyperparameter,
+        semts:MethodKnowledge .
+
+semts-sh:ScenarioKnowledgeDisjointShape a sh:NodeShape ;
+    sh:message "ScenarioKnowledge cannot also be an instance of KnowledgeGroup, TimeSeriesSegment, or ArtificialTimeSeriesSegment." ;
+    sh:not [ sh:or ( [ sh:class semts:KnowledgeGroup ] [ sh:class semts:TimeSeriesSegment ] [ sh:class semts:ArtificialTimeSeriesSegment ] ) ] ;
+    sh:targetClass semts:ScenarioKnowledge .
+
+semts-sh:ModelInstanceDisjointShape a sh:NodeShape ;
+    sh:message "ModelInstance cannot be an instance of SegmentDataCharacteristic, SegmentPrediction, or SegmentRelation" ;
+    sh:not [ sh:or ( [ sh:class semts:SegmentDataCharacteristic ] [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] ) ] ;
+    sh:targetClass semts:ModelInstance .
+
+semts-sh:SegmentDataCharacteristicDisjointShape a sh:NodeShape ;
+    sh:message "SegmentDataCharacteristic cannot be an instance of SegmentPrediction or SegmentRelation" ;
+    sh:not [ sh:or ( [ sh:class semts:SegmentPrediction ] [ sh:class semts:SegmentRelation ] ) ] ;
+    sh:targetClass semts:SegmentDataCharacteristic .
+
+semts-sh:SegmentPredictionDisjointShape a sh:NodeShape ;
+    sh:message "SegmentPrediction cannot be an instance of SegmentRelation" ;
+    sh:not [ sh:class semts:SegmentRelation ] ;
+    sh:targetClass semts:SegmentPrediction .
+
+semts-sh:KnowledgeGenerationEntityDisjointShape a sh:NodeShape ;
+    sh:message "KnowledgeComparisonMeasure cannot also be an instance of KnowledgeGenerationMethod or KnowledgeReasoning" ;
+    sh:not [ sh:or ( [ sh:class semts:KnowledgeGenerationMethod ] [ sh:class semts:KnowledgeReasoning ] ) ] ;
+    sh:targetClass semts:KnowledgeComparisonMeasure .
+
+semts-sh:KnowledgeGenerationMethodDisjointShape a sh:NodeShape ;
+    sh:message "KnowledgeGenerationMethod cannot be an instance of KnowledgeReasoning" ;
+    sh:not [ sh:class semts:KnowledgeReasoning ] ;
+    sh:targetClass semts:KnowledgeGenerationMethod .
+
+semts-sh:KnowledgeGenerationInputDisjointShape a sh:NodeShape ;
+    sh:message "KnowledgeGenerationInput cannot be an instance of KnowledgeGenerationOutput" ;
+    sh:not [ sh:class semts:KnowledgeGenerationOutput ] ;
+    sh:targetClass semts:KnowledgeGenerationInput .

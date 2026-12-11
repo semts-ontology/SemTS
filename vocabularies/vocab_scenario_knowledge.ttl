@@ -859,7 +859,7 @@ semts-sv:Supersedes a skos:Concept,
     skos:definition "The source replaces the target as the currently preferred or valid assertion."@en ;
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
     skos:prefLabel "supersedes"@en ;
-    skos:scopeNote "Source supersedes target."@en .
+    skos:scopeNote "Source supersedes target. As an assessment, the relation sets the status of the target to replaced, for example after a recomputation, a correction or a tuning run, until a later assessment changes it."@en .
 
 semts-sv:SupportingEvidence a skos:Concept,
         semts:KnowledgeConcept ;
@@ -1026,7 +1026,7 @@ semts-sv:Contradicts a skos:Concept,
     skos:definition "The source conflicts with or provides evidence against the target."@en ;
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
     skos:prefLabel "contradicts"@en ;
-    skos:scopeNote "Source contradicts target."@en .
+    skos:scopeNote "Source contradicts target. The relation is evidence and does not change the status of the target; use rejects for a verdict."@en .
 
 semts-sv:Deployment a skos:Concept,
         semts:KnowledgeConcept ;
@@ -1091,7 +1091,7 @@ semts-sv:Supports a skos:Concept,
     skos:definition "The source provides evidence or justification for accepting the target."@en ;
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
     skos:prefLabel "supports"@en ;
-    skos:scopeNote "Source supports target."@en .
+    skos:scopeNote "Source supports target. The relation is evidence and does not change the status of the target; use validates for a verdict."@en .
 
 semts-sv:UncategorizedEvent a skos:Concept,
         semts:KnowledgeConcept ;
@@ -1106,7 +1106,8 @@ semts-sv:Validates a skos:Concept,
     skos:definition "The source confirms the target against a criterion, procedure, or evidence base."@en ;
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
     skos:prefLabel "validates"@en ;
-    skos:scopeNote "Source validates target."@en .
+    skos:related semts-sv:Rejects ;
+    skos:scopeNote "Source validates target. As an assessment, the relation sets the status of the target to confirmed until a later assessment, ordered by the end time of the generating activity, changes it."@en .
 
 semts-sv:Constraint a skos:Concept,
         semts:KnowledgeConcept ;
@@ -1271,6 +1272,14 @@ semts-sv:CategorizedEvent a skos:Concept,
     skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
     skos:prefLabel "Categorized Event"@en .
 
+semts-sv:Rejects a skos:Concept,
+        semts:KnowledgeConcept ;
+    skos:broader semts-sv:DirectedRelationship ;
+    skos:definition "The source rejects the target as wrong."@en ;
+    skos:inScheme <https://w3id.org/semts/vocabulary/scenario-knowledge> ;
+    skos:prefLabel "rejects"@en ;
+    skos:scopeNote "Source rejects target. As an assessment, the relation sets the status of the target to rejected until a later assessment, ordered by the end time of the generating activity, changes it. Unlike contradicts, which is evidence against the target, rejects is a verdict."@en .
+
 semts-sv:DirectedRelationship a skos:Concept,
         semts:KnowledgeConcept ;
     skos:broader semts-sv:Relationship ;
@@ -1326,13 +1335,13 @@ semts-sv:ToolWearState a skos:Concept,
     dct:created "2025-04-25"^^xsd:date ;
     dct:description "A domain-neutral SKOS vocabulary for scenario knowledge associated directly or indirectly with time-series data, including annotations, contextual descriptions, events, parameters, and relation meanings. Domain extensions add only genuinely narrower concepts."@en ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-11-18"^^xsd:date ;
+    dct:modified "2026-12-11"^^xsd:date ;
     dct:references <https://github.com/semts-ontology/SemTS>,
         semts: ;
     dct:title "SemTS Scenario Knowledge Vocabulary"@en ;
     vann:preferredNamespacePrefix "semts-sv" ;
     vann:preferredNamespaceUri "https://w3id.org/semts/vocabulary/scenario-knowledge#" ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionInfo "1.4.0" ;
     skos:hasTopConcept semts-sv:ScenarioKnowledge ;
     skos:scopeNote "The active core avoids domain-qualified variants when a generic concept is sufficient. For example, Cycle Start and Cycle Complete are domain-neutral. A domain extension should add a narrower term only when it contributes additional meaning beyond a prefix or suffix."@en ;
     adms:status <http://purl.org/adms/status/Completed> .

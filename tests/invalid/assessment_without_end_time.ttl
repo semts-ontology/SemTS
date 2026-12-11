@@ -1,0 +1,30 @@
+# Negative test (F08, F09): an activity that rejects knowledge but does not say when it ended,
+# so its assessment cannot be ordered against others.
+# expect: semts-sh:AssessmentTimeShape
+# with: examples/01_segments.ttl
+# with: examples/10_assessment.ttl
+@prefix semts:    <https://w3id.org/semts/ontology#> .
+@prefix semts-sv: <https://w3id.org/semts/vocabulary/scenario-knowledge#> .
+@prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:       <https://example.org/line2/> .
+
+ex:secondOpinion a semts:ScenarioKnowledge ;
+    semts:knowledgeConcept semts-sv:ValidationOutcome ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "not a sensor fault" ; semts:hasDatatype xsd:string ] ;
+    semts:knowledgeGenerationEntity ex:review8 .
+ex:rejects17b a semts:DirectedKnowledgeRelation ;
+    semts:knowledgeConcept semts-sv:Rejects ;
+    semts:knowledgeRelationSource ex:secondOpinion ;
+    semts:knowledgeRelationTarget ex:falseAlarm ;
+    semts:knowledgeGenerationEntity ex:review8 .
+ex:review8 a semts:KnowledgeReasoning ;
+    semts:knowledgeGenerationConcept semts-gv:ExpertValidation ;
+    prov:wasAssociatedWith ex:operator ;
+    semts:used ex:review8-in ;
+    semts:generated ex:review8-out .
+ex:review8-in a semts:KnowledgeGenerationInput ; semts:inputKnowledge ex:falseAlarm .
+ex:review8-out a semts:KnowledgeGenerationOutput ;
+    semts:outputKnowledge ex:secondOpinion, ex:rejects17b ;
+    semts:wasDerivedFrom ex:review8-in .

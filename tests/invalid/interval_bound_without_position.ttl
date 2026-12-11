@@ -1,0 +1,9 @@
+# Negative test (S01): an interval bound (here of the validity period of the anomaly of example 10) whose instant has no position.
+# expect: semts-sh:InstantPositionShape
+# with: examples/01_segments.ttl
+# with: examples/10_assessment.ttl
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix ex:    <https://example.org/line2/> .
+
+ex:anomaly17 semts:validDuring [ a time:Interval ; time:hasEnd [ a time:Instant ] ] .

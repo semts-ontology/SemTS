@@ -1,0 +1,24 @@
+# Negative test (S02): run42 of example 01 covers 08:00 to 10:00, but S9 lies after it,
+# and S10 uses a dimension that its parent S1 does not list.
+# expect: semts-sh:PartWithinParentShape
+# with: examples/01_segments.ttl
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/line2/> .
+
+ex:S9 a semts:TimeSeriesSegment ;
+    semts:isPartOf ex:run42 ;
+    semts:segmentIndex [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T10:30:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T10:45:00Z"^^xsd:dateTimeStamp ] ] ;
+    dcat:distribution ex:run42-csv .
+
+ex:S10 a semts:TimeSeriesSegment ;
+    semts:isPartOf ex:S1 ;
+    semts:segmentDimension ex:vibration ;
+    semts:segmentIndex [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T08:15:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T08:20:00Z"^^xsd:dateTimeStamp ] ] ;
+    dcat:distribution ex:run42-csv .

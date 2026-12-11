@@ -1,0 +1,22 @@
+# Negative test (F08): a generation entity that names no agent.
+# expect: semts-sh:KnowledgeGenerationEntityShape
+# with: examples/01_segments.ttl
+@prefix semts:    <https://w3id.org/semts/ontology#> .
+@prefix semts-dv: <https://w3id.org/semts/vocabulary/data-knowledge#> .
+@prefix semts-gv: <https://w3id.org/semts/vocabulary/knowledge-generation#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:       <https://example.org/line2/> .
+
+ex:S1 semts:segmentKnowledge ex:mean .
+ex:mean a semts:SegmentDataCharacteristic ;
+    semts:knowledgeConcept semts-dv:MeanValue ;
+    semts:hasValue [ a semts:EmbeddedValue ; semts:valueString "64.1" ; semts:hasDatatype xsd:decimal ] ;
+    semts:knowledgeGenerationEntity ex:statsRun .
+ex:statsRun a semts:KnowledgeGenerationMethod ;
+    semts:knowledgeGenerationConcept semts-gv:StatisticalFeatureExtraction ;
+    prov:endedAtTime "2026-03-02T10:00:00Z"^^xsd:dateTime ;
+    semts:used ex:statsRun-in ;
+    semts:generated ex:statsRun-out .
+ex:statsRun-in a semts:KnowledgeGenerationInput ; semts:inputDataReference ex:S1 .
+ex:statsRun-out a semts:KnowledgeGenerationOutput ; semts:outputKnowledge ex:mean ; semts:wasDerivedFrom ex:statsRun-in .

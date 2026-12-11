@@ -12,6 +12,7 @@
    xmlns:mls="http://www.w3.org/ns/mls#"
    xmlns:mlso="http://w3id.org/mlso/"
    xmlns:mlso-algo="http://w3id.org/mlso/vocab/ml_algorithm/"
+   xmlns:prov="http://www.w3.org/ns/prov#"
    xmlns:gb="https://w3id.org/semts/examples/grindingbeads/"
    xmlns:semts-dv="https://w3id.org/semts/vocabulary/data-knowledge#"
    xmlns:semts-sv="https://w3id.org/semts/vocabulary/scenario-knowledge#"
@@ -31,6 +32,10 @@
     <semts:title>Statistical Analysis Results</semts:title>
     <semts:wasDerivedFrom rdf:resource="https://w3id.org/semts/examples/grindingbeads/AnalysisInput"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/AnalyticsPipeline">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#SoftwareAgent"/>
+    <rdfs:label>Wear analytics pipeline 2.0 (tsfresh, PyTorch LSTM)</rdfs:label>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/AverageWearRate">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#SegmentDataCharacteristic"/>
     <semts:description>Average wear rate of grinding beads over the entire period</semts:description>
@@ -47,6 +52,8 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/CorrelationAnalysis">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationMethod"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-01T02:30:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/grindingbeads/AnalyticsPipeline"/>
     <semts:description>Method for calculating correlation between time series dimensions</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/grindingbeads/CorrelationOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#CorrelationAnalysis"/>
@@ -83,6 +90,8 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/ExpertAnnotation">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeReasoning"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-01T08:00:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/grindingbeads/MillOperator"/>
     <semts:description>Manual annotation by domain expert</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/grindingbeads/ExpertAnnotationOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#ExpertAnnotation"/>
@@ -136,6 +145,7 @@
     <semts:inputDataReference rdf:resource="https://w3id.org/semts/examples/grindingbeads/WearRateSegment"/>
     <semts:inputKnowledge rdf:resource="https://w3id.org/semts/examples/grindingbeads/AverageWearRate"/>
     <semts:inputKnowledge rdf:resource="https://w3id.org/semts/examples/grindingbeads/WearRateVariability"/>
+    <semts:inputRole rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#TrainingData"/>
     <semts:title>Input for Wear Forecast</semts:title>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/ForecastInterval">
@@ -152,7 +162,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/ForecastSegment">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ArtificialTimeSeriesSegment"/>
-    <dcat:distribution rdf:resource="https://w3id.org/semts/examples/grindingbeads/ForecastData"/>
+    <prov:wasGeneratedBy rdf:resource="https://w3id.org/semts/examples/grindingbeads/WearForecastMethod"/>
     <semts:description>Predicted wear values for February 2023</semts:description>
     <semts:segmentDimension rdf:resource="https://w3id.org/semts/examples/grindingbeads/WearRateDimension"/>
     <semts:segmentIndex rdf:resource="https://w3id.org/semts/examples/grindingbeads/ForecastInterval"/>
@@ -173,6 +183,10 @@
     <semts:hasDatatype rdf:resource="http://qudt.org/vocab/datatype/FLOAT-DP"/>
     <semts:hasUnit rdf:resource="http://qudt.org/vocab/unit/MilliM-PER-HR"/>
     <semts:valueString>0.005</semts:valueString>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/MillOperator">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Person"/>
+    <rdfs:label>Mill operator</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/RefillEvent">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#ScenarioKnowledge"/>
@@ -209,6 +223,8 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/StatisticalAnalysis">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationMethod"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-01T02:00:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/grindingbeads/AnalyticsPipeline"/>
     <semts:description>Basic statistical analysis of grinding bead wear measurements with tsfresh</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/grindingbeads/AnalysisOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#StatisticalFeatureExtraction"/>
@@ -262,7 +278,9 @@
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/examples/grindingbeads/WearForecastMethod">
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationMethod"/>
-    <mls:implements rdf:resource="https://w3id.org/semts/examples/grindingbeads/LSTMAlgorithm"/>
+    <mls:realizes rdf:resource="https://w3id.org/semts/examples/grindingbeads/LSTMAlgorithm"/>
+    <prov:endedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2023-02-01T03:00:00Z</prov:endedAtTime>
+    <prov:wasAssociatedWith rdf:resource="https://w3id.org/semts/examples/grindingbeads/AnalyticsPipeline"/>
     <semts:description>Method for predicting future wear rates of grinding beads</semts:description>
     <semts:generated rdf:resource="https://w3id.org/semts/examples/grindingbeads/ForecastOutput"/>
     <semts:knowledgeGenerationConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#Forecasting"/>

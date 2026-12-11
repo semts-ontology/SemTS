@@ -1,0 +1,49 @@
+# DCAT 3 terms
+# namespace: http://www.w3.org/ns/dcat#
+# source: rdflib.namespace._DCAT (DCAT 2, RDFLib commit c7fcf74) plus the DCAT 3 additions for dataset series and versions
+# One IRI per line. Used by tools/check_sources.py to check that every reused IRI exists.
+http://www.w3.org/ns/dcat#Catalog
+http://www.w3.org/ns/dcat#CatalogRecord
+http://www.w3.org/ns/dcat#DataService
+http://www.w3.org/ns/dcat#Dataset
+http://www.w3.org/ns/dcat#DatasetSeries
+http://www.w3.org/ns/dcat#Distribution
+http://www.w3.org/ns/dcat#Relationship
+http://www.w3.org/ns/dcat#Resource
+http://www.w3.org/ns/dcat#Role
+http://www.w3.org/ns/dcat#accessService
+http://www.w3.org/ns/dcat#accessURL
+http://www.w3.org/ns/dcat#bbox
+http://www.w3.org/ns/dcat#byteSize
+http://www.w3.org/ns/dcat#catalog
+http://www.w3.org/ns/dcat#centroid
+http://www.w3.org/ns/dcat#compressFormat
+http://www.w3.org/ns/dcat#contactPoint
+http://www.w3.org/ns/dcat#dataset
+http://www.w3.org/ns/dcat#distribution
+http://www.w3.org/ns/dcat#downloadURL
+http://www.w3.org/ns/dcat#endDate
+http://www.w3.org/ns/dcat#endpointDescription
+http://www.w3.org/ns/dcat#endpointURL
+http://www.w3.org/ns/dcat#first
+http://www.w3.org/ns/dcat#hadRole
+http://www.w3.org/ns/dcat#hasCurrentVersion
+http://www.w3.org/ns/dcat#hasVersion
+http://www.w3.org/ns/dcat#inSeries
+http://www.w3.org/ns/dcat#keyword
+http://www.w3.org/ns/dcat#landingPage
+http://www.w3.org/ns/dcat#last
+http://www.w3.org/ns/dcat#mediaType
+http://www.w3.org/ns/dcat#packageFormat
+http://www.w3.org/ns/dcat#prev
+http://www.w3.org/ns/dcat#previousVersion
+http://www.w3.org/ns/dcat#qualifiedRelation
+http://www.w3.org/ns/dcat#record
+http://www.w3.org/ns/dcat#servesDataset
+http://www.w3.org/ns/dcat#service
+http://www.w3.org/ns/dcat#spatialResolutionInMeters
+http://www.w3.org/ns/dcat#startDate
+http://www.w3.org/ns/dcat#temporalResolution
+http://www.w3.org/ns/dcat#theme
+http://www.w3.org/ns/dcat#themeTaxonomy
+http://www.w3.org/ns/dcat#version

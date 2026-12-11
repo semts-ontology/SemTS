@@ -1,0 +1,78 @@
+# Negative test (E07): a copy of example 01 in which S1 was moved after S2.
+# The asserted semts:before and time:intervalBefore no longer hold for the bounds.
+# expect: semts-sh:BeforeIndexConsistencyShape
+# expect: semts-sh:TimeIntervalBeforeIndexConsistencyShape
+@prefix semts: <https://w3id.org/semts/ontology#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/line2/> .
+
+# The complete recording of one machining run (multivariate)
+ex:run42 a semts:TimeSeriesSegment ;
+    semts:title "Run 42, milling line 2" ;
+    semts:segmentIndex ex:run42-idx ;
+    semts:segmentDimension ex:spindleTemp, ex:vibration ;
+    dcat:distribution ex:run42-csv .
+
+ex:run42-idx a time:Interval ;
+    time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T08:00:00Z"^^xsd:dateTimeStamp ] ;
+    time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T10:00:00Z"^^xsd:dateTimeStamp ] .
+
+# Two sub-intervals of the run, restricted to one dimension
+ex:S1 a semts:TimeSeriesSegment ;
+    semts:segmentIndex ex:S1-idx ;
+    semts:segmentDimension ex:spindleTemp ;
+    semts:isPartOf ex:run42 ;
+    semts:before ex:S2 ;
+    dcat:distribution ex:run42-csv .
+
+ex:S2 a semts:TimeSeriesSegment ;
+    semts:segmentIndex ex:S2-idx ;
+    semts:segmentDimension ex:spindleTemp ;
+    semts:isPartOf ex:run42 ;
+    dcat:distribution ex:run42-csv .
+
+ex:S1-idx a time:Interval ;
+    time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:30:00Z"^^xsd:dateTimeStamp ] ;
+    time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:40:00Z"^^xsd:dateTimeStamp ] ;
+    time:intervalBefore ex:S2-idx .   # backs the asserted semts:before
+
+ex:S2-idx a time:Interval ;
+    time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:00:00Z"^^xsd:dateTimeStamp ] ;
+    time:hasEnd       [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:20:00Z"^^xsd:dateTimeStamp ] .
+
+# A single data point is a segment with an instant as its index
+ex:P1 a semts:TimeSeriesSegment ;
+    semts:segmentIndex ex:P1-idx ;
+    semts:segmentDimension ex:vibration ;
+    semts:isPartOf ex:run42 ;
+    dcat:distribution ex:run42-csv .
+
+ex:P1-idx a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:12:30Z"^^xsd:dateTimeStamp .
+
+# OWL-Time relations also relate instants: a reasoner infers
+# ex:run42 semts:inside ex:P1 and ex:S1 semts:before ex:P1 from these two statements
+ex:run42-idx time:inside ex:P1-idx .
+ex:S1-idx time:before ex:P1-idx .
+
+# Dimensions carry units (QUDT), their column in the file and titles in several languages.
+# Positions count the data columns from 0, without the time column.
+ex:spindleTemp a semts:DataDimension ;
+    semts:title "spindle temperature"@en, "Spindeltemperatur"@de ;
+    semts:columnName "spindle_temp_c" ;
+    semts:dimensionPosition 0 ;
+    semts:hasUnit unit:DEG_C .
+
+ex:vibration a semts:DataDimension ;
+    semts:title "vibration velocity (RMS)"@en, "Schwinggeschwindigkeit (RMS)"@de ;
+    semts:columnName "vibration_rms_mm_s" ;
+    semts:dimensionPosition 1 ;
+    semts:hasUnit unit:MilliM-PER-SEC .
+
+# The raw data stays where it is, and SemTS points to it with DCAT.
+# Its first column holds the timestamps.
+ex:run42-csv a dcat:Distribution ;
+    dcat:downloadURL <https://data.example.org/line2/run42.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .

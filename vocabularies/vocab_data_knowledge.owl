@@ -87,7 +87,7 @@
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-04-25</dct:created>
     <dct:description xml:lang="en">A stable, domain-neutral SKOS core for knowledge derived from time-series data. Concrete feature concepts are structurally separated into a default-imported feature extension.</dct:description>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</dct:modified>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dct:modified>
     <dct:references rdf:resource="https://github.com/semts-ontology/SemTS"/>
     <dct:references rdf:resource="https://w3id.org/semts/ontology#"/>
     <dct:title xml:lang="en">SemTS Data Knowledge Vocabulary</dct:title>
@@ -96,7 +96,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
     <owl:imports rdf:resource="https://semts-ontology.github.io/SemTS/vocabularies/vocab_data_knowledge_feature_extension.owl"/>
-    <owl:versionInfo>1.3.0</owl:versionInfo>
+    <owl:versionInfo>1.4.0</owl:versionInfo>
     <skos:editorialNote xml:lang="en">Concept IRIs published in version 1.2.0 of this vocabulary keep their semts-dv IRIs, including the concrete features that moved to the feature extension. Concepts added after 1.2.0 to the extension use the semts-dfx namespace.</skos:editorialNote>
     <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge#DataKnowledge"/>
     <skos:scopeNote xml:lang="en">The core contains stable result categories, prediction meanings, relation meanings, model artifacts, representation results, and decomposition components. It does not duplicate concrete features declared in the imported feature extension.</skos:scopeNote>
@@ -206,6 +206,7 @@
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge"/>
     <skos:prefLabel xml:lang="en">Cluster</skos:prefLabel>
     <skos:related rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge#SegmentGroupRepresentative"/>
+    <skos:scopeNote xml:lang="en">As the concept of a semts:KnowledgeGroup, the group is a collection of the knowledge of its members, such as their class assignments, which are about different segments.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/data-knowledge#ClusterMembership">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -224,6 +225,7 @@
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge"/>
     <skos:prefLabel xml:lang="en">Clustering Result</skos:prefLabel>
     <skos:related rdf:resource="https://w3id.org/semts/vocabulary/data-knowledge#Cluster"/>
+    <skos:scopeNote xml:lang="en">As the concept of a semts:KnowledgeGroup, the group is a collection: its members are the clusters, each about its own segments.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/data-knowledge#Coherence">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>

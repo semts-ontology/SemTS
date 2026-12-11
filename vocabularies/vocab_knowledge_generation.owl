@@ -99,7 +99,7 @@
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-06</dct:created>
     <dct:description xml:lang="en">A domain-neutral SKOS vocabulary for classifying methods, comparisons, reasoning activities, and human processes that generate knowledge associated with time-series data, and for method knowledge: knowledge about which generation methods and settings work for which data. Detailed machine-learning concepts are referenced from the Machine Learning Sailor Taxonomies (MLST).</dct:description>
     <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</dct:modified>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-11</dct:modified>
     <dct:references rdf:resource="http://w3id.org/mlso/vocab/learning_method"/>
     <dct:references rdf:resource="http://w3id.org/mlso/vocab/ml_algorithm"/>
     <dct:references rdf:resource="http://w3id.org/mlso/vocab/ml_task_type"/>
@@ -109,8 +109,9 @@
     <vann:preferredNamespaceUri>https://w3id.org/semts/vocabulary/knowledge-generation#</vann:preferredNamespaceUri>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-    <owl:versionInfo>1.3.0</owl:versionInfo>
-    <skos:editorialNote xml:lang="en">The scheme has two top concepts. Concepts under Knowledge Generation are semts:KnowledgeGenerationConcept and classify knowledge generation entities (semts:knowledgeGenerationConcept). Concepts under Method Knowledge are semts:KnowledgeConcept and classify semts:MethodKnowledge, semts:Algorithm and semts:Hyperparameter instances (semts:knowledgeConcept).</skos:editorialNote>
+    <owl:versionInfo>1.4.0</owl:versionInfo>
+    <skos:editorialNote xml:lang="en">The scheme has three top concepts. Concepts under Knowledge Generation are semts:KnowledgeGenerationConcept and classify knowledge generation entities (semts:knowledgeGenerationConcept). Concepts under Method Knowledge are semts:KnowledgeConcept and classify semts:MethodKnowledge, semts:Algorithm and semts:Hyperparameter instances (semts:knowledgeConcept). Concepts under Input Role are plain SKOS concepts that state the role of a knowledge generation input (semts:inputRole).</skos:editorialNote>
+    <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#InputRole"/>
     <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#KnowledgeGeneration"/>
     <skos:hasTopConcept rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#MethodKnowledge"/>
     <skos:scopeNote xml:lang="en">The hierarchy remains shallow and method-oriented. Feature extraction, feature selection, and representation learning are sibling feature-engineering activities. Concrete software algorithms remain external taxonomy concepts.</skos:scopeNote>
@@ -148,7 +149,7 @@
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Algorithm Recommendation</skos:prefLabel>
     <skos:related rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#ModelSelection"/>
-    <skos:scopeNote xml:lang="en">Use as the concept of a semts:Algorithm instance. The instance is itself an mls:Algorithm, so the algorithm family can be stated with mlso:hasAlgorithmType (for example http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder). semts:hasValue carries the identifier or configuration of the recommended implementation.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Use as the concept of a semts:Algorithm instance. The instance is itself an mls:Algorithm, and mlso:hasAlgorithmType names the algorithm (for example http://w3id.org/mlso/vocab/ml_algorithm/AutoEncoder). semts:hasValue holds only an identifier of the algorithm, such as XGBoost. Parameter values are separate semts:Hyperparameter items, grouped with the algorithm under Method Configuration.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#AnalyticalEquivalent">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -476,7 +477,7 @@
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Hyperparameter Recommendation</skos:prefLabel>
     <skos:related rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#HyperparameterOptimization"/>
-    <skos:scopeNote xml:lang="en">Use as the concept of a semts:Hyperparameter instance. Name the hyperparameter in semts:title and give the recommended setting in semts:hasValue.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Use as the concept of a semts:Hyperparameter instance. Name the hyperparameter with mls:specifiedBy, pointing to an mls:HyperParameter, and give the recommended setting in semts:hasValue.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#Imputation">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -494,6 +495,14 @@
     <skos:definition xml:lang="en">Derivation of generalized conclusions from observations or examples.</skos:definition>
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Inductive Reasoning</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#InputRole">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:definition xml:lang="en">The role an input plays in a knowledge generation activity, such as the data a model is trained on or the data it is evaluated on.</skos:definition>
+    <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
+    <skos:prefLabel xml:lang="en">Input Role</skos:prefLabel>
+    <skos:scopeNote xml:lang="en">Use with semts:inputRole on a semts:KnowledgeGenerationInput. An input without a role is used in a way its activity's concept already makes clear.</skos:scopeNote>
+    <skos:topConceptOf rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#KnowledgeExtraction">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -552,7 +561,7 @@
     <skos:definition xml:lang="en">A named, complete configuration of an analytical method, such as an algorithm together with its parameter settings and preprocessing steps, that has proven effective for the associated segments.</skos:definition>
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Method Configuration</skos:prefLabel>
-    <skos:scopeNote xml:lang="en">Use as the concept of a semts:MethodKnowledge instance, or of a semts:KnowledgeGroup that bundles the individual algorithm and hyperparameter recommendations.</skos:scopeNote>
+    <skos:scopeNote xml:lang="en">Use as the concept of a semts:MethodKnowledge instance, or of a semts:KnowledgeGroup that bundles the individual algorithm and hyperparameter recommendations. Such a group is a whole made of parts: one algorithm suggestion and its settings. A later tuning run creates new settings and a new group that supersedes the old one; the algorithm item can be shared by both groups and stays valid.</skos:scopeNote>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#MethodKnowledge">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -660,6 +669,13 @@
     <skos:definition xml:lang="en">Knowledge generation based on logical, probabilistic, causal, temporal, human, or hybrid reasoning.</skos:definition>
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Reasoning-Based Generation</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#ReferenceData">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#InputRole"/>
+    <skos:definition xml:lang="en">Data or knowledge an activity compares its other inputs with, such as a baseline, a template or a ground truth.</skos:definition>
+    <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
+    <skos:prefLabel xml:lang="en">Reference Data</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#Regression">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -814,6 +830,15 @@
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Temporal Reasoning</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#TestData">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="en">Evaluation Data</skos:altLabel>
+    <skos:altLabel xml:lang="en">Held-out Data</skos:altLabel>
+    <skos:broader rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#InputRole"/>
+    <skos:definition xml:lang="en">Data held out from training on which a model or method is evaluated. The quality measures of the activity's results refer to this data.</skos:definition>
+    <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
+    <skos:prefLabel xml:lang="en">Test Data</skos:prefLabel>
+  </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#ThresholdComparison">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdf:type rdf:resource="https://w3id.org/semts/ontology#KnowledgeGenerationConcept"/>
@@ -829,6 +854,13 @@
     <skos:definition xml:lang="en">Extraction of characteristics localized jointly in time and frequency.</skos:definition>
     <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
     <skos:prefLabel xml:lang="en">Time-Frequency Feature Extraction</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#TrainingData">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation#InputRole"/>
+    <skos:definition xml:lang="en">Data a model is fitted to or a method is tuned on.</skos:definition>
+    <skos:inScheme rdf:resource="https://w3id.org/semts/vocabulary/knowledge-generation"/>
+    <skos:prefLabel xml:lang="en">Training Data</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/semts/vocabulary/knowledge-generation#UnsupervisedLearning">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>

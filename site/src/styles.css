@@ -309,6 +309,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; backgroun
 .chg-list li { padding: 4px 0; border-bottom: 1px solid var(--rule-2); }
 details.chg { border-bottom: 1px solid var(--rule-2); padding: 8px 0; }
 details.chg summary { cursor: pointer; }
+td details summary { cursor: pointer; font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
 .tbl-mig { table-layout: fixed; width: 100%; }
 .tbl-mig th:nth-child(1) { width: 31%; } .tbl-mig th:nth-child(2) { width: 39%; }
 .tbl-mig code { white-space: normal; overflow-wrap: anywhere; }
@@ -371,6 +372,17 @@ details.chg summary { cursor: pointer; }
 
 /* notes */
 .notes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 44px; }
+.profiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.profile { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 20px 22px 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4px 32px; align-items: start; }
+.profile > :not([data-code]) { grid-column: 1; }
+.profile > [data-code] { grid-column: 2; grid-row: 1 / span 6; }
+.profile-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.profile-head h3 { margin: 0; font-size: 19px; }
+.profile p { margin: 6px 0; }
+.profile .kv { margin-top: 6px; font-size: 14.5px; }
+.warn-tag { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: #FDF3DC; color: #8A5A00; border: 1px solid #E9C877; white-space: nowrap; }
+.pt-toc { columns: 2; column-gap: 32px; margin: 0 0 8px; padding-left: 18px; font-size: 15px; }
+.pt-toc li { margin: 2px 0; break-inside: avoid; }
 .sitemap .lvl2 { padding-left: 18px; }
 
 /* footer */
@@ -409,6 +421,9 @@ details.chg summary { cursor: pointer; }
   .site-head .wrap { justify-content: space-between; }
   .version { display: none; }
   .layers3, .apps, .sources2, .agents, .notes-grid, .contact-topics, .contact-grid, .synergy ul { grid-template-columns: minmax(0, 1fr); }
+  .profile { grid-template-columns: minmax(0, 1fr); }
+  .profile > [data-code] { grid-column: 1; grid-row: auto; }
+  .pt-toc { columns: 1; }
   .agents { padding: 22px 18px; gap: 20px; }
   .agents h2 { font-size: 24px; }
   .cap { grid-template-columns: 6px minmax(0, 1fr); }

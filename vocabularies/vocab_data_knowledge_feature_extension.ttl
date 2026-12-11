@@ -478,7 +478,7 @@ semts-dv:LinearTrendTimewise a skos:Concept,
     skos:editorialNote "Illustrative mapping to a tsfresh feature calculator. The SemTS concept is not restricted to that implementation."@en ;
     skos:inScheme <https://w3id.org/semts/vocabulary/data-knowledge/feature-extension> ;
     skos:prefLabel "Linear trend (timewise)"@en ;
-    skos:scopeNote "Concrete feature concept maintained only in the default-imported SemTS data-feature extension. Its semantic family is defined in the Data Knowledge core."@en .
+    skos:scopeNote "Concrete feature concept maintained only in the default-imported SemTS data-feature extension. Its semantic family is defined in the Data Knowledge core. As the concept of a semts:KnowledgeGroup, the group is a whole made of parts: the slope (Linear Slope) and the intercept (Linear intercept) of one regression, each a knowledge item of its own."@en .
 
 semts-dv:LongestStrikeAboveMean a skos:Concept,
         semts:KnowledgeConcept ;
@@ -992,13 +992,13 @@ semts-dfx:DetailedTimeSeriesFeature a skos:Concept,
     dct:description "Default-imported extension containing concrete time-series feature meanings, including general summary features and tsfresh-aligned feature calculators. Stable semantic families remain in the Data Knowledge core. The catalogue is an example of a feature extension, aligned with one feature library. It is neither complete nor normative, and further feature catalogues can extend the core in the same way."@en ;
     dct:isPartOf <https://w3id.org/semts/vocabulary/data-knowledge> ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dct:modified "2026-11-18"^^xsd:date ;
+    dct:modified "2026-12-11"^^xsd:date ;
     dct:references <https://tsfresh.readthedocs.io/en/latest/>,
         semts: ;
     dct:title "SemTS Data Feature Catalogue Extension"@en ;
     vann:preferredNamespacePrefix "semts-dfx" ;
     vann:preferredNamespaceUri "https://w3id.org/semts/vocabulary/data-knowledge/feature-extension#" ;
-    owl:versionInfo "1.3.0" ;
+    owl:versionInfo "1.4.0" ;
     skos:hasTopConcept semts-dfx:DetailedTimeSeriesFeature ;
     skos:scopeNote "The extension is structurally separate but included by default through owl:imports from the Data Knowledge core. Feature concepts are not duplicated in the core file."@en ;
     skos:editorialNote "Namespace policy: features published in version 1.2.0 of the Data Knowledge vocabulary keep their semts-dv IRIs so that existing data stays valid. Features added later use the semts-dfx namespace of this extension."@en ;
